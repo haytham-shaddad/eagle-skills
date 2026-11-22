@@ -1,0 +1,31 @@
+# Grounding
+
+Where each rule of the placement test comes from. Read this before you change a clause.
+
+Researched 2026-11-17. **[checked]** means the source was read and the claim is in it. **[unverified]** means it was recalled, not read. **[own]** means the owner's request or this skill's own rule.
+
+| Skill section | Rule | Source |
+|---|---|---|
+| 3. Placement test | The test reads the change itself, because precedents alone can carry a defect forward. | Owner's request after a review in which the placement lane found none of the structural findings [own], 2026-11-17 |
+| 3. Home | A responsibility belongs with the unit whose data and calls it mostly uses. A rule enforced in two places needs two edits per change. | Fowler, *Refactoring*, Feature Envy and Shotgun Surgery [unverified, book] |
+| 3. One definition | Every piece of system knowledge has one authoritative representation. DRY is about knowledge, not duplicated code. One authoritative form can generate the others. | Thomas in Venners [P3, checked]. Book wording [unverified]. The co-change test and the "test that reads both" link are [own] |
+| 3. One definition, limit | Look-alike code is not one fact; duplication is cheaper than the wrong abstraction. | Metz [P5, checked] |
+| 3. One reason | A module has one reason to change, and the reasons are the people who ask for changes. Gather what changes together, and separate what does not. | Martin [P1, checked]. The "actor" wording [unverified, book]. Requiring two cited sources is [own] |
+| 3. Hidden decision | Encapsulation hides design decisions that may change, not data as such. Getters can be genuinely needed. | Fowler [P4, checked]. Parnas [P2]: Astra read pp. 1056–1058; Fable confirmed it through secondary sources [P2b, checked]. The contract and DTO exemption is [own] |
+| 3. Remedy | Recommend the smallest home that passes. A new interface or layer goes to `earn-its-place`. | [own]. It guards against speculative generality |
+| 5. Order | The test filters precedents and does not outrank a documented convention. When uniform peers share the failing shape, the tie goes to the owner. | [own], 2026-11-17 |
+| 4. Names that leave the codebase | The name locks when it first ships. `principle-cost-of-change` holds the one-way door and its Preview exception; until 2026-11-21 this skill said "on a Preview or GA alike". | Owner's decision, 2026-11-21, after a survey of rules written in two or more skills and a two-round consult with GPT-6.2 Astra (`eagle-v2/discuss-astra` in the owner's working notes) [own] |
+| 3. One definition, scope | Durable records such as `AGENTS.md` and docs fall outside the clause. Documentation rules and the comment-ownership rule govern them. | Owner default, 2026-11-17 [own] |
+
+A blind dry run (Sonnet, 4 shape cases, 4 hold rows, 4 place cases) matched every expected outcome on 2026-11-17. Afterwards, these were clarified: the coordinator exception needs the operation in the unit's own job; the One definition fix is a link; a uniform-peer tie recommends the passing shape; Precedent No is defined; and a fence on an original outside the change is a separate change. No blind run has tested these clarifications.
+
+Consults: Fable, GPT-6 Astra, and GPT-6.1 Terra. The synthesis is in `placement-rubric/synthesis.md` in the owner's working notes.
+
+## Sources
+
+- P1 Robert C. Martin, The Single Responsibility Principle (2014). https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html
+- P2 D. L. Parnas, On the Criteria To Be Used in Decomposing Systems into Modules, CACM 15(12), 1972. https://ckrybus.com/static/papers/decomposing_systems_into_modules_1972.pdf
+- P2b H. Conrad Cunningham, Revealing the Secrets of David Parnas (2013). https://john.cs.olemiss.edu/~hcc/researchMethods/notes/ClassicParnas/ClassicParnasRevisionFinal.pdf
+- P3 Bill Venners, Orthogonality and the DRY Principle, a conversation with Andy Hunt and Dave Thomas (2003). https://www.artima.com/articles/orthogonality-and-the-dry-principle
+- P4 Martin Fowler, GetterEradicator (2006). https://martinfowler.com/bliki/GetterEradicator.html
+- P5 Sandi Metz, The Wrong Abstraction (2016). https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction

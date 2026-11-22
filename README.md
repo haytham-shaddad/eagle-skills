@@ -1,0 +1,77 @@
+# eagle-skills
+
+These are Haytham Shaddad's agent skills for planning, placing, and reviewing code changes. The repository is one plugin, `eagle`, for Claude Code and Codex. Each skill is a folder under `plugins/eagle/skills`.
+
+Haytham means young eagle. These skills set the goal from altitude and choose the hunts, and they leave the flying to pstack and the harness.
+
+## What each skill decides
+
+Three of the skills cover one change from plan to merge, and each one answers a different question. `full-review` runs every review lane at once and hands the findings to `earn-its-hold`. `haytham-mode` records how Haytham works.
+
+| Skill | Question it answers | Run it |
+|---|---|---|
+| [`find-the-wheel`](plugins/eagle/skills/find-the-wheel/SKILL.md) | What already exists for this need, in the problem and in the solution? | Before a decision record, design, plan, or work item for a feature, and before carrying features over from another system. |
+| [`earn-its-place`](plugins/eagle/skills/earn-its-place/SKILL.md) | Is this part of the plan worth building now? | Before code is written, on a plan that has design choices. |
+| [`find-its-shape`](plugins/eagle/skills/find-its-shape/SKILL.md) | Where does this change belong, and what should it be called? | When a change places a responsibility, shapes a type, or names something. |
+| [`find-its-tests`](plugins/eagle/skills/find-its-tests/SKILL.md) | Which few tests does this change need? | Before writing tests for a story or slice, or when reviewing a change's tests. Follows the EXACT method and leaves out minor cases. |
+| [`vibe-it-fast`](plugins/eagle/skills/vibe-it-fast/SKILL.md) | What will this code look like, before it is written? | When you ask for a sketch, a call site, signatures, or pseudo-code. One agent, no file changes. |
+| [`see-it-first`](plugins/eagle/skills/see-it-first/SKILL.md) | What will this screen look like, before it is built? | When you ask for a mockup, a UI prototype, or look-and-feel options. The options go on a Design canvas and load the app's own compiled styles. No app file changes. |
+| [`pace-it-safe`](plugins/eagle/skills/pace-it-safe/SKILL.md) | How far may the agent go on this go-ahead? | When you approve work or leave a run unattended. It also holds the rule for when the agent asks and when it acts. |
+| [`draw-it-clear`](plugins/eagle/skills/draw-it-clear/SKILL.md) | Which view lets the reader decide from the screen? | When you ask for a diagram, a C4 model, a state machine, a big picture, or a feature, architecture, slice, and review guide for a branch. A guide or a large view is one interactive page, built from a data file. |
+| [`earn-its-hold`](plugins/eagle/skills/earn-its-hold/SKILL.md) | Does this review finding block the merge? | After a review, to sort findings into blockers, suggestions, follow-ups, and accepted tradeoffs. |
+| [`full-review`](plugins/eagle/skills/full-review/SKILL.md) | What does every review lane find, and what blocks the merge? | When you want all reviews on a pull request, branch, or commit range. Runs on Claude Code and Codex. |
+| [`haytham-mode`](plugins/eagle/skills/haytham-mode/SKILL.md) | How does Haytham want the agent to work? | On every turn, loaded by his personal standing instructions. It runs beside `pstack:poteto-mode` and says when each skill here runs in a pstack workflow. |
+| [`principle-release-type`](plugins/eagle/skills/principle-release-type/SKILL.md) | Is this release a Preview or GA, and what does that change? | Read by `earn-its-place` and `earn-its-hold`. It is a principle in pstack's form: one short rule with one home. |
+| [`principle-cost-of-change`](plugins/eagle/skills/principle-cost-of-change/SKILL.md) | How large is this change, and can it be undone? | Read by `earn-its-place`, `earn-its-hold`, and `find-its-shape`. It holds the S, M, and L sizes and the one-way door. |
+
+The three skills share these rules:
+
+- **Release type.** `earn-its-place` and `earn-its-hold` ask whether the change is a Preview or GA. A release that nobody declared counts as GA.
+- **Cost of change.** `earn-its-place`, `earn-its-hold`, and `find-its-shape` take the sizes and the one-way door from `principle-cost-of-change`.
+- **Placement test.** `find-its-shape` owns the test, and the other two use it. Each responsibility needs one home, each fact one definition, and each home one reason to change.
+- **Precedent rule.** In `earn-its-hold`, code that teaches a bad shape to other developers and agents blocks the merge. It can be deferred only with the owner's acceptance, a fence, and a scheduled fix.
+
+Each rule in these three skills is tied to its source. To see why a rule exists, read the skill's `references/grounding.md`. Some sources are records in the owner's working notes, which are not in this repository. `plugins/eagle/skills/earn-its-place/evals/cases.md` holds the regression cases that a blind dry run must still pass after an edit.
+
+## Requirements
+
+- **pstack.** The skills run inside pstack's workflows and call its skills by name, such as `pstack:architect` and `pstack:deslop`. Install pstack first.
+- **`code-review-tools`.** `full-review` calls this plugin's review skill. It also runs `codex review` and Claude's `/security-review`.
+- **Claude's Design canvas.** `see-it-first` puts its options there.
+
+## Install the plugin
+
+In the commands, replace `OWNER` with the GitHub account that hosts this repository.
+
+On Claude Code:
+
+```bash
+claude plugin marketplace add OWNER/eagle-skills
+claude plugin install eagle@eagle-skills
+```
+
+On Codex:
+
+```bash
+codex plugin marketplace add OWNER/eagle-skills
+codex plugin add eagle@eagle-skills
+```
+
+Claude Code names each skill with the plugin's prefix, for example `eagle:earn-its-place`.
+
+`haytham-mode` holds Haytham's own preferences, and no host applies it by default. To apply it on every turn, name it in your global instructions file, and change the preferences that differ from yours:
+
+```markdown
+Apply the `eagle:haytham-mode` skill from session start, and its relevant
+preferences on every turn.
+```
+
+## Change a rule
+
+To work on the skills, clone the repository and add the clone as the marketplace, for example `claude plugin marketplace add ./eagle-skills`. Claude Code then loads the plugin from the clone at each session start, so an edit needs no install step.
+
+1. Read the skill's `references/grounding.md` before you change a rule.
+2. Make the edit in the clone, not in an installed copy.
+3. Run a blind dry run of the affected cases with a model that has not seen the edit.
+4. Record the result and the source of the new rule in `grounding.md`.
+5. Commit the change. An install from GitHub receives it at its next plugin update.

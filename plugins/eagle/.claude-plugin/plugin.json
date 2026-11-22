@@ -1,0 +1,14 @@
+{
+  "name": "eagle",
+  "displayName": "Eagle skills",
+  "description": "Skills that decide what to build, where it belongs, which tests it needs, and what blocks a merge. They run on top of pstack.",
+  "author": {
+    "name": "Haytham Shaddad"
+  },
+  "keywords": [
+    "planning",
+    "code-review",
+    "design",
+    "pstack"
+  ]
+}

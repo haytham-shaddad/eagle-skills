@@ -1,0 +1,26 @@
+{
+  "name": "eagle",
+  "version": "0.1.0",
+  "description": "Skills that decide what to build, where it belongs, which tests it needs, and what blocks a merge. They run on top of pstack.",
+  "author": {
+    "name": "Haytham Shaddad"
+  },
+  "keywords": [
+    "planning",
+    "code-review",
+    "design",
+    "pstack"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Eagle skills",
+    "shortDescription": "Decide what to build, where it belongs, which tests it needs, and what blocks a merge",
+    "developerName": "Haytham Shaddad",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ]
+  }
+}
