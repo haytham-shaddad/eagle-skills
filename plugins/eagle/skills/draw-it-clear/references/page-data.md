@@ -1,0 +1,143 @@
+# Page data
+
+The data file for an interactive view or guide. You write this file. `assets/build.mjs` checks it and writes the page and the Markdown from it.
+
+```sh
+node <skill dir>/assets/build.mjs DATA.json --out DIR [--artifact]
+```
+
+The command writes `DIR/index.html` and `DIR/guide.md`. With `--artifact`, `index.html` has no document skeleton, as the Claude Artifact tool expects. The command needs Node 18 or later and no packages. It exits with an error, and writes nothing, when a check below fails.
+
+`assets/example.json` is a complete file that uses every kind of view.
+
+## The file
+
+```json
+{
+  "title": "Dashboards guide",
+  "scope": "Target dev, head 15430f5",
+  "sections": [
+    { "title": "Architecture", "text": "Optional paragraph.", "views": [] }
+  ]
+}
+```
+
+- `title` is the page's name, in two to four words.
+- `scope` is optional. A branch guide gives the target branch and the head commit.
+- A single view is one section with one view.
+
+## Fields of every view
+
+| Field | Required | Meaning |
+|---|---|---|
+| `id` | Yes | Letters, digits, and hyphens. Unique in the file. The view's address in the page is `#v-` and this id. |
+| `kind` | Yes | `structure`, `sequence`, `states`, `table`, `decisions`, or `list`. |
+| `question` | Yes | The one question the view answers. |
+| `leavesOut` | No | What the view leaves out: one string or a list of strings. |
+| `notVerified` | No | Facts the view shows that no source states. The command adds each link, step, and transition that has `"stated": false` or no `source`. |
+
+A `source` is `path:line`, a path, or the name of a document. Give one for each link, step, and transition. Leave it out when you have none, and the command lists the item as not verified.
+
+`"stated": false` means that no source states the item and you inferred it. A fact that a source states, but with no line number, is stated: give the path or the document as its source.
+
+## `structure`
+
+Parts and the calls between them: a C4 diagram at one level.
+
+```json
+{
+  "id": "containers", "kind": "structure", "question": "Which part talks to which?",
+  "groups": [{ "id": "web", "label": "Web app" }],
+  "nodes": [
+    { "id": "chat", "n": 1, "label": "ChatController", "job": "Receives the question",
+      "state": "changed", "group": "web", "source": "Chat/ChatController.cs:40", "detail": "web-components" }
+  ],
+  "links": [{ "from": "chat", "to": "tool", "label": "question", "source": "Chat/ChatController.cs:52" }]
+}
+```
+
+- Each node needs `id`, `n`, `label`, and `job`. Each link needs `from`, `to`, and `label`. `n` is the part's number, unique in the view.
+- `state` is optional: `existing`, `changed`, `new`, `removed`, or `deferred`. Leave it out when no source gives it.
+- `group` is optional. It draws the node inside that boundary.
+- `detail` is optional. It names the view that shows this part's inside. The reader opens it from the node.
+- `"stated": false` on a link draws it dashed.
+- A view holds at most nine nodes. The command refuses more. Split the view into an overview and one detail view for each part.
+
+## `sequence`
+
+One concrete request, step by step.
+
+```json
+{
+  "id": "ask", "kind": "sequence", "question": "What happens when a user asks a question?",
+  "actors": [{ "id": "user", "label": "User" }, { "id": "chat", "label": "ChatController" }],
+  "steps": [{ "n": 1, "from": "user", "to": "chat", "label": "sends the question", "source": "Chat/ChatController.cs:40" }]
+}
+```
+
+Each step needs `n`, `from`, `to`, and `label`. `"stated": false` on a step ends its label with "(not stated)".
+
+## `states`
+
+The states a thing can be in, and what moves it between them.
+
+```json
+{
+  "id": "draft", "kind": "states", "question": "Which states can a draft be in?",
+  "start": "eligibility",
+  "states": [
+    { "id": "eligibility", "n": 1, "label": "Eligibility", "what": "The parent checks the slice.", "source": "Drafts/DraftWorkflow.cs:12" },
+    { "id": "kept", "n": 2, "label": "Parent keeps it", "what": "The parent makes the edit.", "end": true }
+  ],
+  "transitions": [
+    { "from": "eligibility", "to": "kept", "event": "the edit is trivial", "guard": "no design choice is open", "source": "Drafts/DraftWorkflow.cs:12" }
+  ]
+}
+```
+
+- Each state needs `id`, `n`, `label`, and `what`. Each transition needs `from`, `to`, and `event`.
+- `"end": true` marks a state that no event leaves. `"stated": false` on a transition lists it as not verified.
+- Write `label` and `what` in the reader's words, not as variable names.
+- Write `event` as the reader sees it happen. `guard` is optional: the condition under which the event moves the state.
+- A view holds at most nine states. The command refuses more, and it warns above 20 transitions.
+
+## `table`
+
+Facts with no arrows: a feature map, a slice table, settings, a naming matrix, or before and after.
+
+```json
+{ "id": "settings", "kind": "table", "question": "Which limits apply?",
+  "columns": ["Setting", "Value", "Where it is set"],
+  "rows": [["Name length", "64", "DataSourceConsts.cs:8"]],
+  "stateColumn": 1 }
+```
+
+`stateColumn` is optional. It is the index, from 0, of a column that holds a state, and the page draws that column as a mark.
+
+## `decisions`
+
+Open choices and what follows from each.
+
+```json
+{ "id": "open", "kind": "decisions", "question": "Which choices are open?",
+  "choices": [
+    { "n": 1, "question": "Where is the name stored?",
+      "options": [{ "key": "a", "text": "One column", "follows": "No migration of old rows" }],
+      "pick": "a" },
+    { "n": 2, "question": "Is the old column kept?", "after": { "choice": 1, "option": "a" },
+      "options": [{ "key": "a", "text": "Yes", "follows": "Two columns for one release" }] }
+  ] }
+```
+
+- `pick` is optional: your recommendation.
+- `after` is optional. The page keeps the choice closed, and leaves it out of the answers, until the reader picks that option of the earlier choice.
+- The page shows the reader's answers as one line, such as "1. a 2. b", with a button that copies it.
+
+## `list`
+
+An ordered or plain list, such as the order to read files in.
+
+```json
+{ "id": "read-order", "kind": "list", "question": "In which order do I read the change?",
+  "ordered": true, "items": ["Domain entities", "Application services"] }
+```

@@ -1,0 +1,196 @@
+{
+  "title": "Draw-it-clear page build",
+  "scope": "The draw-it-clear skill, as of the change that added the page build",
+  "sections": [
+    {
+      "title": "Architecture",
+      "text": "How a data file becomes a page and a Markdown guide, and where each output goes.",
+      "views": [
+        {
+          "id": "build-parts",
+          "kind": "structure",
+          "question": "Which parts turn a data file into a page and a guide?",
+          "groups": [
+            { "id": "assets", "label": "Skill folder: assets/" },
+            { "id": "outputs", "label": "Output folder: DIR" },
+            { "id": "hosts", "label": "Hosts" }
+          ],
+          "nodes": [
+            { "id": "agent", "n": 1, "label": "Agent", "job": "Writes the data file and runs the command", "state": "existing", "source": "references/page-data.md" },
+            { "id": "data", "n": 2, "label": "DATA.json", "job": "Holds the sections and views", "state": "new", "source": "references/page-data.md" },
+            { "id": "build", "n": 3, "label": "build.mjs", "job": "Checks the data and writes both outputs", "state": "new", "group": "assets", "source": "references/page-data.md", "detail": "build-inside" },
+            { "id": "template", "n": 4, "label": "page.html", "job": "The page template", "state": "new", "group": "assets" },
+            { "id": "index", "n": 5, "label": "index.html", "job": "The interactive page", "state": "new", "group": "outputs", "source": "references/page-data.md" },
+            { "id": "guide", "n": 6, "label": "guide.md", "job": "The views as Markdown with Mermaid blocks", "state": "new", "group": "outputs", "source": "references/page-data.md" },
+            { "id": "artifact", "n": 7, "label": "Claude Artifact tool", "job": "Publishes the page when the user asks for a link", "state": "existing", "group": "hosts", "source": "SKILL.md, step 5" },
+            { "id": "mermaid-host", "n": 8, "label": "Mermaid host, such as VS Code", "job": "Renders the Mermaid blocks", "state": "existing", "group": "hosts", "source": "SKILL.md, step 4" }
+          ],
+          "links": [
+            { "from": "agent", "to": "data", "label": "writes", "source": "references/page-data.md" },
+            { "from": "agent", "to": "build", "label": "node build.mjs DATA.json --out DIR", "source": "references/page-data.md" },
+            { "from": "data", "to": "build", "label": "sections and views", "source": "references/page-data.md" },
+            { "from": "template", "to": "build", "label": "page template", "stated": false },
+            { "from": "build", "to": "index", "label": "writes DIR/index.html", "source": "references/page-data.md" },
+            { "from": "build", "to": "guide", "label": "writes DIR/guide.md", "source": "references/page-data.md" },
+            { "from": "index", "to": "artifact", "label": "page built with --artifact", "source": "SKILL.md, step 5" },
+            { "from": "guide", "to": "mermaid-host", "label": "Mermaid blocks", "source": "SKILL.md, step 4" }
+          ],
+          "leavesOut": ["The inside of build.mjs; open its detail view.", "Opening index.html as a local file."],
+          "notVerified": ["The state of each part is relative to the change that added the page build, not to a cited line."]
+        },
+        {
+          "id": "build-inside",
+          "kind": "structure",
+          "question": "What does build.mjs do with a data file?",
+          "groups": [
+            { "id": "inside", "label": "build.mjs" },
+            { "id": "outside", "label": "Outside build.mjs" }
+          ],
+          "nodes": [
+            { "id": "read-args", "n": 1, "label": "readArgs", "job": "Reads DATA.json, --out DIR, and --artifact", "state": "new", "group": "inside", "source": "references/page-data.md" },
+            { "id": "check", "n": 2, "label": "check", "job": "Runs every check in the data contract", "state": "new", "group": "inside", "source": "references/page-data.md" },
+            { "id": "guide-writer", "n": 3, "label": "guide", "job": "Builds the Markdown text", "state": "new", "group": "inside", "source": "references/page-data.md" },
+            { "id": "page-writer", "n": 4, "label": "page", "job": "Fills the template with the data", "state": "new", "group": "inside", "source": "references/page-data.md" },
+            { "id": "data-file", "n": 5, "label": "DATA.json", "job": "The file the agent wrote", "state": "new", "group": "outside", "source": "references/page-data.md" },
+            { "id": "out-dir", "n": 6, "label": "DIR", "job": "Receives index.html and guide.md", "state": "new", "group": "outside", "source": "references/page-data.md" },
+            { "id": "stderr", "n": 7, "label": "Error output", "job": "Gets one line per problem", "state": "new", "group": "outside", "source": "references/page-data.md" }
+          ],
+          "links": [
+            { "from": "data-file", "to": "read-args", "label": "path", "source": "references/page-data.md" },
+            { "from": "read-args", "to": "check", "label": "parsed data", "source": "references/page-data.md" },
+            { "from": "check", "to": "stderr", "label": "problems; nothing is written", "source": "references/page-data.md" },
+            { "from": "check", "to": "guide-writer", "label": "checked data", "source": "references/page-data.md" },
+            { "from": "check", "to": "page-writer", "label": "checked data", "source": "references/page-data.md" },
+            { "from": "guide-writer", "to": "out-dir", "label": "guide.md", "source": "references/page-data.md" },
+            { "from": "page-writer", "to": "out-dir", "label": "index.html", "source": "references/page-data.md" }
+          ],
+          "leavesOut": ["How each check is written.", "How the Mermaid source is generated."]
+        },
+        {
+          "id": "build-run",
+          "kind": "sequence",
+          "question": "What happens when an agent builds an interactive page?",
+          "actors": [
+            { "id": "agent", "label": "Agent" },
+            { "id": "build", "label": "build.mjs" },
+            { "id": "dir", "label": "DIR" },
+            { "id": "host", "label": "Browser" }
+          ],
+          "steps": [
+            { "n": 1, "from": "agent", "to": "agent", "label": "writes DATA.json", "source": "SKILL.md, step 5" },
+            { "n": 2, "from": "agent", "to": "build", "label": "runs node build.mjs DATA.json --out DIR", "source": "references/page-data.md" },
+            { "n": 3, "from": "build", "to": "build", "label": "checks the file", "source": "references/page-data.md" },
+            { "n": 4, "from": "build", "to": "dir", "label": "writes index.html and guide.md", "source": "references/page-data.md" },
+            { "n": 5, "from": "agent", "to": "host", "label": "opens index.html", "source": "SKILL.md, step 5" },
+            { "n": 6, "from": "host", "to": "host", "label": "draws each diagram with Mermaid from the network", "source": "SKILL.md, step 5" },
+            { "n": 7, "from": "agent", "to": "agent", "label": "gives the paths of both files", "source": "SKILL.md, step 5" }
+          ],
+          "leavesOut": ["The path where a check fails; see the states view."]
+        },
+        {
+          "id": "build-states",
+          "kind": "states",
+          "question": "Which states does a build pass through?",
+          "start": "written",
+          "states": [
+            { "id": "written", "n": 1, "label": "Data written", "what": "The agent has written the data file.", "source": "SKILL.md, step 5" },
+            { "id": "checking", "n": 2, "label": "Checking", "what": "The command checks the data against the rules of the data file.", "source": "references/page-data.md" },
+            { "id": "refused", "n": 3, "label": "Refused", "what": "The command exits with an error and writes nothing.", "source": "references/page-data.md" },
+            { "id": "built", "n": 4, "label": "Built", "what": "The output folder holds index.html and guide.md.", "source": "references/page-data.md" },
+            { "id": "delivered", "n": 5, "label": "Delivered", "what": "The reply gives the paths of both files and says whether the page was checked.", "source": "SKILL.md, step 5", "end": true },
+            { "id": "published", "n": 6, "label": "Published", "what": "The page is a private Claude artifact.", "source": "SKILL.md, step 5", "end": true }
+          ],
+          "transitions": [
+            { "from": "written", "to": "checking", "event": "the agent runs the command", "source": "SKILL.md, step 5" },
+            { "from": "checking", "to": "refused", "event": "a check fails", "source": "references/page-data.md" },
+            { "from": "checking", "to": "built", "event": "every check passes", "source": "references/page-data.md" },
+            { "from": "refused", "to": "written", "event": "the agent corrects the data file", "source": "SKILL.md, step 5" },
+            { "from": "built", "to": "delivered", "event": "the agent gives both paths", "source": "SKILL.md, step 5" },
+            { "from": "built", "to": "published", "event": "the agent publishes the page", "guard": "the user asked for a link, and the page was built with --artifact", "source": "SKILL.md, step 5" }
+          ],
+          "leavesOut": ["A host that cannot run Node; the views are then written as Markdown by hand."]
+        }
+      ]
+    },
+    {
+      "title": "Limits and files",
+      "views": [
+        {
+          "id": "limits",
+          "kind": "table",
+          "question": "Which limits does a data file have to meet?",
+          "columns": ["Limit", "Value", "Where it is set"],
+          "rows": [
+            ["Page title", "Two to four words", "references/page-data.md"],
+            ["View id", "Letters, digits, and hyphens; unique in the file", "references/page-data.md"],
+            ["View kind", "structure, sequence, states, table, decisions, or list", "references/page-data.md"],
+            ["Part state", "existing, changed, new, removed, or deferred", "references/page-data.md"],
+            ["Boxes in one diagram", "At most nine", "SKILL.md, step 3"],
+            ["Nodes in a structure view", "At most nine; the command refuses more", "references/page-data.md"],
+            ["States in a states view", "At most nine", "references/page-data.md"],
+            ["Transitions in a states view", "The command warns above 20", "references/page-data.md"],
+            ["Node.js", "Version 18 or later, no packages", "references/page-data.md"]
+          ]
+        },
+        {
+          "id": "skill-files",
+          "kind": "table",
+          "question": "Which files of the skill take part, and what is their state?",
+          "columns": ["File", "Job", "State", "Source"],
+          "stateColumn": 2,
+          "rows": [
+            ["SKILL.md", "The rules for a readable view", "changed", "SKILL.md"],
+            ["references/page-data.md", "The rules of the data file", "new", "references/page-data.md"],
+            ["assets/build.mjs", "Checks the data and writes the outputs", "new", "references/page-data.md"],
+            ["assets/example.json", "A complete file that uses every kind of view", "new", "references/page-data.md"]
+          ],
+          "leavesOut": ["assets/page.html, which neither SKILL.md nor references/page-data.md names."]
+        }
+      ]
+    },
+    {
+      "title": "Open choices",
+      "views": [
+        {
+          "id": "delivery",
+          "kind": "decisions",
+          "question": "How does the agent deliver a view that needs a page?",
+          "choices": [
+            {
+              "n": 1,
+              "question": "Can the host run Node?",
+              "options": [
+                { "key": "a", "text": "Yes", "follows": "The agent writes the data file and runs the build command (SKILL.md, step 5)." },
+                { "key": "b", "text": "No", "follows": "The agent says so and writes the views as Markdown by hand (SKILL.md, step 5)." }
+              ],
+              "pick": "a"
+            },
+            {
+              "n": 2,
+              "question": "Did the user ask for a link?",
+              "after": { "choice": 1, "option": "a" },
+              "options": [
+                { "key": "a", "text": "No", "follows": "The reply gives the paths of index.html and guide.md (SKILL.md, step 5)." },
+                { "key": "b", "text": "Yes, on Claude Code desktop", "follows": "The agent builds with --artifact and publishes the page as a private artifact (SKILL.md, step 5)." }
+              ],
+              "pick": "a"
+            }
+          ]
+        },
+        {
+          "id": "use-order",
+          "kind": "list",
+          "question": "In which order does an agent use the build?",
+          "ordered": true,
+          "items": [
+            "Write DATA.json as references/page-data.md describes.",
+            "Run node build.mjs DATA.json --out DIR.",
+            "When the command exits with an error, correct each problem it names in the data file and run it again.",
+            "Open index.html and check that each diagram is drawn.",
+            "Give the paths of index.html and guide.md."
+          ]
+        }
+      ]
+    }
+  ]
+}

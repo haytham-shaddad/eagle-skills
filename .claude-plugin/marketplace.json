@@ -1,0 +1,23 @@
+{
+  "name": "eagle-skills",
+  "owner": {
+    "name": "Haytham Shaddad"
+  },
+  "description": "Skills for planning, placing, and reviewing code changes. They run on top of pstack.",
+  "plugins": [
+    {
+      "name": "eagle",
+      "source": "./plugins/eagle",
+      "description": "Skills that decide what to build, where it belongs, which tests it needs, and what blocks a merge. They run on top of pstack.",
+      "author": {
+        "name": "Haytham Shaddad"
+      },
+      "keywords": [
+        "planning",
+        "code-review",
+        "design",
+        "pstack"
+      ]
+    }
+  ]
+}

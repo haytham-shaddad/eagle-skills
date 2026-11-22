@@ -1,0 +1,594 @@
+<title>Draw it clear</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: one reading column of drawing sheets; each sheet pairs a diagram with its controls, then the same facts as text. */
+:root {
+  --paper: #eef1f3; --surface: #ffffff; --ink: #18212b; --muted: #55626e; --rule: #d3d9df;
+  --accent: #24579b; --accent-soft: #e1e9f5; --node: #ffffff; --node-line: #5d6a77;
+  --st-existing: #3e4954; --st-existing-bg: #edf0f2; --st-changed: #865600; --st-changed-bg: #fbeed2;
+  --st-new: #1c7347; --st-new-bg: #dff1e6; --st-removed: #a13434; --st-removed-bg: #f8e0df;
+  --st-deferred: #5a6470; --st-deferred-bg: #e6e9ec;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, "Cascadia Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11161b; --surface: #182027; --ink: #e2e7eb; --muted: #9aa6b1; --rule: #2c3741;
+    --accent: #86abe4; --accent-soft: #1d2d44; --node: #1d262e; --node-line: #8794a0;
+    --st-existing: #c3cbd2; --st-existing-bg: #232b33; --st-changed: #e9bf66; --st-changed-bg: #3a2d13;
+    --st-new: #7fd2a4; --st-new-bg: #163428; --st-removed: #f09b96; --st-removed-bg: #3d1f1f;
+    --st-deferred: #a5aeb7; --st-deferred-bg: #262d34;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11161b; --surface: #182027; --ink: #e2e7eb; --muted: #9aa6b1; --rule: #2c3741;
+  --accent: #86abe4; --accent-soft: #1d2d44; --node: #1d262e; --node-line: #8794a0;
+  --st-existing: #c3cbd2; --st-existing-bg: #232b33; --st-changed: #e9bf66; --st-changed-bg: #3a2d13;
+  --st-new: #7fd2a4; --st-new-bg: #163428; --st-removed: #f09b96; --st-removed-bg: #3d1f1f;
+  --st-deferred: #a5aeb7; --st-deferred-bg: #262d34;
+  color-scheme: dark;
+}
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 15px/1.55 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page { max-width: 68rem; margin: 0 auto; padding-block: 28px 64px; display: grid; gap: 28px; }
+.views { display: grid; gap: 36px; min-width: 0; }
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 1.9rem; font-weight: 600; }
+h2 { font-size: 1.35rem; font-weight: 600; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+h4 { font-size: 1rem; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--accent); }
+code, pre, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.titleblock { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: end; border: 1.5px solid var(--ink); background: var(--surface); padding: 16px 18px; }
+.titleblock .scope { color: var(--muted); grid-column: 1 / -1; }
+.sheetcount { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); text-align: right; }
+nav.contents ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+nav.contents a { font-weight: 500; text-decoration: none; }
+nav.contents a:hover { text-decoration: underline; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+section.part { display: grid; gap: 18px; scroll-margin-top: 16px; }
+section.part > header { display: grid; gap: 6px; border-bottom: 1.5px solid var(--ink); padding-bottom: 8px; }
+article.view { background: var(--surface); border: 1px solid var(--rule); padding: 18px; display: grid; gap: 16px; scroll-margin-top: 16px; min-width: 0; }
+article.view > header { display: grid; gap: 4px; }
+article.view h3:focus { outline: none; }
+article.view h3:focus-visible { outline: 2px solid var(--accent); }
+.backlink { justify-self: start; }
+
+.stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 860px) { .stage.with-panel { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
+.stage.with-panel.stacked { grid-template-columns: minmax(0, 1fr); }
+.stage.stacked .panel { position: sticky; bottom: 8px; max-height: 45vh; overflow-y: auto; background: var(--surface); }
+.diagram { overflow-x: auto; border: 1px solid var(--rule); background: var(--surface); padding: 12px; min-height: 120px; }
+.diagram svg { display: block; margin: 0 auto; max-width: none; height: auto; }
+.diagram .fallback { display: grid; gap: 8px; }
+.diagram .fallback pre { margin: 0; white-space: pre; overflow-x: auto; }
+.legend { color: var(--muted); font-size: 0.88rem; }
+
+.panel { border: 1px solid var(--rule); border-top: 3px solid var(--accent); padding: 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.panel dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; }
+.panel dt { color: var(--muted); font-size: 0.85rem; }
+.panel dd { margin: 0; overflow-wrap: anywhere; }
+.panel ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+.hint { color: var(--muted); font-size: 0.9rem; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+button { font: inherit; font-size: 0.9rem; color: var(--ink); background: var(--surface); border: 1px solid var(--node-line); padding: 5px 12px; cursor: pointer; border-radius: 3px; }
+button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+button.primary:hover:not(:disabled) { color: var(--surface); filter: brightness(1.08); }
+button.link { border: 0; padding: 0; background: none; color: var(--accent); text-decoration: underline; text-align: left; }
+.events { display: grid; gap: 6px; }
+.events button { text-align: left; }
+
+.mark { display: inline-block; font-family: var(--font-mono); font-size: 0.75rem; padding: 1px 7px; border: 1px solid currentColor; border-radius: 2px; white-space: nowrap; color: var(--st-existing); background: var(--st-existing-bg); }
+.mark[data-state="changed"] { color: var(--st-changed); background: var(--st-changed-bg); }
+.mark[data-state="new"] { color: var(--st-new); background: var(--st-new-bg); }
+.mark[data-state="removed"] { color: var(--st-removed); background: var(--st-removed-bg); text-decoration: line-through; }
+.mark[data-state="deferred"] { color: var(--st-deferred); background: var(--st-deferred-bg); border-style: dashed; }
+td .mark, h4 .mark { margin-inline-start: 4px; }
+.mark.current { color: var(--accent); background: var(--accent-soft); font-weight: 500; }
+.mark.unstated { border-style: dashed; color: var(--muted); background: transparent; }
+
+.tablebox { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+caption { text-align: left; font-weight: 600; padding-bottom: 6px; font-family: var(--font-display); }
+th, td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid var(--rule); }
+th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 500; white-space: nowrap; }
+td.num, th.num { font-variant-numeric: tabular-nums; width: 1%; white-space: nowrap; }
+td .mono { overflow-wrap: anywhere; }
+tr.is-current td { background: var(--accent-soft); }
+tr.is-current td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filter input { font: inherit; padding: 5px 8px; border: 1px solid var(--node-line); background: var(--surface); color: var(--ink); border-radius: 3px; min-width: 0; width: min(20rem, 100%); }
+
+ol.steps { margin: 0; padding-left: 2.2rem; display: grid; gap: 2px; font-variant-numeric: tabular-nums; }
+ol.steps li { padding: 4px 8px; cursor: pointer; }
+ol.steps li[aria-current="step"] { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); font-weight: 500; }
+ol.steps li[aria-current="step"]::after { content: "  current step"; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
+
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 12px 24px; }
+.notes h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-family: var(--font-mono); font-weight: 500; margin-bottom: 4px; }
+.notes ul { margin: 0; padding-left: 1.1rem; }
+details.source { border-top: 1px dashed var(--rule); padding-top: 10px; }
+details.source summary { cursor: pointer; font-size: 0.88rem; color: var(--muted); }
+details.source .row { margin-block: 8px; }
+details.source pre { margin: 0; padding: 10px; background: var(--paper); overflow-x: auto; border: 1px solid var(--rule); }
+
+fieldset { border: 1px solid var(--rule); padding: 12px 14px; margin: 0; display: grid; gap: 8px; min-width: 0; }
+fieldset:disabled { opacity: 0.6; }
+legend { font-weight: 600; padding: 0 4px; }
+.option { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: baseline; padding: 6px 8px; border: 1px solid transparent; }
+.option:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.option input { accent-color: var(--accent); }
+.option .follows { grid-column: 2; color: var(--muted); font-size: 0.9rem; }
+.answers { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px; background: var(--paper); border: 1px solid var(--rule); }
+.answers output { font-family: var(--font-mono); font-weight: 500; }
+
+/* Mermaid writes its own id-scoped styles into each SVG, so the overrides below need !important to win. */
+.diagram g.node.pick { cursor: pointer; }
+.diagram g.node:focus { outline: none; }
+.diagram g.node[data-state="changed"] .label-container { fill: var(--st-changed-bg) !important; stroke: var(--st-changed) !important; }
+.diagram g.node[data-state="new"] .label-container { fill: var(--st-new-bg) !important; stroke: var(--st-new) !important; }
+.diagram g.node[data-state="removed"] .label-container { fill: var(--st-removed-bg) !important; stroke: var(--st-removed) !important; stroke-dasharray: 2 3; }
+.diagram g.node[data-state="deferred"] .label-container { fill: var(--st-deferred-bg) !important; stroke: var(--st-deferred) !important; stroke-dasharray: 6 3; }
+.diagram g.node.is-current .label-container, .diagram g.node.is-selected .label-container { stroke: var(--accent) !important; stroke-width: 4px !important; }
+.diagram g.node:focus-visible .label-container { stroke: var(--accent) !important; stroke-width: 3px !important; stroke-dasharray: 5 3 !important; }
+.diagram path.is-related { stroke: var(--accent) !important; stroke-width: 2.5px !important; }
+.diagram .messageText.is-current { fill: var(--accent) !important; font-weight: 600 !important; }
+.diagram .is-current-line { stroke: var(--accent) !important; stroke-width: 3px !important; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="page">
+  <header class="titleblock">
+    <div><div class="eyebrow">View guide</div><h1 id="page-title"></h1></div>
+    <div class="sheetcount" id="page-count"></div>
+    <p class="scope" id="page-scope" hidden></p>
+  </header>
+  <nav class="contents" aria-label="Sections"><ol id="page-nav"></ol></nav>
+  <main id="page-views" class="views"></main>
+</div>
+
+<script type="application/json" id="page-data">/*PAGE_DATA*/</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>
+(() => {
+  'use strict';
+  const data = JSON.parse(document.getElementById('page-data').textContent);
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const KIND_NAMES = { structure: 'Structure', sequence: 'Sequence', states: 'States', table: 'Table', decisions: 'Decisions', list: 'List' };
+
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'text') el.textContent = v;
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : String(v));
+    }
+    for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid);
+    return el;
+  }
+  const num = (x) => `(${x.n})`;
+  const named = (x) => `(${x.n}) ${x.label}`;
+  const mark = (state) => h('span', { class: 'mark', 'data-state': state, text: state });
+  const sourceText = (s) => (s ? h('span', { class: 'mono', text: s }) : h('span', { class: 'hint', text: 'No source' }));
+  const table = (caption, head, rows, numCols = [0]) => h('div', { class: 'tablebox' },
+    h('table', null,
+      caption ? h('caption', { text: caption }) : null,
+      h('thead', null, h('tr', null, head.map((c, i) => h('th', { scope: 'col', class: numCols.includes(i) ? 'num' : null, text: c })))),
+      h('tbody', null, rows)));
+  const td = (content, cls) => h('td', { class: cls }, content ?? '');
+
+  function selectText(el) {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  function copyButton(getText, target, label = 'Copy') {
+    const btn = h('button', { type: 'button', text: label });
+    let timer;
+    const done = (msg) => { btn.textContent = msg; clearTimeout(timer); timer = setTimeout(() => { btn.textContent = label; }, 1800); };
+    btn.addEventListener('click', () => {
+      const fallback = () => { selectText(target); done('Selected: press Ctrl+C'); };
+      try { navigator.clipboard.writeText(getText()).then(() => done('Copied'), fallback); } catch { fallback(); }
+    });
+    return btn;
+  }
+
+  const viewById = new Map();
+  const parentOf = new Map();
+  data.sections.forEach((s) => s.views.forEach((v) => {
+    viewById.set(v.id, v);
+    if (v.kind === 'structure') v.nodes.forEach((n) => { if (n.detail) parentOf.set(n.detail, { view: v, node: n }); });
+  }));
+  const controllers = new Map();
+
+  function goTo(viewId, then) {
+    const target = document.getElementById(`v-${viewId}`);
+    if (!target) return;
+    target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    target.querySelector('h3').focus({ preventScroll: true });
+    if (then) then(controllers.get(viewId));
+  }
+
+  function makeNodePickable(g, label, onPick) {
+    g.classList.add('pick');
+    g.setAttribute('tabindex', '0');
+    g.setAttribute('role', 'button');
+    g.setAttribute('aria-label', label);
+    g.addEventListener('click', onPick);
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(); } });
+  }
+  function nodesOf(svg, mid) {
+    const byMid = new Map(Object.entries(mid).map(([id, m]) => [m, id]));
+    return [...svg.querySelectorAll('g.node')].map((g) => {
+      const m = /^flowchart-(.+)-\d+$/.exec(g.id);
+      return m && byMid.has(m[1]) ? { g, id: byMid.get(m[1]) } : null;
+    }).filter(Boolean);
+  }
+  function edgesOf(svg, mid) {
+    const byMid = new Map(Object.entries(mid).map(([id, m]) => [m, id]));
+    return [...svg.querySelectorAll('path[id^="L_"]')].map((path) => {
+      const m = /^L_([^_]+)_([^_]+)_\d+$/.exec(path.id);
+      return m ? { path, from: byMid.get(m[1]), to: byMid.get(m[2]) } : null;
+    }).filter(Boolean);
+  }
+
+  function structureView(v) {
+    let selected = null;
+    let svgNodes = [];
+    let svgEdges = [];
+    const nodeById = new Map(v.nodes.map((n) => [n.id, n]));
+    const groupLabel = (id) => (v.groups || []).find((g) => g.id === id)?.label;
+    const panel = h('div', { class: 'panel', 'aria-live': 'polite' });
+    const rowFor = new Map();
+    const select = (id) => { selected = id; apply(); };
+
+    const partRows = v.nodes.map((n) => {
+      const tr = h('tr', null,
+        td(String(n.n), 'num'),
+        td(h('button', { type: 'button', class: 'link', text: n.label, onclick: () => select(n.id) })),
+        td(n.job), td(n.state ? mark(n.state) : ''), td(groupLabel(n.group)), td(sourceText(n.source)),
+        td(n.detail ? h('button', { type: 'button', class: 'link', text: 'Open detail', onclick: () => goTo(n.detail) }) : ''));
+      rowFor.set(n.id, tr);
+      return tr;
+    });
+    const linkRows = (v.links || []).map((l) => h('tr', null,
+      td(num(nodeById.get(l.from)), 'num'), td(num(nodeById.get(l.to)), 'num'),
+      td([l.label, l.stated === false ? [' ', h('span', { class: 'mark unstated', text: 'not stated' })] : null]),
+      td(sourceText(l.source))));
+
+    function renderPanel() {
+      panel.replaceChildren();
+      const n = nodeById.get(selected);
+      if (!n) {
+        panel.append(h('h4', { text: 'Part' }), h('p', { class: 'hint', text: 'Select a part in the diagram or the table to see its job, state, source, and links.' }));
+        return;
+      }
+      const linkItem = (l, otherId, dir) => {
+        const other = nodeById.get(otherId);
+        return h('li', null, h('button', { type: 'button', class: 'link', text: `${dir} ${named(other)}`, onclick: () => select(other.id) }),
+          `: ${l.label}`, l.stated === false ? ' (not stated)' : '', l.source ? [' ', h('span', { class: 'mono', text: l.source })] : null);
+      };
+      const ins = (v.links || []).filter((l) => l.to === n.id);
+      const outs = (v.links || []).filter((l) => l.from === n.id);
+      panel.append(
+        h('h4', { text: named(n) }),
+        h('p', { text: n.job }),
+        h('dl', null,
+          h('dt', { text: 'State' }), h('dd', null, n.state ? mark(n.state) : 'Not given'),
+          groupLabel(n.group) ? [h('dt', { text: 'Group' }), h('dd', { text: groupLabel(n.group) })] : null,
+          h('dt', { text: 'Source' }), h('dd', null, sourceText(n.source))),
+        h('div', null, h('div', { class: 'eyebrow', text: 'Links in' }), ins.length ? h('ul', null, ins.map((l) => linkItem(l, l.from, 'from'))) : h('p', { class: 'hint', text: 'None' })),
+        h('div', null, h('div', { class: 'eyebrow', text: 'Links out' }), outs.length ? h('ul', null, outs.map((l) => linkItem(l, l.to, 'to'))) : h('p', { class: 'hint', text: 'None' })),
+        n.detail && viewById.has(n.detail) ? h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', text: 'Open detail', onclick: () => goTo(n.detail) }), h('span', { class: 'hint', text: viewById.get(n.detail).question })) : null);
+    }
+    function apply() {
+      for (const { g, id } of svgNodes) g.classList.toggle('is-selected', id === selected);
+      for (const e of svgEdges) e.path.classList.toggle('is-related', !!selected && (e.from === selected || e.to === selected));
+      for (const [id, tr] of rowFor) tr.classList.toggle('is-current', id === selected);
+      renderPanel();
+    }
+    function bind(svg) {
+      svgNodes = nodesOf(svg, v.mid);
+      svgEdges = edgesOf(svg, v.mid);
+      for (const { g, id } of svgNodes) {
+        const n = nodeById.get(id);
+        if (n.state) g.dataset.state = n.state;
+        makeNodePickable(g, `${named(n)}${n.state ? `, ${n.state}` : ''}. ${n.job}`, () => select(id));
+      }
+    }
+    return {
+      panel, bind, apply, select,
+      facts: [table('Parts', ['#', 'Part', 'Job', 'State', 'Group', 'Source', 'Detail'], partRows),
+        linkRows.length ? table('Links', ['From', 'To', 'What passes', 'Source'], linkRows, [0, 1]) : null],
+    };
+  }
+
+  function sequenceView(v) {
+    let current = 0;
+    let texts = [];
+    let lines = [];
+    const actor = (id) => v.actors.find((a) => a.id === id).label;
+    const items = v.steps.map((s, i) => h('li', { value: s.n, onclick: () => go(i) },
+      `${actor(s.from)} to ${actor(s.to)}: ${s.label}`, s.stated === false ? ' (not stated)' : '',
+      s.source ? [' ', h('span', { class: 'mono hint', text: s.source })] : null));
+    const status = h('p', { 'aria-live': 'polite' });
+    const prev = h('button', { type: 'button', text: 'Previous step', onclick: () => go(current - 1) });
+    const next = h('button', { type: 'button', class: 'primary', text: 'Next step', onclick: () => go(current + 1) });
+    const panel = h('div', { class: 'panel' }, h('h4', { text: 'Step through' }), status, h('div', { class: 'row' }, prev, next));
+    function go(i) { current = Math.max(0, Math.min(v.steps.length - 1, i)); apply(); }
+    function apply() {
+      const s = v.steps[current];
+      items.forEach((li, i) => (i === current ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current')));
+      texts.forEach((t, i) => t.classList.toggle('is-current', i === current));
+      lines.forEach((l, i) => l.classList.toggle('is-current-line', i === current));
+      status.textContent = `Step ${current + 1} of ${v.steps.length}: (${s.n}) ${actor(s.from)} to ${actor(s.to)}, ${s.label}${s.stated === false ? ' (not stated)' : ''}`;
+      prev.disabled = current === 0;
+      next.disabled = current === v.steps.length - 1;
+    }
+    function bind(svg) {
+      texts = [...svg.querySelectorAll('.messageText')];
+      lines = [...svg.querySelectorAll('.messageLine0, .messageLine1')];
+      if (lines.length !== texts.length) lines = [];
+      texts.forEach((t, i) => { t.style.cursor = 'pointer'; t.addEventListener('click', () => go(i)); });
+    }
+    return { panel, bind, apply, facts: [h('ol', { class: 'steps' }, items)] };
+  }
+
+  function statesView(v) {
+    let current = v.start;
+    let path = [v.start];
+    let svgNodes = [];
+    let svgEdges = [];
+    const stateById = new Map(v.states.map((s) => [s.id, s]));
+    const transitions = v.transitions || [];
+    const panel = h('div', { class: 'panel', 'aria-live': 'polite' });
+    const rowFor = new Map();
+    const marksOf = (s) => [s.id === v.start ? 'start' : null, s.end ? 'end' : null].filter(Boolean);
+    const moveTo = (id) => { current = id; path.push(id); apply(); };
+    const reset = () => { current = v.start; path = [v.start]; apply(); };
+
+    const stateRows = v.states.map((s) => {
+      const tr = h('tr', null, td(String(s.n), 'num'),
+        td([h('button', { type: 'button', class: 'link', text: s.label, onclick: () => moveTo(s.id) }), ' ', marksOf(s).map((m) => h('span', { class: 'mark', text: m }))]),
+        td(s.what), td(sourceText(s.source)));
+      rowFor.set(s.id, tr);
+      return tr;
+    });
+    const transRows = transitions.map((t) => h('tr', null,
+      td(num(stateById.get(t.from)), 'num'),
+      td([t.event, t.stated === false ? [' ', h('span', { class: 'mark unstated', text: 'not stated' })] : null]),
+      td(t.guard ? `[${t.guard}]` : ''), td(num(stateById.get(t.to)), 'num'), td(sourceText(t.source))));
+
+    function apply() {
+      const s = stateById.get(current);
+      for (const { g, id } of svgNodes) g.classList.toggle('is-current', id === current);
+      for (const e of svgEdges) e.path.classList.toggle('is-related', e.from === current);
+      for (const [id, tr] of rowFor) {
+        tr.classList.toggle('is-current', id === current);
+        tr.querySelector('.mark.current')?.remove();
+        if (id === current) tr.cells[1].append(h('span', { class: 'mark current', text: 'current' }));
+      }
+      const out = transitions.filter((t) => t.from === current);
+      panel.replaceChildren(
+        h('div', { class: 'eyebrow', text: 'Current state' }),
+        h('h4', null, named(s), ' ', marksOf(s).map((m) => h('span', { class: 'mark', text: m }))),
+        h('p', { text: s.what }),
+        h('dl', null, h('dt', { text: 'Source' }), h('dd', null, sourceText(s.source))),
+        h('div', { class: 'eyebrow', text: 'Events from here' }),
+        out.length ? h('div', { class: 'events' }, out.map((t) => h('button', { type: 'button', onclick: () => moveTo(t.to) },
+          `${t.event}${t.guard ? ` [${t.guard}]` : ''}${t.stated === false ? ' (not stated)' : ''} → ${named(stateById.get(t.to))}`)))
+          : h('p', { class: 'hint', text: s.end ? 'This is an end state. No event leaves it.' : 'No event leaves this state.' }),
+        h('p', { class: 'hint', text: `Path: ${path.map((id) => num(stateById.get(id))).join(' → ')}` }),
+        h('div', { class: 'row' }, h('button', { type: 'button', text: 'Start again', onclick: reset })));
+    }
+    function bind(svg) {
+      svgNodes = nodesOf(svg, v.mid);
+      svgEdges = edgesOf(svg, v.mid);
+      for (const { g, id } of svgNodes) {
+        const s = stateById.get(id);
+        makeNodePickable(g, `${named(s)}${marksOf(s).length ? `, ${marksOf(s).join(', ')}` : ''}. ${s.what}`, () => moveTo(id));
+      }
+    }
+    return {
+      panel, bind, apply,
+      facts: [table('States', ['#', 'State', 'What', 'Source'], stateRows),
+        transRows.length ? table('Transitions', ['From', 'Event', 'Guard', 'To', 'Source'], transRows, [0, 3]) : null],
+    };
+  }
+
+  function tableView(v) {
+    const rows = v.rows.map((r) => h('tr', null, r.map((c, i) => td(i === v.stateColumn ? mark(String(c)) : String(c)))));
+    const parts = [];
+    if (v.rows.length > 8) {
+      const id = `filter-${v.id}`;
+      const count = h('span', { class: 'hint', 'aria-live': 'polite' });
+      const input = h('input', { id, type: 'search', autocomplete: 'off' });
+      const run = () => {
+        const q = input.value.trim().toLowerCase();
+        let shown = 0;
+        rows.forEach((tr) => { tr.hidden = !!q && !tr.textContent.toLowerCase().includes(q); if (!tr.hidden) shown++; });
+        count.textContent = `${shown} of ${rows.length} rows`;
+      };
+      input.addEventListener('input', run);
+      run();
+      parts.push(h('div', { class: 'filter' }, h('label', { for: id, text: 'Filter rows' }), input, count));
+    }
+    parts.push(table(null, v.columns, rows, []));
+    return { facts: parts };
+  }
+
+  function decisionsView(v) {
+    const answers = new Map(v.choices.filter((c) => c.pick).map((c) => [c.n, c.pick]));
+    const sets = new Map();
+    const line = h('output', { 'aria-live': 'polite' });
+    const isOpen = (c) => !c.after || (answers.get(c.after.choice) === c.after.option && isOpen(v.choices.find((e) => e.n === c.after.choice)));
+    const answerText = () => v.choices.filter((c) => isOpen(c) && answers.has(c.n)).map((c) => `${c.n}. ${answers.get(c.n)}`).join(' ');
+    function apply() {
+      for (const c of v.choices) sets.get(c.n).disabled = !isOpen(c);
+      line.textContent = answerText() || 'No answer picked yet';
+    }
+    const fieldsets = v.choices.map((c) => {
+      const name = `${v.id}-c${c.n}`;
+      const fs = h('fieldset', null,
+        h('legend', { text: `${c.n}. ${c.question}` }),
+        c.after ? h('p', { class: 'hint', text: `Open only when choice ${c.after.choice} is ${c.after.option}.` }) : null,
+        c.options.map((o) => {
+          const id = `${name}-${o.key}`;
+          const input = h('input', { type: 'radio', name, id, value: o.key, checked: answers.get(c.n) === o.key, onchange: () => { answers.set(c.n, o.key); apply(); } });
+          return h('div', { class: 'option' }, input,
+            h('label', { for: id }, h('strong', { text: `${o.key}. ` }), o.text, c.pick === o.key ? [' ', h('span', { class: 'mark current', text: 'recommended' })] : null),
+            o.follows ? h('div', { class: 'follows', text: o.follows }) : null);
+        }));
+      sets.set(c.n, fs);
+      return fs;
+    });
+    apply();
+    return {
+      facts: [h('div', { class: 'stage' }, fieldsets),
+        h('div', { class: 'answers' }, h('span', { class: 'eyebrow', text: 'Your answers' }), line, copyButton(answerText, line, 'Copy answers'))],
+    };
+  }
+
+  const listView = (v) => ({ facts: [h(v.ordered ? 'ol' : 'ul', null, v.items.map((it) => h('li', { text: it })))] });
+  const BUILDERS = { structure: structureView, sequence: sequenceView, states: statesView, table: tableView, decisions: decisionsView, list: listView };
+
+  function renderView(v, index, total) {
+    const ctrl = BUILDERS[v.kind](v);
+    const parent = parentOf.get(v.id);
+    const notes = (title, items, none) => h('div', null, h('h4', { text: title }), items.length ? h('ul', null, items.map((x) => h('li', { text: x }))) : h('p', { class: 'hint', text: none }));
+    const diagram = v.mermaid ? h('div', { class: 'diagram', role: 'group', 'aria-label': `Diagram: ${v.question}` }, h('p', { class: 'hint', text: 'Drawing the diagram…' })) : null;
+    const src = v.mermaidSource || v.mermaid;
+    const pre = src ? h('pre', null, h('code', { text: src })) : null;
+    const article = h('article', { class: 'view', id: `v-${v.id}` },
+      h('header', null,
+        h('div', { class: 'eyebrow', text: `View ${index} of ${total} · ${KIND_NAMES[v.kind]} · ${v.id}` }),
+        h('h3', { tabindex: '-1', text: v.question }),
+        parent ? h('button', { type: 'button', class: 'link backlink', text: `Back to ${named(parent.node)} in “${parent.view.question}”`, onclick: () => goTo(parent.view.id, (c) => c?.select(parent.node.id)) }) : null),
+      diagram ? h('div', { class: `stage${ctrl.panel ? ' with-panel' : ''}` }, diagram, ctrl.panel) : null,
+      v.legend ? h('p', { class: 'legend', text: `Legend: ${v.legend}` }) : null,
+      ctrl.facts,
+      h('div', { class: 'notes' }, notes('Leaves out', v.leavesOut || [], 'Not stated.'), notes('Not verified', v.notVerified || [], 'None.')),
+      src ? h('details', { class: 'source' }, h('summary', { text: 'Mermaid source' }), h('div', { class: 'row' }, copyButton(() => src, pre, 'Copy source')), pre) : null);
+    if (ctrl.apply) ctrl.apply();
+    controllers.set(v.id, ctrl);
+    return { article, diagram, ctrl, v };
+  }
+
+  function showFallback(box, message, source) {
+    box.replaceChildren(h('div', { class: 'fallback' }, h('p', { class: 'hint', text: message }), h('pre', null, h('code', { text: source }))));
+  }
+
+  // Mermaid sets width 100%, which shrinks a wide diagram until its labels cannot be read. Keep at least 80% of
+  // the drawn size, put the panel under a diagram that does not fit beside it, and let the box scroll.
+  function fitDiagram(box, svg) {
+    svg.removeAttribute('height');
+    const natural = svg.viewBox.baseVal.width;
+    if (!natural) return;
+    const stage = box.parentElement;
+    const inner = () => box.clientWidth - 26;
+    stage.classList.remove('stacked');
+    if (natural * 0.8 > inner()) stage.classList.add('stacked');
+    svg.style.maxWidth = 'none';
+    svg.style.width = `${Math.round(Math.min(natural, Math.max(inner(), natural * 0.8)))}px`;
+  }
+
+  const tok = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  let renderSeq = 0;
+  let renderRun = 0;
+  async function renderDiagrams(items) {
+    const run = ++renderRun;
+    const drawn = items.filter((it) => it.diagram);
+    if (!window.mermaid) {
+      drawn.forEach((it) => showFallback(it.diagram, 'The diagram library did not load, so this view shows its Mermaid source. The tables state the same facts.', it.v.mermaid));
+      return;
+    }
+    // Mermaid sizes each box from measured text, so the font must be loaded first or labels are clipped.
+    try { await Promise.all([document.fonts.load('14px "IBM Plex Sans"'), document.fonts.ready]); } catch { /* offline: the fallback font is measured and drawn */ }
+    if (run !== renderRun) return;
+    mermaid.initialize({
+      startOnLoad: false, securityLevel: 'strict', suppressErrorRendering: true, theme: 'base',
+      fontFamily: tok('--font-body'),
+      themeVariables: {
+        fontFamily: tok('--font-body'), fontSize: '14px', background: tok('--surface'), textColor: tok('--ink'),
+        primaryColor: tok('--node'), primaryTextColor: tok('--ink'), primaryBorderColor: tok('--node-line'),
+        secondaryColor: tok('--accent-soft'), tertiaryColor: tok('--paper'), lineColor: tok('--muted'),
+        clusterBkg: tok('--paper'), clusterBorder: tok('--rule'), titleColor: tok('--ink'), edgeLabelBackground: tok('--surface'),
+        actorBkg: tok('--node'), actorBorder: tok('--node-line'), actorTextColor: tok('--ink'), actorLineColor: tok('--rule'),
+        signalColor: tok('--ink'), signalTextColor: tok('--ink'), labelBoxBkgColor: tok('--node'), labelBoxBorderColor: tok('--node-line'),
+        labelTextColor: tok('--ink'), loopTextColor: tok('--ink'), noteBkgColor: tok('--accent-soft'), noteTextColor: tok('--ink'), noteBorderColor: tok('--rule'),
+      },
+      flowchart: { htmlLabels: true, curve: 'basis' },
+      sequence: { mirrorActors: false },
+    });
+    for (const it of drawn) {
+      if (run !== renderRun) return;
+      const id = `dic-mermaid-${++renderSeq}`;
+      try {
+        const { svg } = await mermaid.render(id, it.v.mermaid);
+        if (run !== renderRun) return;
+        // The only innerHTML in the page: Mermaid's own SVG output, sanitised by Mermaid in strict mode.
+        it.diagram.innerHTML = svg;
+        const el = it.diagram.querySelector('svg');
+        if (el) { fitDiagram(it.diagram, el); it.ctrl.bind?.(el); }
+        it.ctrl.apply?.();
+      } catch (err) {
+        document.getElementById(id)?.remove();
+        document.getElementById(`d${id}`)?.remove();
+        showFallback(it.diagram, `Mermaid could not draw this view (${err?.message?.split('\n')[0] || 'parse error'}). Its source and the tables below state the same facts.`, it.v.mermaid);
+      }
+    }
+  }
+
+  function start() {
+    document.title = data.title;
+    document.getElementById('page-title').textContent = data.title;
+    if (data.scope) { const sc = document.getElementById('page-scope'); sc.textContent = data.scope; sc.hidden = false; }
+    const total = data.sections.reduce((t, s) => t + s.views.length, 0);
+    document.getElementById('page-count').textContent = `${data.sections.length} ${data.sections.length === 1 ? 'section' : 'sections'} · ${total} ${total === 1 ? 'view' : 'views'}`;
+    const nav = document.getElementById('page-nav');
+    const main = document.getElementById('page-views');
+    const items = [];
+    let index = 0;
+    data.sections.forEach((s, si) => {
+      const sid = `s-${si + 1}`;
+      nav.append(h('li', null, h('a', { href: `#${sid}`, text: s.title })));
+      const sec = h('section', { class: 'part', id: sid, 'aria-labelledby': `${sid}-h` },
+        h('header', null, h('div', { class: 'eyebrow', text: `Section ${si + 1}` }), h('h2', { id: `${sid}-h`, text: s.title }), s.text ? h('p', { text: s.text }) : null));
+      s.views.forEach((v) => { const it = renderView(v, ++index, total); items.push(it); sec.append(it.article); });
+      main.append(sec);
+    });
+    const rerender = () => renderDiagrams(items).catch(() => {});
+    rerender().then(() => {
+      const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) target.scrollIntoView({ block: 'start' });
+    });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rerender);
+    new MutationObserver(rerender).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
+  start();
+})();
+</script>

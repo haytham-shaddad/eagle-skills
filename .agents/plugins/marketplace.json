@@ -1,0 +1,21 @@
+{
+  "name": "eagle-skills",
+  "interface": {
+    "displayName": "Eagle skills"
+  },
+  "plugins": [
+    {
+      "name": "eagle",
+      "source": {
+        "source": "local",
+        "path": "./plugins/eagle"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL",
+        "products": ["CODEX"]
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
