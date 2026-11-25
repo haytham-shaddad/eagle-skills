@@ -1,11 +1,11 @@
 ---
 name: draw-it-clear
-description: "Shows structure, flow, states, open choices, or the work in a branch as a view the reader can decide from: a diagram paired with a table or list, or one interactive page for a large view. Use when asked for a diagram, C4 model, big picture, feature map, state machine, decision tree, naming matrix, interactive view, or dashboard of the work, and when asked for a feature, architecture, vertical-slice, and code review guide for a branch or pull request. Works on Claude Code, Codex, and Amp."
+description: "Shows structure, flow, states, open choices, or the work in a branch as a view the reader can decide from: a diagram paired with a table or list, a small text view such as a call tree or a file tree, or one interactive page for a large view. Use when asked for a diagram, C4 model, big picture, feature map, call tree, file tree, state machine, decision tree, naming matrix, interactive view, or dashboard of the work, and when asked for a feature, architecture, vertical-slice, and code review guide for a branch or pull request. Works on Claude Code, Codex, and Amp."
 ---
 
 # Draw it clear
 
-The reader decides from what is on the screen. Each view answers one question, uses the names in the code, and comes with a table or list that states the same facts in text.
+The reader decides from what is on the screen. Each view answers one question, uses the names in the code, and states its facts in text. A diagram comes with a table or list that states the same facts. A table or a text view is that text.
 
 The skill produces views. It does not change code, and it does not publish outside the session unless the user asks.
 
@@ -24,15 +24,19 @@ Done when each planned view has one question.
 | What does this give its users? | Feature map: each feature, its state (existing, changed, new, deferred), and where it lives | The same rows as a table |
 | What are the parts, and which part talks to which? | C4 diagram at the least detailed level that answers: context first, then container, then component. One level in each diagram | A table of the parts: name, job, state |
 | What happens, in what order? | Sequence or flow diagram of one concrete request, traced end to end | A numbered list of the steps |
+| What does one call run, from its entry point down, in the code that exists? | Call tree: an indented tree in a text block, one line for each call | The tree is the view |
 | Which states can this be in, and what moves it between them? | State view: the states, and the events that move between them | A table of the transitions: from, event, condition, to |
 | Which choices are open, and what follows from each? | Decision tree, with the whole tree before any single choice | A numbered table of choices with lettered options, as haytham-mode asks |
 | How does the work split by slice and layer? | Slice table: one row for each vertical slice, one column for each layer, files in the cells | The table is the view |
-| What changed? | Before and after, side by side | A table: item, before, after |
+| Which files make this up, and what does each one do? | File tree: the folders and files in a text block, with one short comment for each entry | The tree is the view |
+| What changed? | When the change is a few lines of a call tree, a file tree, or a list that already exists: that shape as a `diff` block. Otherwise before and after, side by side | A `diff` block is the view. Before and after comes with a table: item, before, after |
 | What are the limits and settings, and where is each one set? | Settings table: name, value, where it is set | The table is the view |
 | What are things called, and is the naming consistent? | Naming matrix: rows are responsibilities, columns are layers or roles | The table is the view |
 | What will the code look like? | Not this skill. Use `vibe-it-fast` for call sites, signatures, and pseudo-code | |
 
 Use a table alone when the facts have no arrows. Draw a diagram when the question is about relations, order, or branching.
+
+When two views answer the question, pick the smaller one: a table or a text view before a diagram. Use a call tree when one call goes down through nested calls. Use a sequence diagram when several parts send to each other, or when a reply matters.
 
 Done when each question has a view from this table, or a stated reason for another form.
 
@@ -46,14 +50,18 @@ Done when each question has a view from this table, or a stated reason for anoth
 - Mark the state of a part (existing, changed, new, removed) in its label or shape. Do not use color as the only mark. Add a one-line legend when a color or shape carries meaning.
 - Number the parts or steps, and use the same numbers in the text that goes with the view, so that the user can answer by number. In a Mermaid label, write the number as `(1)`. Mermaid reads a label that begins with `1. ` as a list and does not draw it.
 - Draw a link that no source states as a dashed line. Say so in the legend, and list it under the facts not verified. In a sequence diagram a dashed arrow means a return, and a state diagram has no dashed arrow. In both, keep the arrow solid and end its label with "(not stated)".
+- In a call tree or a file tree, indent one level for each call or folder. End a line with its `path:line` when the line is a claim about behavior. In a file tree, the entry's own path is the source of its comment. Mark a changed, new, or removed line with that word in brackets. In a `diff` block the `+` or `-` is the mark, so add no word. End a line that no source states with "(not stated)", and list it under the facts not verified.
+- Keep only the parts, calls, files, and states that the question needs. In a tree, put what you leave out of a folder or a call on one line, such as `… 12 more files`.
 - State what the view leaves out.
-- Take every fact from the code, the diff, or a cited document. Cite `path:line` in the text for each claim about behavior.
+- Take every fact from the code, the diff, or a cited document. Cite `path:line` in the text for each claim about behavior. When a source states a fact and gives no line, write "(no line)" where the `path:line` would go, and list the fact under the facts not verified. Keep "(not stated)" and the dashed line for a link or a step that no source states.
 
 Done when every box and arrow has a label, the text states every fact the diagram shows, and each behavior claim has a source.
 
 ## 4. Render and check
 
 Build an interactive page, as step 5 says, in three cases: the question needs more than nine boxes in all, so that step 3 splits it into an overview and details; the user asks for an interactive view; or the work is a branch guide. Render every other view as this step says.
+
+A table or a text view needs no rendering. Put it in the reply and skip the three steps below.
 
 1. Write the diagram as Mermaid source. Write a C4 diagram as a Mermaid flowchart, with a subgraph for each boundary. Do not use Mermaid's C4 diagram types, such as `C4Container`: they are experimental, and some hosts cannot render them. Write a state view as `stateDiagram-v2`.
 2. Render it with what the host has:
@@ -62,7 +70,7 @@ Build an interactive page, as step 5 says, in three cases: the question needs mo
    - **Any other host.** Use the host's own drawing or page tool when it has one. Otherwise write an HTML or SVG file to the repository's location for temporary agent files and give its path.
 3. Look at the rendered result when the host lets you. If you cannot see it, say that the rendering is not checked.
 
-Done when the view is rendered or its file path is given, the Mermaid source is included, and the reply says whether the rendering was checked.
+Done when the view is rendered or its file path is given, the Mermaid source is included, and the reply says whether the rendering was checked. For a table or a text view, done when it is in the reply.
 
 ## 5. Interactive page
 
@@ -98,7 +106,7 @@ Done when all seven sections are present or marked "none", every changed file is
 
 ## Output
 
-- **A single view.** The question, the rendered view, its Mermaid source, the table or list that goes with it, what it leaves out, the facts not verified, and whether the rendering was checked.
+- **A single view.** The question, the rendered view, its Mermaid source, the table or list that goes with it, what it leaves out, the facts not verified, and whether the rendering was checked. A table or a text view has no Mermaid source and no rendering check.
 - **An interactive page.** The paths of `index.html` and `guide.md`, the facts not verified, and whether the page was checked.
 - **A branch guide.** The page and `guide.md`, its scope (target branch and head commit), and the list of facts not verified.
 
