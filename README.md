@@ -41,19 +41,17 @@ Each rule in these three skills is tied to its source. To see why a rule exists,
 
 ## Install the plugin
 
-In the commands, replace `OWNER` with the GitHub account that hosts this repository.
-
 On Claude Code:
 
 ```bash
-claude plugin marketplace add OWNER/eagle-skills
+claude plugin marketplace add haytham-shaddad/eagle-skills
 claude plugin install eagle@eagle-skills
 ```
 
 On Codex:
 
 ```bash
-codex plugin marketplace add OWNER/eagle-skills
+codex plugin marketplace add haytham-shaddad/eagle-skills
 codex plugin add eagle@eagle-skills
 ```
 
