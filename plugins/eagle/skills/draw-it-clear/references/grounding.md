@@ -38,6 +38,17 @@ Researched 2026-11-20. **[checked]** means the source was read and the claim is 
 | 3. Calls between parts | They go in the overview when a diagram is split. | First blind dry run, 2026-11-20; owner picked the fix [own] |
 | 3. Dashed link | A link no source states is dashed and listed as not verified. | First blind dry run, 2026-11-20; owner picked the fix [own]. The first run did this unprompted. |
 | 6. Where the guide is stored | The repository's location for temporary agent files. | First blind dry run, 2026-11-20; owner picked the fix [own] |
+| 2. Call tree | An indented tree in a text block for what one call runs. | show-me by Dex Horthy, HumanLayer, MIT: runtime control flow as an indented call tree in a text block (https://raw.githubusercontent.com/humanlayer/skills/main/plugins/show-me/skills/show-me/SKILL.md) [read by a fetch agent on 2026-11-24, not by the editing session]. Owner picked option a of decision 1 on 2026-11-24 [checked] |
+| 2. File tree | Folders and files in a text block, one short comment for each entry. | show-me: a shallow file tree with one comment for each entry, for file responsibility or a broad refactor [fetch agent, 2026-11-24]. Same owner decision [checked] |
+| 2. Diff block | A change to a shape that exists is shown as that shape in a `diff` block. | show-me: "Use `diff` when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic." [fetch agent, quoted, 2026-11-24]. Same owner decision [checked] |
+| 2. Smaller view first | When two views answer, pick the smaller one. | show-me: "Pick the smallest view that makes the key point clear." [fetch agent, quoted, 2026-11-24]. Same owner decision [checked] |
+| 2. Call tree or sequence diagram | A call tree for one call going down; a sequence diagram when parts send to each other or a reply matters. | [own]. show-me does not say when to pick which. |
+| Intro and 4. A text view is its own text | A call tree, a file tree, or a `diff` block needs no paired table and no rendering. | Owner picked option a of decision 2 on 2026-11-24 [checked]. The table-only views already said "The table is the view" [checked] |
+| 3. Keep only what the question needs | Leave out the rest, and put it on one line in a tree. | show-me guidance: keep only the calls, files, props, states, and boundaries that the current question needs [fetch agent, 2026-11-24]. The one-line form is [own]. |
+| 3. Marks in a tree | `path:line` at the end of a behavior line, the state of a line as a word in brackets, "(not stated)" for a line with no source. | [own]. They carry the existing rules for sources, state marks, and unstated links over to a text view. show-me has no rule for sources. |
+| 3. "(no line)" | A fact that a source states with no line gets "(no line)" and is listed as not verified. "(not stated)" stays for what no source states. | Blind run of 2026-11-25: the run gave both kinds the same mark. Owner picked option a of gap 1 on 2026-11-25 [checked]. The page already listed an item with no source apart from an inferred one. |
+| 3. Sign in a `diff` block | The `+` or `-` is the mark, with no word. | Blind run of 2026-11-25: the run wrote both. Owner picked option a of gap 2 [checked] |
+| 3. Source of a file tree comment | The entry's own path. | Blind run of 2026-11-25: the run listed every comment as not verified. Owner picked option a of gap 3 [checked] |
 
 Blind dry runs on 2026-11-20, Sonnet at high effort, cases in `evals/cases.md`. The first run matched all six cases, after one case was corrected: case 6 expected "Limits and settings: none" while its facts held a 64-character limit. It reported five gaps. After the fixes marked above, a second run of cases 1, 2, 5, and 6 matched all four. No diagram was rendered or looked at in the first two runs. The second run wrote C4 diagrams in Mermaid's C4 syntax, where the first used flowcharts; step 4 now requires flowcharts. A third run of cases 2 and 6 on the same day matched both: all five C4 diagrams were flowcharts with a subgraph for each boundary, and none used the C4 types. Its six diagrams were then rendered with Mermaid 11.4.1 in a browser, and all six rendered without an error. A fourth run of cases 1, 2, and 6 tested three more rules. Cases 1 and 6 matched: unstated steps in the sequence diagram kept solid arrows and said "not stated" in their labels, and the guide was a Markdown file under `.ai-team/` whose architecture diagrams were also rendered in the reply. Case 2 followed the rule for boxes of another part, but the web app's detail came out as two diagrams; the rule was revised afterwards. Its eight diagrams rendered in Mermaid 11.4.1 without an error. A fifth run of case 2 against the revised rule matched: one overview and one detail diagram for each container, with 3, 8, 6, and 4 boxes, and the admin client shown as one box in the web app's detail. Its four diagrams also rendered without an error. Still open: how to draw a step whose caller is unknown, and how to name the guide file. Still open from the runs: the skill does not say how to show state when the facts give none. The cases and the skill have the same author.
 
@@ -61,3 +72,29 @@ Rejected on 2026-11-21:
 - An interactive page for every view. A table already answers a small view.
 - Filter marks for the state of a part in a structure view. Nobody asked for them.
 - A "send answers to the chat" button. A page opened from a file has no channel to the chat, so the page copies the answer line.
+
+Text views, added 2026-11-24.
+
+- The owner asked for a comparison with show-me, a skill by Dex Horthy at HumanLayer (MIT, version 1.0.1). The survey is `draw-it-clear-show-me/wheels.md` in the owner's working notes. It also covers pstack's `teach` and Matt Pocock's `teach`.
+- Taken from show-me: the call tree, the file tree, the `diff` block, the smaller-view rule, and the rule to keep only what the question needs.
+- Not taken, each by an owner decision of 2026-11-24 or an earlier recorded one:
+  - Pseudocode, the component tree, and the whole code block. Code shape stays in `vibe-it-fast`.
+  - One HTML file written by hand. Rejected on 2026-11-21; `see-it-first` shows screens.
+  - Brief prose with no text beside a diagram. A diagram keeps its table or list.
+  - The series of diagrams that each add one part, from pstack's `teach`. It stays there.
+- Tested by the blind run of 2026-11-25, below.
+- Open: whether the lines of a tree are numbered; and the interactive page has no kind for a text view, so a text view goes in the reply only.
+
+Blind run on 2026-11-25, Sonnet at high effort, five situations: cases 10, 11, and 12, and cases 1 and 7 to catch a regression. The agent worked from a copy of the skill that held no eval cases and no grounding. The parent read all five replies.
+
+- Case 10 matched: a call tree in a text block, each sourced line with its `path:line`, the event line marked "(not stated)" and listed as not verified, no diagram, and no table.
+- Case 11 matched: a file tree with a comment for each entry, `CsvWriter.cs` shown, and one line for the 13 other files.
+- Case 12 matched: one `diff` block of the call tree with a `+` line and a `-` line, and no second tree or table.
+- Cases 1 and 7 matched. The smaller-view rule did not turn the sequence view or the state view into a text view. The agent chose the sequence view because several parts send to each other.
+- One deviation in case 1: the run wrote "(not stated)" on two steps that the facts state with no line. The case expects the mark only on steps that the facts do not state.
+- Gaps the run reported. The first three were fixed on 2026-11-25, as the rows above say, and no case has run against the fixed wording:
+  - "(not stated)" is defined for a line that "no source states". A fact that a document states with no line fits neither that mark nor a `path:line`. The run marked both kinds the same way. Case 10 expects the mark on such a line, which the page's rule for an item with no source does not.
+  - In a `diff` block the run wrote both the `+` or `-` and the word in brackets. The skill does not say that the sign is enough.
+  - Each comment in a file tree is a claim with no `path:line`, so the run listed every comment as not verified.
+  - A `diff` block keeps the line numbers from before the change. The run flagged them itself.
+  - The skill does not say where a call goes in a tree when its order is not known.
