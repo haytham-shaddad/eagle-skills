@@ -23,6 +23,7 @@ Run each of the owner's skills at its moment. The moments hold inside a playbook
 | The user approves work or leaves a run unattended, and before any work the user did not name | `pace-it-safe` | At the start of a playbook, and in Autonomous run |
 | A reply shows structure, flow, open choices, or the work in a branch | `draw-it-clear` | In any reply |
 | The user asks how code would look before it is written | `vibe-it-fast` | In any reply |
+| The user asks for a skeleton or stubs before implementation | `stub-it-fast`. It calls `find-its-tests` for the test list | After `earn-its-place` approves the plan, before a delegate implements it |
 | The user asks how a screen would look before it is built or changed | `see-it-first` | In place of the Prototype playbook's scratch pages, before the Feature playbook |
 
 ## Decisions and execution
