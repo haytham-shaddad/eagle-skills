@@ -23,6 +23,8 @@ The command writes `DIR/index.html` and `DIR/guide.md`. With `--artifact`, `inde
 ```
 
 - `title` is the page's name, in two to four words.
+- Each section is a tab of the page. A section with more than one view shows one view at a time, with a tab for each view. A page with one section shows no section tabs.
+- The page's address for a section is `#s-` followed by the section's number, counted from 1. That address opens the section's first view.
 - `scope` is optional. A branch guide gives the target branch and the head commit.
 - A single view is one section with one view.
 
@@ -37,6 +39,10 @@ The command writes `DIR/index.html` and `DIR/guide.md`. With `--artifact`, `inde
 | `notVerified` | No | Facts the view shows that no source states. The command adds each link, step, and transition that has `"stated": false` or no `source`. |
 
 A `source` is `path:line`, a path, or the name of a document. Give one for each link, step, and transition. Leave it out when you have none, and the command lists the item as not verified.
+
+Write a path relative to the repository or solution root, with forward slashes. The page finds file references in all of its text: sources, table cells, list items, steps, and notes. A reference is a file name with a known source or document extension, with or without folders and a line, such as `ChatController.cs`, `src/Chat/ChatController.cs:40`, or `ChatController.cs:40-52`. The page shows the file name and line, and a click copies `path:line` as written, with the first line of a range. The reader pastes it into VS Code's Quick Open (Ctrl+P) or Rider's Go to File (Ctrl+Shift+N).
+
+A lone line, such as `:52` after a space, `(`, or `,`, is a line of the last file named before it in the same string, as in `ChatController.cs: Create (:40), Send (:52)`. Name the file in each string that gives a line. A string such as `Error paths (:386, :398)` names no file, so its lines stay text.
 
 `"stated": false` means that no source states the item and you inferred it. A fact that a source states, but with no line number, is stated: give the path or the document as its source.
 

@@ -74,11 +74,11 @@ Done when the view is rendered or its file path is given, the Mermaid source is 
 
 ## 5. Interactive page
 
-One page holds the views. The reader opens a part to see its inside, steps through a request, moves through a state view by its events, filters a long table, and answers open choices by number.
+One page holds the views. Each section of the data is a tab, and the page shows one view at a time. The reader opens a part to see its inside, steps through a request, moves through a state view by its events, filters a long table, answers open choices by number, maximizes a diagram to the size of the window, and copies any `path:line` in the page to open it in the editor.
 
 1. Write the data file as `references/page-data.md` says. Write only the data. The build command writes the Mermaid source, the tables, the page, and the Markdown from that one file, so they cannot disagree.
 2. Run `node <skill dir>/assets/build.mjs DATA.json --out DIR`, with `DIR` in the repository's location for temporary agent files. The command refuses data that breaks a rule, such as a view with more than nine boxes or a link to a part that does not exist. Correct the data file. Do not edit the page that the command wrote.
-3. Open `DIR/index.html` when the host lets you, and check that each diagram is drawn. The page loads Mermaid from the network. When that fails, each view shows its Mermaid source and its table. If you cannot open the page, say that the rendering is not checked.
+3. Open `DIR/index.html` when the host lets you, and check that the diagram of each view is drawn. The page draws a diagram when its view is first shown, so open each tab and each view. The page loads Mermaid from the network. When that fails, each view shows its Mermaid source and its table. If you cannot open the page, say that the rendering is not checked.
 4. Give the reader both files: `index.html` to use, and `guide.md`, which states the same facts as Markdown with Mermaid blocks. When the user asks for a link on Claude Code desktop, build with `--artifact` and publish that page as a private artifact.
 
 If the host cannot run Node, say so. Then write each view by hand as a Mermaid block with its table, in one Markdown file. Do not write a page by hand.
