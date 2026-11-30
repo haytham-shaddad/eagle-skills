@@ -47,6 +47,9 @@ Researched 2026-11-20. **[checked]** means the source was read and the claim is 
 | 3. Keep only what the question needs | Leave out the rest, and put it on one line in a tree. | show-me guidance: keep only the calls, files, props, states, and boundaries that the current question needs [fetch agent, 2026-11-24]. The one-line form is [own]. |
 | 3. Marks in a tree | `path:line` at the end of a behavior line, the state of a line as a word in brackets, "(not stated)" for a line with no source. | [own]. They carry the existing rules for sources, state marks, and unstated links over to a text view. show-me has no rule for sources. |
 | 3. "(no line)" | A fact that a source states with no line gets "(no line)" and is listed as not verified. "(not stated)" stays for what no source states. | Blind run of 2026-11-25: the run gave both kinds the same mark. Owner picked option a of gap 1 on 2026-11-25 [checked]. The page already listed an item with no source apart from an inferred one. |
+| 5. Tabs | Each section is a tab, and the page shows one view at a time. `guide.md` stays one file, because Markdown has no tabs. | Owner, 2026-11-28: "Use tabs/pages instead of a long single page." [checked]. One view at a time, and not only one section, because an overview and its detail views often share one section, as in case 2 [own]. |
+| 5. Maximize | A drawn diagram has a button that fills the window with the diagram and its details panel. Esc restores it. | Owner, 2026-11-28: "Add Maximize button to diagrams if possible in format and viewers." [checked]. The page fills its own window, not the screen, so the button also works inside an artifact frame, where the full-screen API can be blocked [own, not checked in an artifact]. `guide.md` and Mermaid in a chat have no button; the viewer decides. |
+| 5. Source links | Each file reference in the page's text shows its file name and line, and a click copies `path:line` as written. | Owner, 2026-11-30: "make file:line references clickable so that I can navigate to them when viewing the HTML report in Rider, VS, or VS Code" [checked]. Editor links came first: `vscode://` opened VS Code and `jetbrains://rider/navigate/reference` opened Rider from outside, but inside Rider's built-in HTML preview a Rider link opened an empty window and never reached Rider [checked, owner, 2026-11-30]. Rider 2026.3's built-in server returns 404 on `/api/file` [checked]. Owner, 2026-11-30: "Let's just simplify and Copy links on click", "For VS Code too", and a limit on the shown path so the table keeps room for its other columns [checked]. Owner, 2026-11-30: "show the file name/line but hide parent folders", and "links in other tabs ... should be clickable too" [checked]. Owner, 2026-11-30: "Review guide still has missing links" [checked, screenshot]. |
 | 3. Sign in a `diff` block | The `+` or `-` is the mark, with no word. | Blind run of 2026-11-25: the run wrote both. Owner picked option a of gap 2 [checked] |
 | 3. Source of a file tree comment | The entry's own path. | Blind run of 2026-11-25: the run listed every comment as not verified. Owner picked option a of gap 3 [checked] |
 
@@ -98,3 +101,25 @@ Blind run on 2026-11-25, Sonnet at high effort, five situations: cases 10, 11, a
   - Each comment in a file tree is a claim with no `path:line`, so the run listed every comment as not verified.
   - A `diff` block keeps the line numbers from before the change. The run flagged them itself.
   - The skill does not say where a call goes in a tree when its order is not known.
+
+Tabs and maximize, added 2026-11-28.
+
+- Checked by the editing session in headless Edge over the DevTools protocol, with the page built from `assets/example.json` [checked]:
+  - A fresh load opens the first view at the top. A fresh load of `#v-build-states` or `#s-3` opens that view or that section's first view.
+  - On an open page, a view tab and a change of address each show the right tab and view. Each of the eight views draws its diagram when shown.
+  - The arrow keys, Home, and End move between the section tabs.
+  - Maximize fills the window and the button reads "Restore". Esc restores. "Open detail" in a maximized panel restores and opens the detail view.
+  - A switch to the dark theme draws the shown diagram again.
+  - With the Mermaid address blocked, each diagram view shows its source, no Maximize button, and the tabs still work.
+  - The page threw no error and logged no console error.
+- Not checked: a narrow window, a published artifact, and a run by another agent.
+
+Source links, added 2026-11-30.
+
+- Checked by the editing session [checked]:
+  - Editor links, since replaced: `vscode://file/<absolute path>:<line>` opened the file in VS Code. `jetbrains://rider/navigate/reference?project=<solution name>&path=<path from the solution folder>:<line>` opened the file in Rider when Windows passed it on. Inside Rider's built-in HTML preview, the owner's click opened an empty window, and the JetBrains handler logged no request.
+  - A first copy version made a button only for a whole source or table cell that named a file under the Git root, and showed the last two path parts. On the owner's guide, a cell with `…SpeechToTextSession.cs:25, :398` stayed text, references in other tabs stayed text, and the shown parts hid the file name and line [checked, owner's screenshot, 2026-11-30]. The guide's paths were relative to the solution, not the Git root.
+  - The page now finds references in its text. Rebuilt from the owner's guide data, `guide-data.json` in `full-review-13317`, every tab with references showed them as buttons labeled with the file name and line, such as `OpenAICompatibleRealtimeSpeechToTextSession.cs:355`. `, :13` became a second button for the same file. No `name.ext:line` text was left outside headings, diagrams, and code. Before the extension had to be lowercase, `tests/Sedco.BotPlatform.Application.Tests`, a folder, became a button; after, it stayed text.
+  - In headless Edge over the DevTools protocol, a click copied `plugins/eagle/skills/draw-it-clear/assets/build.mjs:40` and showed "Copied". With no clipboard access, the click showed the full path and selected it. A click on a reference did not move the step in a sequence. The details panel, which is rebuilt on each selection, showed its references as buttons. The page logged no error.
+  - On the owner's rebuilt guide, file names with no folder and no line, such as `ChatState.cs`, and lone lines, such as `(:135)` and `to :140`, stayed text [checked, owner's screenshot, 2026-11-30]. After a known extension became enough and a lone line took the last file named before it in the same string, the page showed 151 buttons over 15 views, and the read-order list had no reference left as text. Seven lone lines stayed text, in four strings that name no file, such as `Byte counts per commit (:214, :341, :417)`. The page cannot know their file, so `page-data.md` now asks the writer to name the file in each string that gives a line.
+- Not checked: a click inside Rider's, VS Code's, or Visual Studio's built-in browser; pasting into Quick Open or Go to File.

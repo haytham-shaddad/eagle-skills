@@ -4,7 +4,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
-/* Layout: one reading column of drawing sheets; each sheet pairs a diagram with its controls, then the same facts as text. */
 :root {
   --paper: #eef1f3; --surface: #ffffff; --ink: #18212b; --muted: #55626e; --rule: #d3d9df;
   --accent: #24579b; --accent-soft: #e1e9f5; --node: #ffffff; --node-line: #5d6a77;
@@ -56,9 +55,15 @@ code, pre, .mono { font-family: var(--font-mono); font-size: 0.86em; }
 .titleblock { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: end; border: 1.5px solid var(--ink); background: var(--surface); padding: 16px 18px; }
 .titleblock .scope { color: var(--muted); grid-column: 1 / -1; }
 .sheetcount { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); text-align: right; }
-nav.contents ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
-nav.contents a { font-weight: 500; text-decoration: none; }
-nav.contents a:hover { text-decoration: underline; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1.5px solid var(--ink); }
+.tabs [role="tab"] { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--muted); background: var(--paper); border: 1px solid var(--rule); border-bottom: 0; border-radius: 3px 3px 0 0; padding: 6px 14px; margin-bottom: -1.5px; }
+.tabs [role="tab"][aria-selected="true"] { color: var(--ink); background: var(--surface); border-color: var(--ink); border-bottom: 1.5px solid var(--surface); }
+.tabs.view-tabs { border-bottom-width: 1px; border-bottom-color: var(--rule); }
+.tabs.view-tabs [role="tab"] { font-family: var(--font-body); font-weight: 500; font-size: 0.86rem; max-width: 26rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: -1px; }
+.tabs.view-tabs [role="tab"][aria-selected="true"] { border-color: var(--rule); border-bottom: 1px solid var(--surface); }
+.pager { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.pager button { max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pager .next { margin-inline-start: auto; }
 .eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 
 section.part { display: grid; gap: 18px; scroll-margin-top: 16px; }
@@ -77,6 +82,17 @@ article.view h3:focus-visible { outline: 2px solid var(--accent); }
 .diagram svg { display: block; margin: 0 auto; max-width: none; height: auto; }
 .diagram .fallback { display: grid; gap: 8px; }
 .diagram .fallback pre { margin: 0; white-space: pre; overflow-x: auto; }
+.figure { display: grid; gap: 8px; min-width: 0; align-content: start; }
+.toolbar { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+.toolbar .hint { display: none; }
+.stage.is-max { position: fixed; inset: 0; z-index: 100; padding: 16px max(16px, env(safe-area-inset-left, 0px)); background: var(--paper); grid-template-rows: minmax(0, 1fr); }
+@media (min-width: 860px) { .stage.is-max.with-panel { grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem); } }
+@media (max-width: 859px) { .stage.is-max.with-panel { grid-template-rows: minmax(0, 1fr) auto; } .stage.is-max .panel { max-height: 40vh; } }
+.stage.is-max .figure { grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
+.stage.is-max .diagram { overflow: auto; min-height: 0; }
+.stage.is-max .panel { position: static; overflow-y: auto; max-height: 100%; background: var(--surface); }
+.stage.is-max .toolbar .hint { display: inline; }
+html.has-max, html.has-max body { overflow: hidden; }
 .legend { color: var(--muted); font-size: 0.88rem; }
 
 .panel { border: 1px solid var(--rule); border-top: 3px solid var(--accent); padding: 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
@@ -112,6 +128,8 @@ th, td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom
 th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 500; white-space: nowrap; }
 td.num, th.num { font-variant-numeric: tabular-nums; width: 1%; white-space: nowrap; }
 td .mono { overflow-wrap: anywhere; }
+button.src { font: inherit; overflow-wrap: anywhere; text-decoration-style: dotted; }
+button.src:hover { text-decoration-style: solid; }
 tr.is-current td { background: var(--accent-soft); }
 tr.is-current td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
 .filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -162,7 +180,6 @@ legend { font-weight: 600; padding: 0 4px; }
     <div class="sheetcount" id="page-count"></div>
     <p class="scope" id="page-scope" hidden></p>
   </header>
-  <nav class="contents" aria-label="Sections"><ol id="page-nav"></ol></nav>
   <main id="page-views" class="views"></main>
 </div>
 
@@ -190,7 +207,55 @@ legend { font-weight: 600; padding: 0 4px; }
   const num = (x) => `(${x.n})`;
   const named = (x) => `(${x.n}) ${x.label}`;
   const mark = (state) => h('span', { class: 'mark', 'data-state': state, text: state });
-  const sourceText = (s) => (s ? h('span', { class: 'mono', text: s }) : h('span', { class: 'hint', text: 'No source' }));
+  const sourceText = (s, cls = 'mono') => (s ? h('span', { class: cls, text: s }) : h('span', { class: 'hint', text: 'No source' }));
+
+  // A file reference anywhere in the page's text shows its file name and line, and a click copies "path:line" for
+  // VS Code's Quick Open (Ctrl+P) or Rider's Go to File (Ctrl+Shift+N). A link to an editor does not open from inside
+  // an IDE's built-in preview. Only known extensions count, so "e.g." and "Sedco.BotPlatform.Tests" stay text. A lone
+  // ":398" after a space, "(", or "," is a line of the last file named before it in the same text.
+  const FILE_REF = /(?<![\w./\\:-])((?:[\w.-]+[/\\])*[\w-][\w.-]*\.(?:cs|csx|razor|cshtml|vb|fs|fsx|ts|tsx|js|jsx|mjs|cjs|vue|svelte|json|jsonc|md|mdx|yml|yaml|xml|xaml|axaml|csproj|fsproj|vbproj|props|targets|sln|slnx|config|resx|html|htm|css|scss|less|sql|py|go|rs|java|kt|kts|swift|c|h|cpp|hpp|rb|php|sh|ps1|psm1|bat|cmd|toml|ini|txt|proto|graphql|tf|bicep))(?::(\d+(?:-\d+)?))?(?![\w-])|(?<=^|[\s(,]):(\d+(?:-\d+)?)(?![\w-])/g;
+  const NO_REFS = 'svg, pre, code, button, script, style, textarea, select, option, label, h1, h2, h3, .diagram, .eyebrow, .tabs, .pager';
+  function refButton(path, lines, label) {
+    const copy = lines ? `${path}:${lines.split('-')[0]}` : path;
+    const btn = h('button', { type: 'button', class: 'link src', text: label, title: `${path}${lines ? `:${lines}` : ''}\nClick to copy ${copy}` });
+    let timer;
+    const show = (text) => { btn.textContent = text; clearTimeout(timer); timer = setTimeout(() => { btn.textContent = label; }, 1800); };
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const fallback = () => { btn.textContent = copy; selectText(btn); };
+      try { navigator.clipboard.writeText(copy).then(() => show('Copied'), fallback); } catch { fallback(); }
+    });
+    return btn;
+  }
+  function linkText(node) {
+    const text = node.nodeValue;
+    const out = [];
+    let at = 0;
+    let last = null;
+    for (const m of text.matchAll(FILE_REF)) {
+      const [whole, path, lines, lone] = m;
+      if (lone && !last) continue;
+      out.push(text.slice(at, m.index));
+      if (lone) out.push(refButton(last, lone, `:${lone}`));
+      else {
+        const name = path.split(/[/\\]/).pop();
+        out.push(refButton(path, lines, lines ? `${name}:${lines}` : name));
+        last = path;
+      }
+      at = m.index + whole.length;
+    }
+    if (!out.length) return;
+    out.push(text.slice(at));
+    node.replaceWith(...out.filter((x) => x !== ''));
+  }
+  function linkRefs(root) {
+    if (root.nodeType === Node.TEXT_NODE) { if (!root.parentElement?.closest(NO_REFS)) linkText(root); return; }
+    if (root.nodeType !== Node.ELEMENT_NODE || root.closest(NO_REFS)) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement.closest(NO_REFS) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(linkText);
+  }
   const table = (caption, head, rows, numCols = [0]) => h('div', { class: 'tablebox' },
     h('table', null,
       caption ? h('caption', { text: caption }) : null,
@@ -223,13 +288,68 @@ legend { font-weight: 600; padding: 0 4px; }
     if (v.kind === 'structure') v.nodes.forEach((n) => { if (n.detail) parentOf.set(n.detail, { view: v, node: n }); });
   }));
   const controllers = new Map();
+  const itemById = new Map();
+  const sections = [];
+  let sectionTabs = null;
+  let shown = null;
+  let maximized = null;
+
+  function tabList(label, cls, entries, onPick) {
+    const tabs = entries.map((e, i) => h('button', { type: 'button', role: 'tab', id: e.id, 'aria-controls': e.controls, title: e.title, onclick: () => onPick(i) }, e.text));
+    const el = h('div', {
+      role: 'tablist', 'aria-label': label, class: `tabs ${cls}`,
+      onkeydown: (ev) => {
+        const i = tabs.indexOf(document.activeElement);
+        const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[ev.key];
+        if (i < 0 || j == null) return;
+        ev.preventDefault();
+        const k = (j + tabs.length) % tabs.length;
+        onPick(k);
+        tabs[k].focus();
+      },
+    }, tabs);
+    const set = (i) => tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+    return { el, set };
+  }
+
+  function show(viewId, record = true) {
+    const it = itemById.get(viewId);
+    if (!it) return false;
+    if (maximized) setMax(maximized, false);
+    for (const sec of sections) sec.el.hidden = sec !== it.section;
+    sectionTabs?.set(it.section.index);
+    for (const x of it.section.items) x.article.hidden = x !== it;
+    it.section.tabs?.set(it.section.items.indexOf(it));
+    shown = it;
+    // Not on load: the browser scrolls to a fragment that is in the address when loading ends.
+    if (record) try { history.replaceState(null, '', `#v-${viewId}`); } catch { /* a sandboxed frame may refuse; the page still works */ }
+    renderDiagrams([it]).catch(() => {});
+    return true;
+  }
 
   function goTo(viewId, then) {
+    if (!show(viewId)) return;
     const target = document.getElementById(`v-${viewId}`);
-    if (!target) return;
     target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
     target.querySelector('h3').focus({ preventScroll: true });
     if (then) then(controllers.get(viewId));
+  }
+
+  function refit(it) {
+    const svg = it.diagram?.querySelector('svg');
+    if (svg) fitDiagram(it.diagram, svg);
+  }
+
+  function setMax(it, on) {
+    if (!on && maximized !== it) return;
+    if (on && maximized) setMax(maximized, false);
+    it.stage.classList.toggle('is-max', on);
+    document.documentElement.classList.toggle('has-max', on);
+    it.maxBtn.textContent = on ? 'Restore' : 'Maximize';
+    it.maxBtn.setAttribute('aria-pressed', String(on));
+    maximized = on ? it : null;
+    refit(it);
+    it.maxBtn.focus({ preventScroll: true });
   }
 
   function makeNodePickable(g, label, onPick) {
@@ -289,7 +409,7 @@ legend { font-weight: 600; padding: 0 4px; }
       const linkItem = (l, otherId, dir) => {
         const other = nodeById.get(otherId);
         return h('li', null, h('button', { type: 'button', class: 'link', text: `${dir} ${named(other)}`, onclick: () => select(other.id) }),
-          `: ${l.label}`, l.stated === false ? ' (not stated)' : '', l.source ? [' ', h('span', { class: 'mono', text: l.source })] : null);
+          `: ${l.label}`, l.stated === false ? ' (not stated)' : '', l.source ? [' ', sourceText(l.source)] : null);
       };
       const ins = (v.links || []).filter((l) => l.to === n.id);
       const outs = (v.links || []).filter((l) => l.from === n.id);
@@ -333,7 +453,7 @@ legend { font-weight: 600; padding: 0 4px; }
     const actor = (id) => v.actors.find((a) => a.id === id).label;
     const items = v.steps.map((s, i) => h('li', { value: s.n, onclick: () => go(i) },
       `${actor(s.from)} to ${actor(s.to)}: ${s.label}`, s.stated === false ? ' (not stated)' : '',
-      s.source ? [' ', h('span', { class: 'mono hint', text: s.source })] : null));
+      s.source ? [' ', sourceText(s.source, 'mono hint')] : null));
     const status = h('p', { 'aria-live': 'polite' });
     const prev = h('button', { type: 'button', text: 'Previous step', onclick: () => go(current - 1) });
     const next = h('button', { type: 'button', class: 'primary', text: 'Next step', onclick: () => go(current + 1) });
@@ -420,7 +540,7 @@ legend { font-weight: 600; padding: 0 4px; }
   }
 
   function tableView(v) {
-    const rows = v.rows.map((r) => h('tr', null, r.map((c, i) => td(i === v.stateColumn ? mark(String(c)) : String(c)))));
+    const rows = v.rows.map((r) => h('tr', { 'data-find': r.join(' ').toLowerCase() }, r.map((c, i) => td(i === v.stateColumn ? mark(String(c)) : String(c)))));
     const parts = [];
     if (v.rows.length > 8) {
       const id = `filter-${v.id}`;
@@ -429,7 +549,7 @@ legend { font-weight: 600; padding: 0 4px; }
       const run = () => {
         const q = input.value.trim().toLowerCase();
         let shown = 0;
-        rows.forEach((tr) => { tr.hidden = !!q && !tr.textContent.toLowerCase().includes(q); if (!tr.hidden) shown++; });
+        rows.forEach((tr) => { tr.hidden = !!q && !tr.dataset.find.includes(q); if (!tr.hidden) shown++; });
         count.textContent = `${shown} of ${rows.length} rows`;
       };
       input.addEventListener('input', run);
@@ -480,6 +600,10 @@ legend { font-weight: 600; padding: 0 4px; }
     const parent = parentOf.get(v.id);
     const notes = (title, items, none) => h('div', null, h('h4', { text: title }), items.length ? h('ul', null, items.map((x) => h('li', { text: x }))) : h('p', { class: 'hint', text: none }));
     const diagram = v.mermaid ? h('div', { class: 'diagram', role: 'group', 'aria-label': `Diagram: ${v.question}` }, h('p', { class: 'hint', text: 'Drawing the diagram…' })) : null;
+    const maxBtn = diagram ? h('button', { type: 'button', 'aria-pressed': 'false', hidden: true, text: 'Maximize' }) : null;
+    const stage = diagram ? h('div', { class: `stage${ctrl.panel ? ' with-panel' : ''}` },
+      h('div', { class: 'figure' }, h('div', { class: 'toolbar' }, h('span', { class: 'hint', text: 'Press Esc to restore.' }), maxBtn), diagram),
+      ctrl.panel) : null;
     const src = v.mermaidSource || v.mermaid;
     const pre = src ? h('pre', null, h('code', { text: src })) : null;
     const article = h('article', { class: 'view', id: `v-${v.id}` },
@@ -487,18 +611,22 @@ legend { font-weight: 600; padding: 0 4px; }
         h('div', { class: 'eyebrow', text: `View ${index} of ${total} · ${KIND_NAMES[v.kind]} · ${v.id}` }),
         h('h3', { tabindex: '-1', text: v.question }),
         parent ? h('button', { type: 'button', class: 'link backlink', text: `Back to ${named(parent.node)} in “${parent.view.question}”`, onclick: () => goTo(parent.view.id, (c) => c?.select(parent.node.id)) }) : null),
-      diagram ? h('div', { class: `stage${ctrl.panel ? ' with-panel' : ''}` }, diagram, ctrl.panel) : null,
+      stage,
       v.legend ? h('p', { class: 'legend', text: `Legend: ${v.legend}` }) : null,
       ctrl.facts,
       h('div', { class: 'notes' }, notes('Leaves out', v.leavesOut || [], 'Not stated.'), notes('Not verified', v.notVerified || [], 'None.')),
       src ? h('details', { class: 'source' }, h('summary', { text: 'Mermaid source' }), h('div', { class: 'row' }, copyButton(() => src, pre, 'Copy source')), pre) : null);
     if (ctrl.apply) ctrl.apply();
     controllers.set(v.id, ctrl);
-    return { article, diagram, ctrl, v };
+    const it = { article, diagram, stage, maxBtn, ctrl, v, drawn: false };
+    maxBtn?.addEventListener('click', () => setMax(it, maximized !== it));
+    return it;
   }
 
-  function showFallback(box, message, source) {
-    box.replaceChildren(h('div', { class: 'fallback' }, h('p', { class: 'hint', text: message }), h('pre', null, h('code', { text: source }))));
+  function showFallback(it, message) {
+    if (maximized === it) setMax(it, false);
+    it.maxBtn.hidden = true;
+    it.diagram.replaceChildren(h('div', { class: 'fallback' }, h('p', { class: 'hint', text: message }), h('pre', null, h('code', { text: it.v.mermaid }))));
   }
 
   // Mermaid sets width 100%, which shrinks a wide diagram until its labels cannot be read. Keep at least 80% of
@@ -507,26 +635,35 @@ legend { font-weight: 600; padding: 0 4px; }
     svg.removeAttribute('height');
     const natural = svg.viewBox.baseVal.width;
     if (!natural) return;
-    const stage = box.parentElement;
+    const stage = box.closest('.stage');
     const inner = () => box.clientWidth - 26;
     stage.classList.remove('stacked');
-    if (natural * 0.8 > inner()) stage.classList.add('stacked');
     svg.style.maxWidth = 'none';
+    if (stage.classList.contains('is-max')) {
+      const tall = svg.viewBox.baseVal.height;
+      const scale = Math.min(inner() / natural, tall ? (box.clientHeight - 26) / tall : Infinity, 3);
+      svg.style.width = `${Math.round(natural * Math.max(scale, 0.8))}px`;
+      return;
+    }
+    if (natural * 0.8 > inner()) stage.classList.add('stacked');
     svg.style.width = `${Math.round(Math.min(natural, Math.max(inner(), natural * 0.8)))}px`;
   }
 
   const tok = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   let renderSeq = 0;
   let renderRun = 0;
+  let fontsReady = null;
   async function renderDiagrams(items) {
     const run = ++renderRun;
-    const drawn = items.filter((it) => it.diagram);
+    const drawn = items.filter((it) => it.diagram && !it.drawn);
+    if (!drawn.length) return;
     if (!window.mermaid) {
-      drawn.forEach((it) => showFallback(it.diagram, 'The diagram library did not load, so this view shows its Mermaid source. The tables state the same facts.', it.v.mermaid));
+      drawn.forEach((it) => { it.drawn = true; showFallback(it, 'The diagram library did not load, so this view shows its Mermaid source. The tables state the same facts.'); });
       return;
     }
     // Mermaid sizes each box from measured text, so the font must be loaded first or labels are clipped.
-    try { await Promise.all([document.fonts.load('14px "IBM Plex Sans"'), document.fonts.ready]); } catch { /* offline: the fallback font is measured and drawn */ }
+    fontsReady ??= Promise.all([document.fonts.load('14px "IBM Plex Sans"'), document.fonts.ready]).catch(() => { /* offline: the fallback font is measured and drawn */ });
+    await fontsReady;
     if (run !== renderRun) return;
     mermaid.initialize({
       startOnLoad: false, securityLevel: 'strict', suppressErrorRendering: true, theme: 'base',
@@ -554,12 +691,22 @@ legend { font-weight: 600; padding: 0 4px; }
         const el = it.diagram.querySelector('svg');
         if (el) { fitDiagram(it.diagram, el); it.ctrl.bind?.(el); }
         it.ctrl.apply?.();
+        it.drawn = true;
+        it.maxBtn.hidden = false;
       } catch (err) {
         document.getElementById(id)?.remove();
         document.getElementById(`d${id}`)?.remove();
-        showFallback(it.diagram, `Mermaid could not draw this view (${err?.message?.split('\n')[0] || 'parse error'}). Its source and the tables below state the same facts.`, it.v.mermaid);
+        it.drawn = true;
+        showFallback(it, `Mermaid could not draw this view (${err?.message?.split('\n')[0] || 'parse error'}). Its source and the tables below state the same facts.`);
       }
     }
+  }
+
+  function viewFromHash() {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    if (hash.startsWith('v-') && itemById.has(hash.slice(2))) return hash.slice(2);
+    const sec = /^s-\d+$/.test(hash) && sections[Number(hash.slice(2)) - 1];
+    return sec ? sec.items[0].v.id : null;
   }
 
   function start() {
@@ -568,23 +715,46 @@ legend { font-weight: 600; padding: 0 4px; }
     if (data.scope) { const sc = document.getElementById('page-scope'); sc.textContent = data.scope; sc.hidden = false; }
     const total = data.sections.reduce((t, s) => t + s.views.length, 0);
     document.getElementById('page-count').textContent = `${data.sections.length} ${data.sections.length === 1 ? 'section' : 'sections'} · ${total} ${total === 1 ? 'view' : 'views'}`;
-    const nav = document.getElementById('page-nav');
     const main = document.getElementById('page-views');
+    // Panels and step lists are rebuilt as the reader moves, so references are found in each node as it is added.
+    new MutationObserver((records) => records.forEach((r) => r.addedNodes.forEach(linkRefs))).observe(main, { childList: true, subtree: true });
     const items = [];
     let index = 0;
     data.sections.forEach((s, si) => {
       const sid = `s-${si + 1}`;
-      nav.append(h('li', null, h('a', { href: `#${sid}`, text: s.title })));
-      const sec = h('section', { class: 'part', id: sid, 'aria-labelledby': `${sid}-h` },
-        h('header', null, h('div', { class: 'eyebrow', text: `Section ${si + 1}` }), h('h2', { id: `${sid}-h`, text: s.title }), s.text ? h('p', { text: s.text }) : null));
-      s.views.forEach((v) => { const it = renderView(v, ++index, total); items.push(it); sec.append(it.article); });
-      main.append(sec);
+      const section = { index: si, items: [], tabs: null, el: null };
+      s.views.forEach((v) => { const it = renderView(v, ++index, total); it.section = section; section.items.push(it); items.push(it); itemById.set(v.id, it); });
+      if (section.items.length > 1) {
+        section.tabs = tabList(`Views in ${s.title}`, 'view-tabs',
+          section.items.map((it, i) => ({ id: `t-${it.v.id}`, controls: `v-${it.v.id}`, title: it.v.question, text: `${i + 1}. ${it.v.question}` })),
+          (i) => show(section.items[i].v.id));
+        section.items.forEach((it) => { it.article.setAttribute('role', 'tabpanel'); it.article.setAttribute('aria-labelledby', `t-${it.v.id}`); });
+      }
+      section.el = h('section', { class: 'part', id: sid, 'aria-labelledby': `${sid}-h` },
+        h('header', null, h('div', { class: 'eyebrow', text: `Section ${si + 1} of ${data.sections.length}` }), h('h2', { id: `${sid}-h`, text: s.title }), s.text ? h('p', { text: s.text }) : null),
+        section.tabs?.el, section.items.map((it) => it.article));
+      sections.push(section);
     });
-    const rerender = () => renderDiagrams(items).catch(() => {});
-    rerender().then(() => {
-      const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (target) target.scrollIntoView({ block: 'start' });
+    if (sections.length > 1) {
+      sectionTabs = tabList('Sections', 'section-tabs', data.sections.map((s, si) => ({ id: `st-${si + 1}`, controls: `s-${si + 1}`, text: s.title })), (i) => show(sections[i].items[0].v.id));
+      sections.forEach((sec, si) => { sec.el.setAttribute('role', 'tabpanel'); sec.el.setAttribute('aria-labelledby', `st-${si + 1}`); });
+      main.append(sectionTabs.el);
+    }
+    if (items.length > 1) items.forEach((it, i) => {
+      const prev = items[i - 1];
+      const next = items[i + 1];
+      it.article.append(h('nav', { class: 'pager', 'aria-label': 'Previous and next view' },
+        prev ? h('button', { type: 'button', class: 'prev', title: prev.v.question, text: `← ${prev.v.question}`, onclick: () => goTo(prev.v.id) }) : null,
+        next ? h('button', { type: 'button', class: 'next', title: next.v.question, text: `${next.v.question} →`, onclick: () => goTo(next.v.id) }) : null));
     });
+    main.append(...sections.map((sec) => sec.el));
+    const fromHash = viewFromHash();
+    show(fromHash || items[0].v.id, false);
+    if (fromHash) document.getElementById(`v-${fromHash}`).scrollIntoView({ block: 'start' });
+    addEventListener('hashchange', () => { const id = viewFromHash(); if (id && id !== shown?.v.id) goTo(id); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && maximized) setMax(maximized, false); });
+    addEventListener('resize', () => { if (shown?.drawn) refit(shown); });
+    const rerender = () => { items.forEach((it) => { it.drawn = false; }); renderDiagrams([shown]).catch(() => {}); };
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rerender);
     new MutationObserver(rerender).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
