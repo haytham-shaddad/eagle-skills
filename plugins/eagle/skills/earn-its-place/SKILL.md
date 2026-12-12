@@ -86,13 +86,15 @@ Ask both questions about each decision:
 
 Then ask the omission question once for the whole changed flow. List the existing contracts and the trust boundaries that the flow crosses. Mark each one that you cannot confirm as Unknown. List each responsibility that the plan adds without naming its home, and each fact that it states on both sides of a boundary. Each is a row. Its check is the placement test in `find-its-shape` step 3, which also says when a split or a merge is not owed.
 
+In the same pass, list every entity or stored record that the plan adds. For each one, ask what deletes it, and what the delete of its parent does to it. Include data that the record keeps in another store, such as a file, a search index, or a cache. A soft delete of the parent runs no database cascade. Each record without an answer is one row, which names every store that holds its data. Name the record that is left behind, and the test or check in this increment that can show it.
+
 In the hardening profile, the omission question also covers each non-functional quality from step 2. Write each gap as an observable scenario, such as "the outbound call hangs and the request never returns".
 
 When an increment moves a Preview toward GA, each open GA gate for the feature is a row.
 
 Repeat steps 2 to 4 for each added or changed row.
 
-Done when every decision has had both questions, the flow inventory lists every contract and trust boundary crossed, and every added row has passed steps 2 to 4.
+Done when every decision has had both questions, the flow inventory lists every contract and trust boundary crossed, every entity or stored record that the plan adds has an answer or a row for what deletes it and for what the delete of its parent does to it, in every store that holds its data, and every added row has passed steps 2 to 4.
 
 ## 6. Score the lenses
 
@@ -142,7 +144,9 @@ For each Defer and each Decide, write the trigger as the assumption that makes w
 
 Before a one-way door or a contested row keeps the outcome Build, a second reader confirms its gate facts and evidence class. Use a read-only subagent, and give it only the ledger row and the cited sources.
 
-Done when every decision has exactly one outcome, and every one-way door or contested row with Build has the second reader's confirmation.
+When that row is a step that cannot be undone and that deletes or overwrites data, it also needs one more reader. This reader is a model from a different provider family than the model that wrote the plan. It runs before any code for the step is written. Give it the ledger row, the cited sources, and the plan's text for that step. It is asked only this question: "In what state does this step destroy data that something live still uses?" Each state that it names is a row, and steps 2 to 7 apply to it. The step does not keep Build until those rows are settled. If no model from a different provider family is available, report that, and the row's outcome is Ask. Do not substitute a model from the same family.
+
+Done when every decision has exactly one outcome, and every one-way door or contested row with Build has the second reader's confirmation. Every Build row that cannot be undone and that deletes or overwrites data also has the answer of a reader from a different provider family, given before code is written.
 
 ## Output
 

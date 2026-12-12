@@ -23,6 +23,7 @@ Researched 2026-12-03. **[reported]** means a research agent read the source and
 | 4. Objections | A position against the pattern goes under the table, and to `earn-its-place` as an offer. | [own]. `pace-it-safe` step 1, "Offer, do not start" [checked] |
 | 5. Decisions | One numbered table with lettered options and a pick. | `haytham-mode` [checked] |
 | 5. Pick | Repository first, then a count of the authors. Only a position in the author's own words counts. | `find-its-shape` step 5 [checked]. Owner, 2026-12-03: the owner chose "count only positions in the author's own words" from three options [own]. |
+| 5. Decisions | This skill applies no pick. `pace-it-safe` step 1 says which picks the later work applies and reports. | Owner decision, 2026-12-12, on accepting the "Apply and report" rule of `pace-it-safe` [own]. No eval case changes: every case here ends before any file changes. |
 | 3. Author without a section | No column for an author who has no positions in the file. | [own], from the Beck deferral. |
 
 ## Sources

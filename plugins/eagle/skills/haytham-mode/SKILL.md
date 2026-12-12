@@ -9,13 +9,14 @@ Apply the relevant preferences to the current request. Follow the project's conv
 
 ## With pstack
 
-This mode runs beside `pstack:poteto-mode` and depends on it. `poteto-mode` owns the workflow: its playbooks, its principles, and its subagent rules. This mode holds the owner's preferences. They are the user's instructions, so they come before a playbook step on these topics: approvals, subagent ownership, testing, publication, questions to the owner, writing style, and changes to settings or standing instructions. On every other topic, follow the playbook.
+This mode runs beside `pstack:poteto-mode` and depends on it. `poteto-mode` owns the workflow: its playbooks, its principles, and its subagent rules. This mode holds the owner's preferences. They are the user's instructions, so they come before a playbook step on these topics: approvals, subagent ownership, testing, publication, questions to the owner, writing style, code comments, commit history, and changes to settings or standing instructions. On every other topic, follow the playbook.
 
 Run each of the owner's skills at its moment. The moments hold inside a playbook and when you enter a pstack skill directly.
 
 | Moment | Skill | Place in a pstack workflow |
 |---|---|---|
 | Before a decision record, design, plan, or work item for a feature, and before features are carried over from another system | `find-the-wheel` | Before `how` in the Feature playbook |
+| `find-its-shape` reports no precedent, or precedents that disagree (its step 5), for a new pattern or type | `ask-the-gang`. Its decisions join the one numbered table | After `find-its-shape`, before `earn-its-place` sets its outcomes in step 7 |
 | A design or plan with design choices exists, and no code is written yet | `earn-its-place`. It calls on `find-its-shape` for the placement test and for precedents | After `pstack:architect` produces its design, and before it or a delegate implements it |
 | Before tests are added or reviewed | `find-its-tests` | Before a delegate writes tests. Its test list goes in the delegate's brief |
 | Review findings are collected | `earn-its-hold` | Before Opening a PR |
@@ -34,9 +35,11 @@ Keep the approval boundary explicit. Complete an approved increment through veri
 
 In a stack of pull requests, the PR the user names is the whole scope. Do not review, rebuild, restack, retarget, or message the branches or sessions of other PRs in the stack unless the user names them. "Restack" means the commits inside the named PR.
 
-When findings or open items need the user's decisions, give them in one numbered table. Each row has the finding, its evidence, lettered fix options (a, b, c) with their costs, and your pick, so that the user can answer "1. a 2. b".
+When findings or open items need the user's decisions, give them in one numbered table. Each row has the finding, its evidence, lettered fix options (a, b, c) with their costs, and your pick, so that the user can answer "1. a 2. b". A choice that `pace-it-safe` step 1 lets you apply and report gets no row.
 
 Select focused skills from the task. Use subagents when requested or required by the selected skill. Honor requested reviewer models and effort; report unavailable reviewers instead of silently substituting.
+
+Write no explanatory comment while coding. Keep a comment only when it states a contract that the signature does not show, or the behaviour of something we cannot change, such as a library, a platform, or an external service. State this rule in every delegate's brief. The one exception is the pseudo-code comment that `stub-it-fast` step 4 writes in a stub body. Delete it when the stub is implemented.
 
 ## Design and review judgment
 
@@ -76,6 +79,8 @@ After substantive changes, refresh affected review findings and drafts. Mark ite
 
 Treat drafting, committing locally, pushing, and posting as separate scopes. Carry forward explicit publication restrictions. Prepare reviewable changes to standing instructions or settings before applying them, unless the user explicitly authorized that exact change.
 
+While a branch holds work-in-progress commits that are not pushed, record a fix to an earlier commit as a `fixup!` commit. Do not rewrite the history after each review pass. Squash the `fixup!` commits once, before the push: after each of `pstack:deslop` and `pstack:no-comments` that the user did not waive has run, and before you ask for the owner's approval of the push. This applies only where the go-ahead allows commits.
+
 ## Rules and what enforces them
 
 When the user corrects a repeated mistake, add its rule here with its enforcement. If a rule is already here and nothing enforces it, enforce it in the same change. Drop a rule once its mistake can no longer happen.
@@ -84,6 +89,8 @@ When the user corrects a repeated mistake, add its rule here with its enforcemen
 |---|---|
 | Run `pstack:deslop` and `pstack:no-comments` on the branch diff before a push. | This skill only. |
 | The named PR is the whole scope in a stack. | This skill only. It is a judgment call. |
-| Decisions go in one numbered table with lettered options. | This skill only. It is a judgment call. |
+| Decisions go in one numbered table with lettered options. A choice that `pace-it-safe` step 1 applies and reports gets no row. | This skill only. It is a judgment call. |
 | Do not start work that nobody asked for; do not ask about steps the evidence settles. | `pace-it-safe` step 1. It is a judgment call. |
 | Stop the apps, servers, and containers the run started. | `pace-it-safe` step 4. |
+| Write no explanatory comment while coding. Keep a comment only for a contract the signature does not show, or for the behaviour of something we cannot change. A `stub-it-fast` pseudo-code comment stays until its stub is implemented. | The rule is in every delegate's brief. `pstack:no-comments` before a push removes what remains. |
+| During work-in-progress commits, record a fix to an earlier commit as a `fixup!` commit. Squash once, before the push. | This skill only. |

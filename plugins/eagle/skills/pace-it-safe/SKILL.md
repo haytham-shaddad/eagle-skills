@@ -15,6 +15,7 @@ Run step 1 on every decision to ask or act. Run steps 2 to 4 for a go-ahead or a
 - **Ask** only for a real choice: a product or naming preference, a conflict with a decision the user made, a material change beyond the approved scope, a change to an external contract or policy that the user authorized, or an action that cannot be undone or that other people will see.
 - **Offer, do not start,** work that nobody asked for. That includes running a review, applying a review's findings, acting on the result of a subagent or another session, and changing another branch or pull request. Offer it in one line and wait.
 - **Relay, do not unpack,** a result that nobody asked for. When a subagent or another session returns one, say what came back in one line, with the number of findings, and offer to triage it. Do not list the findings in full, triage them, or pick fixes until the user asks.
+- **Apply and report** your recommended option, without a table, when all of these hold: its cost is S, as `principle-cost-of-change` defines the size; it can be undone; it is inside the approved scope; and it is not a name, a product choice, or a one-way door. Report each applied option in one line, with the option you did not take. Every other choice stays a row in the one numbered table that `haytham-mode` asks for. This changes nothing for work that nobody asked for: apply a finding from a review, a subagent, or another session only after the user asks for its fixes. The reasons to ask above and the Level limit in step 2 still hold.
 
 Give this rule to every subagent and session you start. It applies over the autonomy defaults of any other skill, including poteto-mode.
 
@@ -47,7 +48,7 @@ Done when the five limits are recorded, and an unattended run has its list in th
 - When a step would pass a limit while the user is present, ask.
 - When a step would pass a limit in an unattended run, do not take it. Record it under "waiting for the user" and continue with work that does not depend on it.
 - When a fence or a waiting choice leaves a unit of work, such as a slice, partly done in an unattended run, leave that unit uncommitted and report what is missing.
-- When a real choice blocks a step in an unattended run and the step can be undone, take your recommended option, record the choice and the other options in the decision trail that `pstack:show-me-your-work` keeps, and continue. When the step cannot be undone or other people will see it, record it and wait.
+- When a real choice blocks a step in an unattended run and the step can be undone, take your recommended option, record the choice and the other options in the decision trail that `pstack:show-me-your-work` keeps, and continue. This includes a name that stays inside the codebase. When the step cannot be undone or other people will see it, record it and wait.
 - When usage runs low or a limit of the host is reached, stop cleanly and go to step 4.
 
 Done when the run ends inside every limit, or each exception is recorded with the user's words that allowed it.
