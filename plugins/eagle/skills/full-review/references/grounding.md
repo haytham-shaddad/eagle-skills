@@ -1,0 +1,12 @@
+# Grounding
+
+Where each rule of `full-review` comes from. Read this before you change a rule.
+
+This file starts on 2026-12-15 and covers the rules added then. **[checked]** means the author of this file read the source and the claim is in it. **[inferred]** means the rule applies a source to a case that the source does not name.
+
+| Skill section | Rule | Source |
+|---|---|---|
+| 1. Fix the scope, step 5 | Check that `pstack:interrogate` and the Codex review can start before any lane starts, and stop when one cannot. | The review of PR 2824 for PBI 13326, 2026-12-02 and 2026-12-06: automatic approval review rejected the adversaries' worktrees and the `codex review` command, both lanes were recorded as dropouts after the other lanes had run, and the review gave its verdict on the other lanes' five holds [checked in `.ai-team/2824-full-review/reports/`]. A week later, at fff246962, interrogate and the Codex review found four more holds in the same join code (ledger rows 1, 2a, 2b, 2c). The map module differs by one line between the two heads, so the defects were present at the first review [inferred]. |
+| Output, verdict | A verdict without an adversarial lane is "Incomplete". | In the full reviews at fff246962 and 6dc03f0c6, every hold had `pstack:interrogate` or the Codex review among its finders; one hold (fff246962 row 5) was also found by three structural lanes [checked in both ledgers]. |
+
+Blind runs on 2026-12-15, Sonnet at medium effort, with only the skill text and the case's request and facts. Case 1 on the earlier text: the run gave no stop and a Hold verdict as if coverage were complete. Case 1 on the new text: 3 of 3 runs stopped before any lane and gave "Incomplete: no adversarial lane ran". After the runs, skill-review noted that `codex --version` does not prove the approval that rejected `codex review`, so the Codex check now names the approval too. Case 1 was rerun once after that change.

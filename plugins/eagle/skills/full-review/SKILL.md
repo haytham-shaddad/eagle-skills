@@ -27,8 +27,16 @@ Run every lane except the opt-in security review unless the user names a subset.
 2. Record the release type, Preview or GA, as `earn-its-hold` step 2 defines it. An undeclared release is GA.
 3. Create a detached worktree at the head commit, so that no lane changes the user's checkout: `git worktree add --detach <path> <head>`.
 4. Create the output folder in the repository's location for temporary agent files, such as `.ai-team/<run>/` where the repository's instructions name it. Otherwise use the host's scratch folder.
+5. Check that each selected adversarial lane can start, before any lane starts:
 
-Done when the target branch, head commit, release type, worktree path, and output folder are recorded.
+   | Lane | Check |
+   |---|---|
+   | `pstack:interrogate` | A scratch worktree at the head can be created the way `pstack:interrogate` creates its adversaries' worktrees, under the same approval. Remove it at once. |
+   | Codex review | `codex --version` succeeds, and the host's approval lets `codex review` send the diff to its model service. When the approval cannot be known without running the review, ask the user. |
+
+   When a check fails, stop. Tell the user which lane is blocked, the reason, and what would unblock it, and ask whether to continue without it.
+
+Done when the target branch, head commit, release type, worktree path, output folder, and each adversarial check's result are recorded.
 
 ## 2. Start the skill lanes
 
@@ -68,3 +76,8 @@ Done when the worktree is gone and the reports remain.
 - **Scope.** Target branch, head commit, and release type.
 - **Lanes.** One row each: the lane, ran or dropped out with the reason, the number of findings, and the report path.
 - **Ledger.** The `earn-its-hold` output, with the lanes that found each finding.
+- **Verdict.** When neither `pstack:interrogate` nor the Codex review ran, the verdict is "Incomplete: no adversarial lane ran", whatever the ledger holds. When only one ran, put the other's dropout beside the verdict.
+
+## Grounding
+
+`references/grounding.md` maps the rules added since 2026-12-15 to their sources. Read it before you change a rule.

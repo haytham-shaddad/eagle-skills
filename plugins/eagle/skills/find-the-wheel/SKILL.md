@@ -9,7 +9,14 @@ A **wheel** is anything that already exists for the need: a recorded use case, a
 
 The skill produces a record. It changes no code and makes no design decision. Where the record is kept, and who writes terms and decisions into the repository, are for the repository's rules and the skills that own those files.
 
-Use it for a feature or a carry-over. A change whose design the owner has already decided needs no survey. A design that an agent or a skill picked is not yet decided.
+Use it for a feature or a carry-over. A plan that changes a feature's decision record, such as a rework after review findings, counts as a feature. Skip the survey only when the design is decided:
+
+| Where the design came from | Decided |
+|---|---|
+| The owner stated it in their own words, and no agent or skill had offered it as an option | Yes |
+| The owner picked it after a survey of this need | Yes |
+| The owner picked it from options that an agent or a skill wrote, with no survey behind them | No |
+| An agent or a skill picked it | No |
 
 ## 1. State the need
 

@@ -18,13 +18,14 @@ Run each of the owner's skills at its moment. The moments hold inside a playbook
 | Before a decision record, design, plan, or work item for a feature, and before features are carried over from another system | `find-the-wheel` | Before `how` in the Feature playbook |
 | `find-its-shape` reports no precedent, or precedents that disagree (its step 5), for a new pattern or type | `ask-the-gang`. Its decisions join the one numbered table | After `find-its-shape`, before `earn-its-place` sets its outcomes in step 7 |
 | A design or plan with design choices exists, and no code is written yet | `earn-its-place`. It calls on `find-its-shape` for the placement test and for precedents | After `pstack:architect` produces its design, and before it or a delegate implements it |
+| `earn-its-place` has run on a design or plan with design choices, and no code is written yet. These instructions ask for this run, so `pace-it-safe` step 1 does not make it an offer | `pstack:interrogate` on the design or plan. Its verified findings revise it before code | After `earn-its-place`, before `pstack:architect` or a delegate implements it |
 | Before tests are added or reviewed | `find-its-tests` | Before a delegate writes tests. Its test list goes in the delegate's brief |
 | Review findings are collected | `earn-its-hold` | Before Opening a PR |
 | Before a push | `pstack:deslop` and `pstack:no-comments` on the branch diff, unless the user waives them. Then the owner's approval | In Opening a PR |
 | The user approves work or leaves a run unattended, and before any work the user did not name | `pace-it-safe` | At the start of a playbook, and in Autonomous run |
 | A reply shows structure, flow, open choices, or the work in a branch | `draw-it-clear` | In any reply |
 | The user asks how code would look before it is written | `vibe-it-fast` | In any reply |
-| The user asks for a skeleton or stubs before implementation | `stub-it-fast`. It calls `find-its-tests` for the test list | After `earn-its-place` approves the plan, before a delegate implements it |
+| The user asks for a skeleton or stubs before implementation | `stub-it-fast`. It calls `find-its-tests` for the test list | After `pstack:interrogate` revises the plan, before a delegate implements it |
 | The user asks how a screen would look before it is built or changed | `see-it-first` | In place of the Prototype playbook's scratch pages, before the Feature playbook |
 
 ## Decisions and execution
@@ -63,7 +64,7 @@ Match verification to the claim. Distinguish source inspection, compilation, aut
 
 Run the existing tests first. Add a test only when the user or the repository requires it, or when it would fail on a specific regression the existing suite misses.
 
-Run specialized review or inspection tools when requested or when they answer a specific unresolved question.
+Run specialized review or inspection tools when requested, at their moment in the table above, or when they answer a specific unresolved question.
 
 Use pstack:technical-writing for human-facing prose. Apply pstack:unslop once to final editable prose. Preserve repository templates and historical records.
 
@@ -94,3 +95,7 @@ When the user corrects a repeated mistake, add its rule here with its enforcemen
 | Stop the apps, servers, and containers the run started. | `pace-it-safe` step 4. |
 | Write no explanatory comment while coding. Keep a comment only for a contract the signature does not show, or for the behaviour of something we cannot change. A `stub-it-fast` pseudo-code comment stays until its stub is implemented. | The rule is in every delegate's brief. `pstack:no-comments` before a push removes what remains. |
 | During work-in-progress commits, record a fix to an earlier commit as a `fixup!` commit. Squash once, before the push. | This skill only. |
+
+## Grounding
+
+`references/grounding.md` maps the rules added since 2026-12-15 to their sources. Read it before you change a rule.
