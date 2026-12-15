@@ -1,11 +1,11 @@
 ---
 name: ask-the-gang
-description: "Shows what Martin Fowler, Robert C. Martin, John Ousterhout, and David Farley each say about the types, functions, and names of the parts of one pattern, as one table with a column for each author. Use when asked for a quad table, what the gang says, or what Fowler, Uncle Bob, Ousterhout, and Farley would say about a design, and to compare type and function design or naming inside an established or proposed pattern, such as a Mediator handler with its request, response, and POCOs, or a Blazor page with its code-behind, UI state, and view model. Changes no file and does not choose the design."
+description: "Shows what Martin Fowler, Robert C. Martin, John Ousterhout, David Farley, and Michael Feathers each say about the types, functions, and names of the parts of one pattern, as one table with a column for each author. Use when asked for a quad table, what the gang says, or what Fowler, Uncle Bob, Ousterhout, Farley, and Feathers would say about a design, and to compare type and function design or naming inside an established or proposed pattern, such as a Mediator handler with its request, response, and POCOs, or a Blazor page with its code-behind, UI state, and view model. Changes no file and does not choose the design."
 ---
 
 # Ask the gang
 
-A pattern fixes the parts of a design: a handler, a request, a response. The pattern does not say how large each part is, what each part shows and hides, or what each part is called. Four authors disagree on those points in ways that change the code. This skill puts their positions on one pattern in one table, so that the user can decide with the disagreements in view.
+A pattern fixes the parts of a design: a handler, a request, a response. The pattern does not say how large each part is, what each part shows and hides, or what each part is called. Five authors disagree on those points in ways that change the code. This skill puts their positions on one pattern in one table, so that the user can decide with the disagreements in view.
 
 The table is a view for a decision. The skill changes no file, starts no subagent, and does not choose the design.
 
@@ -34,7 +34,7 @@ Each part has up to three aspects:
 - **Functions.** How large each function is, where it is split, what its signature asks of the caller, and how it reports errors.
 - **Names.** The type name, the member names, and the affixes the pattern adds, such as `Handler`, `Request`, or `ViewModel`.
 
-Make one row for each aspect that the part has. A type without functions has no Functions row. When the request asks about one part, one aspect, or one author, make only the rows that the request is about. Keep all four author columns in every table.
+Make one row for each aspect that the part has. A type without functions has no Functions row. When the request asks about one part, one aspect, or one author, make only the rows that the request is about. Keep all five author columns in every table.
 
 When the request asks only whether to use the pattern, make no rows. Reply with the parts, the objections from step 4, and the offer to `earn-its-place`.
 
@@ -76,7 +76,7 @@ Done when each row has a verdict, each Change cell is compared with the conventi
 Reply with these parts, in this order:
 
 1. The pattern, its state (established or proposed), and its parts with their sources.
-2. The table. Its columns are Part, Aspect, Fowler, Martin, Ousterhout, Farley, and Verdict.
+2. The table. Its columns are Part, Aspect, Fowler, Martin, Ousterhout, Farley, Feathers, and Verdict.
 3. The line that says the cells apply general rules, then the objections to the pattern, then the parts and aspects that the table leaves out.
 4. The decisions, in one numbered table, as `haytham-mode` asks. Make one row for each split, for each Change outside a split that is not against a convention, and for each Depends cell. Depends cells that turn on the same missing fact share one row. Each row has the finding, its evidence, lettered options (a, b, c) with the cost of each, and your pick. A convention can add an option that no author names. Take the pick from the repository first: a documented convention, then the closest precedent. When the repository says nothing, pick the option that most of the authors with a position support, and say that the pick is a count. Count an author only when the cell rests on a position in the author's own words. A position that the positions file marks as another writer's account does not count. On a tie, pick what exists or what the user proposed, and say that it is a tie. When no row is needed, write "No decisions". This skill applies no pick. In the work that follows, `pace-it-safe` step 1 says which picks are applied and reported without a second table.
 5. One line that offers the next step and does not take it: a sketch with `vibe-it-fast`, the precedents with `find-its-shape`, or the pattern question with `earn-its-place`.
