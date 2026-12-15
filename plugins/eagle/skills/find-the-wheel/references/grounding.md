@@ -61,3 +61,5 @@ Blind runs on 2026-12-15, Sonnet at medium effort, with only the skill text and 
 Still open from that review: no case covers a pick made after a survey (row 2) or a design an agent alone picked (row 4), and four older rules have no case (the "not stated" people, a repository document that replaces the owner question, an owner's "none" for place 3, and counting only sources that were read).
 
 Limit of this evidence: in the 13326 session, this skill's body was not loaded before the plan was written. Only its one-line description and haytham-mode's table were in context, and the "already decided" sentence first appears in the transcript when the owner invoked the skill. A blind run built from that context (haytham-mode, poteto-mode, pace-it-safe, and this skill's description only) invoked the skill before the plan 3 of 3 times on the earlier text. So the decided table fixes a defect that a loaded body would cause, and the miss in the session itself has no cause that a blind run reproduces.
+
+Coverage cases added after the skill review of 2026-12-15 passed blind runs on the current text, Sonnet at medium effort, one run each, before they were committed.

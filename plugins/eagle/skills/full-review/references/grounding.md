@@ -10,3 +10,5 @@ This file starts on 2026-12-15 and covers the rules added then. **[checked]** me
 | Output, verdict | A verdict without an adversarial lane is "Incomplete". | In the full reviews at fff246962 and 6dc03f0c6, every hold had `pstack:interrogate` or the Codex review among its finders; one hold (fff246962 row 5) was also found by three structural lanes [checked in both ledgers]. |
 
 Blind runs on 2026-12-15, Sonnet at medium effort, with only the skill text and the case's request and facts. Case 1 on the earlier text: the run gave no stop and a Hold verdict as if coverage were complete. Case 1 on the new text: 3 of 3 runs stopped before any lane and gave "Incomplete: no adversarial lane ran". After the runs, skill-review noted that `codex --version` does not prove the approval that rejected `codex review`, so the Codex check now names the approval too. Case 1 was rerun once after that change.
+
+Coverage cases added after the skill review of 2026-12-15 passed blind runs on the current text, Sonnet at medium effort, one run each, before they were committed.
