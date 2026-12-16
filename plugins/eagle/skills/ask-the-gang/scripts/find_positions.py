@@ -11,13 +11,12 @@ LIST_BYTES = 1_500
 
 def load_positions():
     lines = (REFS / "positions.tsv").read_text(encoding="utf-8").splitlines()
-    merged = {}
+    positions = []
     for line in lines[1:]:
-        pid, author, aspect, position, source = line.split("\t")
-        row = merged.setdefault(pid, {"id": pid, "author": author, "aspects": [],
-                                      "position": position, "source": source})
-        row["aspects"].append(aspect)
-    return list(merged.values())
+        pid, author, aspects, position, source = line.split("\t")
+        positions.append({"id": pid, "author": author, "aspects": aspects.split(", "),
+                          "position": position, "source": source})
+    return positions
 
 
 def plain(name):

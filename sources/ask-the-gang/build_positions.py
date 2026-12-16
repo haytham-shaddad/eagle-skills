@@ -52,8 +52,8 @@ CITED_ID = re.compile(rf"\b(?:{PREFIXES})\d+\b")
 
 INTRO = ("The authors whose positions an answer in the table may cite, the notes on their sources, "
          "and the known splits. `SKILL.md` step 3 reads this file first. All positions are in "
-         "`positions.tsv`, one line per position and aspect, and `scripts/find_positions.py` prints "
-         "the positions a row needs, each once, with every aspect it is filed under. A position that "
+         "`positions.tsv`, one line per position with every aspect it is filed under, and "
+         "`scripts/find_positions.py` prints the positions a row needs. A position that "
          "is not in that file is \"no stated position\". The Full name column holds the names that "
          "the script's `--author` accepts, besides the short name and each surname.")
 
@@ -150,7 +150,8 @@ def write_tsv(authors):
     for a in authors:
         for rid, asps, position, source in a["rows"]:
             assert not any(ch in f for f in (position, source, a["name"]) for ch in "\t\n|"), rid
-            out += [f"{rid}\t{a['name']}\t{asp}\t{position}\t{source}" for asp in asps]
+            aspect = ", ".join(asp for asp in ASPECTS if asp in asps)
+            out.append(f"{rid}\t{a['name']}\t{aspect}\t{position}\t{source}")
     write(SKILL / "references" / "positions.tsv", "\n".join(out) + "\n")
 
 
@@ -160,22 +161,25 @@ def check(authors):
     lines = read(refs / "positions.tsv").splitlines()
     if lines[0] != TSV_HEAD:
         errors.append("positions.tsv: header")
+    aspects = {rid: ", ".join(asp for asp in ASPECTS if asp in asps)
+               for a in authors for rid, asps, _, _ in a["rows"]}
     seen = Counter()
     for n, line in enumerate(lines[1:], 2):
         fields = line.split("\t")
         if len(fields) != 5:
             errors.append(f"positions.tsv:{n}: {len(fields)} fields")
             continue
-        seen[(fields[0], fields[2])] += 1
+        seen[fields[0]] += 1
+        if fields[2] != aspects.get(fields[0]):
+            errors.append(f"positions.tsv:{n}: aspects of {fields[0]}")
         if LEFTOVER_CODE.search(fields[3]):
             errors.append(f"positions.tsv:{n}: relation code in {fields[0]}")
-    expected = Counter({(rid, asp): 1 for a in authors for rid, asps, _, _ in a["rows"] for asp in asps})
-    errors += [f"positions.tsv: {k[0]} {k[1]} printed {seen[k]} times, expected {expected[k]}"
-               for k in sorted(set(seen) | set(expected)) if seen[k] != expected[k]]
+    errors += [f"positions.tsv: {k} on {seen[k]} lines, expected 1"
+               for k in sorted(set(seen) | set(aspects)) if seen[k] != 1]
     index_splits = [m.group(1) for l in read(refs / "index.md").splitlines() if (m := ROW_ID.match(l))]
     if index_splits != SPLITS:
         errors.append(f"index.md: split rows {index_splits}")
-    known = {k[0] for k in expected} | set(SPLITS)
+    known = set(aspects) | set(SPLITS)
     cited = 0
     for path in (refs / "index.md", SKILL / "evals" / "cases.md"):
         for n, line in enumerate(read(path).splitlines(), 1):
@@ -183,9 +187,8 @@ def check(authors):
                 cited += 1
                 if rid not in known:
                     errors.append(f"{path.relative_to(SKILL).as_posix()}:{n}: unknown id {rid}")
-    ids = {k[0] for k in expected}
     two = sum(1 for a in authors for r in a["rows"] if len(r[1]) == 2)
-    print(f"positions.tsv: {len(ids)} positions, {sum(seen.values())} lines ({two} with two aspects). "
+    print(f"positions.tsv: {len(aspects)} positions, {sum(seen.values())} lines ({two} with two aspects). "
           f"Splits: {len(SPLITS)}. Ids cited in index.md and evals/cases.md: {cited}. Errors: {len(errors)}.")
     for e in errors[:20]:
         print(e)

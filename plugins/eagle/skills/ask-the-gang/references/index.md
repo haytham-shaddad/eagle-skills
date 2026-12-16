@@ -1,6 +1,6 @@
 # Positions: index
 
-The authors whose positions an answer in the table may cite, the notes on their sources, and the known splits. `SKILL.md` step 3 reads this file first. All positions are in `positions.tsv`, one line per position and aspect, and `scripts/find_positions.py` prints the positions a row needs, each once, with every aspect it is filed under. A position that is not in that file is "no stated position". The Full name column holds the names that the script's `--author` accepts, besides the short name and each surname.
+The authors whose positions an answer in the table may cite, the notes on their sources, and the known splits. `SKILL.md` step 3 reads this file first. All positions are in `positions.tsv`, one line per position with every aspect it is filed under, and `scripts/find_positions.py` prints the positions a row needs. A position that is not in that file is "no stated position". The Full name column holds the names that the script's `--author` accepts, besides the short name and each surname.
 
 Each position states what the author wrote, in a paraphrase with short quotes. Each source has a key that `grounding.md` resolves to a URL or a book, and a read date. Words in quotation marks are the source's own words.
 
