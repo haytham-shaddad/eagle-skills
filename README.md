@@ -6,7 +6,7 @@ Haytham means young eagle. These skills set the goal from altitude and choose th
 
 ## What each skill decides
 
-Three of the skills cover one change from plan to merge, and each one answers a different question. `full-review` runs every review lane at once and hands the findings to `earn-its-hold`. `haytham-mode` records how Haytham works.
+Three of the skills cover one change from plan to merge, and each one answers a different question. `full-review` gives each configured app the same reviews in parallel and sends all findings to `earn-its-hold` once. `haytham-mode` records how Haytham works.
 
 | Skill | Question it answers | Run it |
 |---|---|---|
@@ -22,7 +22,7 @@ Three of the skills cover one change from plan to merge, and each one answers a 
 | [`pace-it-safe`](plugins/eagle/skills/pace-it-safe/SKILL.md) | How far may the agent go on this go-ahead? | When you approve work or leave a run unattended. It also holds the rule for when the agent asks and when it acts. |
 | [`draw-it-clear`](plugins/eagle/skills/draw-it-clear/SKILL.md) | Which view lets the reader decide from the screen? | When you ask for a diagram, a C4 model, a state machine, a call tree, a file tree, a big picture, or a feature, architecture, slice, and review guide for a branch. A guide or a large view is one interactive page, built from a data file. |
 | [`earn-its-hold`](plugins/eagle/skills/earn-its-hold/SKILL.md) | Does this review finding block the merge? | After a review, to sort findings into blockers, suggestions, follow-ups, and accepted tradeoffs. |
-| [`full-review`](plugins/eagle/skills/full-review/SKILL.md) | What does every review lane find, and what blocks the merge? | When you want all reviews on a pull request, branch, or commit range. It stops before any lane starts when `pstack:interrogate` or the Codex review cannot run. Runs on Claude Code and Codex. |
+| [`full-review`](plugins/eagle/skills/full-review/SKILL.md) | Does the change meet repository rules and requirements? Can it be simpler? What failures can reviewers reproduce? | Review a PR, branch, or commit range on Claude Code or Codex. By default, each app reviews correctness, standards, and requirements and applies both structural skills in one read-only call. `pstack:interrogate` runs separately. If no adversary completes, the verdict is incomplete. Claude security review is opt-in. |
 | [`haytham-mode`](plugins/eagle/skills/haytham-mode/SKILL.md) | How does Haytham want the agent to work? | On every turn, loaded by his personal standing instructions. It runs beside `pstack:poteto-mode` and says when each skill here runs in a pstack workflow. |
 | [`principle-release-type`](plugins/eagle/skills/principle-release-type/SKILL.md) | Is this release a Preview or GA, and what does that change? | Read by `earn-its-place` and `earn-its-hold`. It is a principle in pstack's form: one short rule with one home. |
 | [`principle-cost-of-change`](plugins/eagle/skills/principle-cost-of-change/SKILL.md) | How large is this change, and can it be undone? | Read by `earn-its-place`, `earn-its-hold`, and `find-its-shape`. It holds the S, M, and L sizes and the one-way door. |
@@ -39,7 +39,7 @@ Each rule in these three skills is tied to its source. To see why a rule exists,
 ## Requirements
 
 - **pstack.** The skills run inside pstack's workflows and call its skills by name, such as `pstack:architect` and `pstack:deslop`. Install pstack first.
-- **Full review.** Eagle runs Standards and Requirements directly. Ask for either lane or both to review a pinned diff without a separate review plugin. The full set also uses `code-review-tools`, Pstack, and `codex review`. Claude's `/security-review` is opt-in.
+- **Full review.** Configure Claude, Codex, or both in pstack's `interrogate reviewers` panel. The default structural checks also require `code-review-tools`. You can request Standards or Requirements alone without that plugin.
 - **Claude's Design canvas.** `see-it-first` puts its options there.
 
 ## Install the plugin

@@ -1,99 +1,54 @@
 ---
 name: full-review
-description: "Review one change against repository standards and requirements alongside independent code reviews. Triage the findings together with earn-its-hold. Use when asked for a full review, all reviews, or every review lane on a pull request, branch, or commit range. Works on Claude Code and Codex."
+description: "Review correctness, repository standards, requirements, code structure, and reproducible failures on a pull request, branch, or commit range. Use when asked for a full review, all reviews, or every review lane. Works on Claude Code and Codex."
 ---
 
 # Full review
 
-Run several independent reviews of one change at the same time, then merge their findings into one triaged ledger. Each lane is read-only. The skill reports; it does not fix code, post comments, or vote.
+Review one pinned change. Leave the user's checkout untouched. Do not fix code, stage, commit, post comments, or vote.
 
-## Lanes
+Run two independent passes in parallel by default. Each configured app performs all five static reviews in one read-only call. Run `pstack:interrogate` separately and unchanged. Honor subsets and exclusions. Skip any pass with no selected reviews.
 
-| Lane | What it checks | How to run it |
-|---|---|---|
-| Standards | Violations of applicable repository rules | Independent reviewer, step 2 |
-| Requirements | Requested behavior, unintended scope, and evidence for each example | Independent reviewer, step 2 |
-| `code-review-tools:thermo-nuclear-code-review` | Structure and simplification | Skill, in a subagent |
-| `pstack:thermo-nuclear-code-quality-review` | Structure and maintainability | Skill, in a subagent |
-| `find-its-shape` | Placement and naming against precedents | Skill, in a subagent |
-| `pstack:interrogate` | Failures that a run proves, from Claude and Codex adversaries | Skill, in a subagent. It starts its own adversaries through pstack provider dispatch. |
-| Claude security review (opt-in) | Security issues | Shell command, step 3. Run it only when the user asks for it. |
-| Codex review | Bugs found by reading the diff | Shell command, step 3 |
+## 1. Pin the scope and check access
 
-Run every lane except the opt-in security review unless the user names a subset. When the diff touches authentication, authorization, tenant isolation, secrets, or cryptography and the user has not asked for the security review, say so and offer it. A skill lane can use about 200k tokens, so name the cost when the user has not chosen the lanes.
+1. Record the target branch and target and head SHAs. For PRs, including merged PRs, use the reviewed iteration's target and source. For branches use target and tip. Diff their merge base to head. For `A..B`, diff A to B. Record Preview or GA per `earn-its-hold`. Default to GA.
+2. Create a clean detached checkout at the pinned head. Exclude working changes. Keep reports and receipts in the repository's temporary agent folder or host scratch space outside the worktrees.
+3. Read pstack's `poteto-mode/references/provider-dispatch.md`. Resolve the `interrogate reviewers` panel with pstack's defaults and host aliases. Announce selected calls and check their routes, permissions, and any required adversary worktree access before dispatch. If blocked, name the affected calls and remedies. Stop and ask whether to proceed without them. Never substitute providers or weaken isolation.
 
-## 1. Fix the scope
+## 2. Dispatch selected passes from the parent
 
-1. Pin the target and head commits. For a PR, use the reviewed iteration's target and source commits, including on a merged PR. For a branch, pin its target and tip. Review the diff from their merge base to the head. For an explicit range `A..B`, review A to B. Record both SHAs and the target branch.
-2. Record the release type, Preview or GA, as `earn-its-hold` step 2 defines it. An undeclared release is GA.
-3. Create a detached worktree at the head with `git worktree add --detach <path> <head>`. For Standards, Requirements, or both without other lanes, you can read the pinned objects with `git diff <base> <head>` and `git show <head>:<path>` instead. Never mix in working changes.
-4. Create the output folder in the repository's location for temporary agent files, such as `.ai-team/<run>/` where the repository's instructions name it. Otherwise use the host's scratch folder.
-5. Check that each selected adversarial lane can start, before any lane starts:
+### Static reviews
 
-   | Lane | Check |
-   |---|---|
-   | `pstack:interrogate` | A scratch worktree at the head can be created the way `pstack:interrogate` creates its adversaries' worktrees, under the same approval. Remove it at once. |
-   | Codex review | `codex --version` succeeds, and the host's approval lets `codex review` send the diff to its model service. When the approval cannot be known without running the review, ask the user. |
+Follow `provider-dispatch.md` in `read-only` mode. Use the first descriptor per configured Claude or Codex app unless explicitly overridden. Preserve model and effort, list excluded entries, and flag an empty selection. Dispatch apps in parallel with distinct reports and receipts. Give each the same pinned scope, intent, evidence, and selected instructions. Include the selected structural skill text for external reviewers. No nested dispatch.
 
-   When a check fails, stop. Tell the user which lane is blocked, the reason, and what would unblock it, and ask whether to continue without it.
+Require a separate section per selected review with findings, an explicit clean result, or a coverage gap.
 
-Done when the target branch, base and head commits, release type, review path, output folder, and each adversarial check's result are recorded.
+- **General code review.** Review the supplied diff for bugs and regressions.
+- **Standards.** Check changed lines and callers against applicable guides and linked rules at the reviewed revision. Cite rule, path, line, and effect. List sources and gaps. Treat preferences as suggestions. Avoid duplicating verified analyzer results. Configuration alone proves no run.
+- **Requirements.** The parent supplies the spec, linked work items, decisions, revisions, and proof through the repository's tracker workflow. For branches or ranges follow commit references or repository specs. Each app checks the agreed slice for missing, partial, incorrect, or extra behavior. Flag conflicts. For each criterion give its item-qualified ID or source line, implementation location or search scope, observed result, Pass/Fail/Unverified, and proof or next check. Require matching head evidence. Report inaccessible sources. Skip with reason if no spec exists.
+- **Structural review.** Apply both `code-review-tools:thermo-nuclear-code-review` and `pstack:thermo-nuclear-code-quality-review` unless narrowed. Report each separately with changed lines, maintenance cost, and proposed simplification.
 
-## 2. Start the reviewers
+### Adversarial review
 
-Start each selected reviewer in a fresh, parallel, read-only subagent. Give it the repository path, pinned base and head, target branch, commit list, release type, and its own report path. Supply the PR or spec reference to Requirements. Each reviewer writes only its report. Do not edit source, post comments, vote, or commit.
+Invoke `pstack:interrogate` once on the pinned range from the clean checkout. Leave its panel, worktrees, brief, verification, and dropout rules intact. Save its report as `interrogate.md`. Keep static findings outside its executable-proof filter.
 
-Dispatch Standards and Requirements directly with the instructions below. Give each other skill lane its named skill. Keep reports independent until triage. Record any missing report as a dropout with the reason.
+## 3. Optional Claude security review
 
-### Standards
+Offer this when authentication, authorization, tenant isolation, secrets, or cryptography change. Run only on request alongside the selected passes from the clean checkout. In Git Bash set `MSYS_NO_PATHCONV=1`.
 
-Read the instructions that apply to each changed path, including contributor guides, coding standards, and linked rules at the reviewed revision. Check the changed lines and their callers. For each violation, cite both the rule and the offending path and line. Explain the effect.
+`claude -p "/security-review Review only git diff <base SHA> HEAD" --permission-mode plan --allowedTools "Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git status:*)"`
 
-Repository rules take precedence over style preferences. Label judgment calls as suggestions. Skip duplicates of verified tool findings. A configured analyzer alone does not prove it ran. List the sources checked and any gaps in `standards.md`. If no applicable rules are available, report the coverage gap.
+Save `security-review.md` or record the failure.
 
-### Requirements
+## 4. Triage and report
 
-Read the supplied spec and the PR's linked work items through the repository's tracker workflow. Check descriptions, acceptance criteria, and relevant decisions or comments as of the review. For a branch or range, follow commit references or a matching repository spec. Cite the source and revision. Distinguish the agreed scope of this change from earlier work and the rest of a larger item. Flag conflicts or unclear scope.
+Account for every selected call and section. A dropout affects only that call. Preserve completed results from the same app. Run `earn-its-hold` once on static findings, verified interrogate findings, and any security results. Retain all contributing apps and reviews when merging duplicates.
 
-Compare every in-scope requirement with the diff, existing behavior, and proof for this head. Report missing, partial, incorrect, or extra behavior. Cite the requirement and code location or search scope. Keep implementation and verification separate. A test name, a passing suite, or a PR claim alone cannot prove an example.
-
-In `requirements.md`, use one row per example or criterion. Keep its ID, qualify it by work item when needed, or cite its source line if unnumbered. Record implementation, observed result, verdict (Pass, Fail, or Unverified), and proof or next check. Mark inaccessible sources and missing proof explicitly. If there is no spec, report Requirements as skipped with the reason. Continue other lanes. Never count missing coverage as a pass.
-
-Done when each selected reviewer has started or its gap is recorded.
-
-## 3. Run the built-in reviews
-
-Run the selected commands from the worktree, in the background, on either host. Write each command's output to its report file.
-
-- **Codex review.** `codex review --base <base SHA>` writes `<output>/codex-review.md`.
-- **Claude security review.** `claude -p "/security-review <scope>" --permission-mode plan --allowedTools "Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git status:*)"` writes `<output>/security-review.md`. The command compares the branch with `origin/HEAD`. When the target branch differs, put "Review only `git diff <base SHA> HEAD`" in `<scope>`. In Git Bash, set `MSYS_NO_PATHCONV=1` first, or Git Bash rewrites `/security-review` into a file path.
-
-A lane drops out when its command is missing, its login fails, the repository has no remote that the command needs, or it exits with an error. Record the lane and the reason. Do not replace a dropped lane with another tool or model.
-
-Done when each built-in lane has a report file or a recorded dropout.
-
-## 4. Triage
-
-Wait until every selected lane has a report, a documented skip, or a dropout. Then run `earn-its-hold` once on all findings together:
-
-- Merge findings that share a mechanism, and list every lane that found it.
-- A `pstack:interrogate` finding comes with a command and its output. Rerun the command; if it still fails, the evidence is Verified.
-- A finding from any other lane keeps the evidence class that its cited lines support. Check it before it can hold the merge.
-
-Done when `earn-its-hold` has given every finding a disposition and the verdict.
+Report scope, coverage by app and review with counts, gaps and report paths, ledger, and verdict. Put dropouts and unverified criteria beside the verdict. If no adversary completed, including when interrogate was omitted, replace the merge verdict with "Incomplete: no adversarial lane ran".
 
 ## 5. Clean up
 
-Remove only the worktree this review created with `git worktree remove <path>`. Keep the output folder.
-
-Done when the worktree is gone and the reports remain.
-
-## Output
-
-- **Scope.** Target branch, base and head commits, and release type.
-- **Lanes.** Give each selected lane a row with status, gaps or reason for skipping, finding count, and report path. Keep Standards and Requirements results separate even when findings merge. Surface any unverified criteria alongside the verdict.
-- **Ledger.** The `earn-its-hold` output, with the lanes that found each finding.
-- **Verdict.** Flag skipped or incomplete coverage beside the verdict. When neither `pstack:interrogate` nor the Codex review ran, the verdict is "Incomplete: no adversarial lane ran", whatever the ledger holds. When only one ran, put the other's dropout beside the verdict.
+On every exit remove only remaining worktrees created for this run with `git worktree remove <path>`. Preserve reports and receipts. Disclose cleanup failures.
 
 ## Grounding
 

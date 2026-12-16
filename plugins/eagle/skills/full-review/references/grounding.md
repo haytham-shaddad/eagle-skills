@@ -2,7 +2,23 @@
 
 Where each rule of `full-review` comes from. Read this before you change a rule.
 
-This file starts on 2026-12-15 and covers the rules added then. **[checked]** means the author of this file read the source and the claim is in it. **[inferred]** means the rule applies a source to a case that the source does not name.
+## Separate static and adversarial reviews on 2026-12-16
+
+The owner asked each app to run all selected reviews, then specified that interrogate should run unchanged. Eagle uses provider-dispatch.md for one read-only call per app covering all selected static reviews. Interrogate owns the separate adversarial calls. Either pass can finish when the other fails. The historical evidence below predates this split.
+
+Pstack 1.22.0, `interrogate/SKILL.md` and `poteto-mode/references/provider-dispatch.md`, assigns dispatch to the parent. For static reviews only, Eagle selects one entry per Claude or Codex app from the interrogate panel. Interrogate requires a command from each adversary and reruns each reported failure. Count completed adversaries when deciding coverage. A configured provider can pass authentication and fail at launch, as Claude did when the Windows sandbox was inactive during the design review.
+
+## General code review on 2026-12-16
+
+The owner chose to ask each app to review the supplied diff for bugs and regressions in its existing static call. Each app chooses the review method within its read-only permissions. Four calls describe the planned Claude and Codex dispatch.
+
+A fresh reviewer read the skill and the requests and facts for cases 1 through 16 without the expected outcomes. The dry run matched the expected routing and evidence decisions. Case 11 produced five static sections per app and two adversaries. Case 16 identified the free-order regression with only two read-only calls. This exercise simulated dispatch and did not run the providers on a live PR.
+
+After the wording change, a fresh blind dry run of cases 11 and 16 retained the four planned calls for a full review and identified the free-order regression in a general-only review. No live command was tested.
+
+## Earlier rules and evidence
+
+The following table records the earlier lane set. **[checked]** means the author read the source and found the claim. **[inferred]** means the rule applies a source to a case that the source does not name.
 
 | Skill section | Rule | Source |
 |---|---|---|
