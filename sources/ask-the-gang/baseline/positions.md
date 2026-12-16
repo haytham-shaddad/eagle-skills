@@ -1,6 +1,6 @@
 # Positions
 
-The positions that a cell of the table may cite. `SKILL.md` step 3 reads this file. A position that is not here is "no stated position".
+The positions of the first five authors: Fowler, Martin, Ousterhout, Farley, and Feathers. This file is a source. `build_positions.py` copies its rows into the skill's `references/positions.tsv`, and its notes, splits, and positions against a pattern into `references/index.md`. Edit the rows here, not in the skill, and run the builder.
 
 Each position states what the author wrote, in a paraphrase with short quotes. Each source has a key that `grounding.md` resolves to a URL or a book, and a read date. Words in quotation marks are the source's own words.
 
@@ -83,7 +83,7 @@ Chapter 4 is by Tim Ottinger and Martin, and it says "we". This skill counts the
 | O16 | Functions | Eliminate special cases: design the normal case so that it covers the edge conditions, as an empty selection does in place of "no selection". | APOSD 6.8, pp. 48 to 49 |
 | O17 | Type, Functions | Make as little matter as possible: few parameters to construct an object, and defaults for the common use. Arguments that most callers do not need are a mistake, and shallow classes often come from treating too many things as important. | APOSD 21.2 and 21.4, pp. 172 to 173 |
 | O18 | Type | An abstraction fails in two ways: it shows details that do not matter, or it hides details that do. The second is a "false abstraction". | APOSD 4.3, p. 22 |
-| O19 | Type | Getters and setters expose a variable as much as a public field does: "it's better not to expose instance variables in the first place". They are shallow methods; avoid them as much as possible. This row is about a class with behavior that would push its variables out through accessors. It is not about a data structure (M2, S3), and a cell must not use it to change a record or a DTO. | APOSD 5.1, p. 30; 19.6, pp. 158 to 159 |
+| O19 | Type | Getters and setters expose a variable as much as a public field does: "it's better not to expose instance variables in the first place". They are shallow methods; avoid them as much as possible. This row is about a class with behavior that would push its variables out through accessors. It is not about a data structure (M2, S3), and an answer must not use it to change a record or a DTO. | APOSD 5.1, p. 30; 19.6, pp. 158 to 159 |
 | O20 | Type | Inside a class, let each private method hide some information or capability, and use each instance variable in as few places as possible. | APOSD 5.8, p. 37 |
 | O21 | Type | Expose what callers need. Hiding information that is needed outside the module is the opposite mistake; a module that can adjust itself is better than one that exposes the setting. | APOSD 5.9, p. 37; 10.9, pp. 89 to 90 |
 | O22 | Type | A decorator tends to be shallow. Before one, consider adding the feature to the class itself, merging it with its use case, merging it into an existing decorator, or making it stand alone. A wrapper fits when an external class must match another interface. | APOSD 7.3, pp. 55 to 56 |
@@ -181,10 +181,10 @@ Two points are no split, by this skill's reading. A function is a command or a q
 
 ## Positions that speak against a pattern
 
-`SKILL.md` step 3 keeps a position out of the cells when it would remove a required part. These are three examples. They are applications by this skill, not statements by the authors about the named patterns.
+`SKILL.md` step 3 keeps a position out of the answers when it would remove a required part. These are three examples. They are applications by this skill, not statements by the authors about the named patterns.
 
 - F4, on the request and the response of a MediatR slice, when they never leave the process.
 - O1 and O3, on the handler of a MediatR slice, when its one method only passes the call on.
 - D8, on required parts that must implement a third-party library's types, such as the request and the handler of a MediatR slice.
 
-The same position is a Change cell on an optional part. F4 on a DTO that the pattern does not require is a Change. F8 on a state class beside a Blazor code-behind is a Change that merges the two.
+The same position is a Change answer on an optional part. F4 on a DTO that the pattern does not require is a Change. F8 on a state class beside a Blazor code-behind is a Change that merges the two.
