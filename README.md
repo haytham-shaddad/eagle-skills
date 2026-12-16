@@ -39,7 +39,7 @@ Each rule in these three skills is tied to its source. To see why a rule exists,
 ## Requirements
 
 - **pstack.** The skills run inside pstack's workflows and call its skills by name, such as `pstack:architect` and `pstack:deslop`. Install pstack first.
-- **`code-review-tools`.** `full-review` calls this plugin's review skill. It also runs `codex review` and Claude's `/security-review`.
+- **Full review.** Eagle runs Standards and Requirements directly. Ask for either lane or both to review a pinned diff without a separate review plugin. The full set also uses `code-review-tools`, Pstack, and `codex review`. Claude's `/security-review` is opt-in.
 - **Claude's Design canvas.** `see-it-first` puts its options there.
 
 ## Install the plugin
