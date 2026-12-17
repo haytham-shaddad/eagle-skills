@@ -17,6 +17,8 @@ Test the riskiest assumption early. Trace a real caller, reproduce the failure, 
 
 For an uncertain API, trace a concrete call before choosing a signature. Use an already approved skeleton to check wiring. Creating a sketch or skeleton for the owner requires a request.
 
+Collect unresolved questions about types, functions, and names. Once the pattern and its parts are clear, use [ask-the-wise](../ask-the-wise/SKILL.md) for consequential choices under the [consultation rule](../ask-the-wise/references/when-to-consult.md). When running `earn-its-place`, consult there once in step 7.
+
 For a plan with design choices, run `earn-its-place` after the design is ready (including any `pstack:architect` work). Then run `pstack:interrogate` on the plan and incorporate verified findings before any code or stubs. A straightforward fix with no design choice skips both. Use `find-its-tests` before adding or reviewing tests.
 
 ## 3. Start the first useful slice

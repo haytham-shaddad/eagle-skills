@@ -199,4 +199,8 @@ The review identified a conflict between case 2 and `principle-cost-of-change`. 
 
 ## Review loop, 2026-12-17
 
-The owner's request to consult after convergence supersedes the earlier per-finding requirement in step 1. Consolidate before applying the [consultation rule](../../ask-the-gang/references/when-to-consult.md). A blind simulation retained the five existing evidence and precedent decisions.
+The owner's request to consult after convergence supersedes the earlier per-finding requirement in step 1. Consolidate before applying the [consultation rule](../../ask-the-wise/references/when-to-consult.md). A blind simulation retained the five existing evidence and precedent decisions.
+
+## Author advice, 2026-12-17
+
+The owner reserved `ask-the-gang` for explicit invocation. The earlier table requirement is superseded. Use the evidence from [ask-the-wise](../../ask-the-wise/SKILL.md) after consolidation. The restriction on picking a remedy before triage still applies. See the [consultation checks](../../ask-the-wise/references/grounding.md#validation).

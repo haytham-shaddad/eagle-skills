@@ -1,6 +1,6 @@
 # Regression cases
 
-Each case gives a request and the facts the table may use. Run the skill on the request without showing the expected outcome, then compare. A case whose facts leave more than one outcome possible is a defect in the case or in the skill.
+For each case, explicitly invoke `ask-the-gang` with the request and facts. The words in the request describe the comparison after invocation. They do not test automatic selection. Hide the expected outcome until the answer is complete, then compare. A case whose facts leave more than one outcome possible is a defect in the case or in the skill.
 
 Each case states its facts in full, so that a run of one case needs no other case.
 

@@ -41,3 +41,7 @@ The owner approved the three workflows, focused lookup, consultation after conve
 Planning order now lives in `pave-the-road`. Case 5 specifies a host that needs the missing CLI because a native reviewer may be available elsewhere. [Review evidence](../../drift-review/references/grounding.md#workflow-cleanup-2026-12-17).
 
 After drift review, cases 1, 2 and 6 point to the planning sequence in `pave-the-road`. Astra and Opus 5.5 independently simulated the required order and retained interrogation before implementation.
+
+## Author advice, 2026-12-17
+
+The owner reserved `ask-the-gang` for explicit invocation. [Ask the wise](../../ask-the-wise/SKILL.md) handles ordinary advice and automatic consultations. See the [consultation checks](../../ask-the-wise/references/grounding.md#validation).

@@ -107,7 +107,7 @@ Done when every option that passed the gates has four scores and a net value.
 
 ## 7. Recommend
 
-Before setting outcomes, apply the [consultation rule](../ask-the-gang/references/when-to-consult.md) to unresolved questions about a concrete pattern. Reuse prior answers.
+Before setting outcomes, apply the [ask-the-wise consultation rule](../ask-the-wise/references/when-to-consult.md). Reuse prior answers. Advice informs the options. The gates below still decide the outcome.
 
 Filter the options of each decision:
 

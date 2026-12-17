@@ -302,4 +302,8 @@ The shared principles review requested blind evidence for the decision table. Fr
 
 ## Review loop, 2026-12-17
 
-The owner asked to batch costly author questions after related work converges. The [consultation rule](when-to-consult.md) also covers explicit requests, decisions that are about to become expensive to undo, and reuse. Blind [cases 12 and 13](../../drift-review/evals/cases.md) distinguished exploration from an agreed public contract.
+The owner asked to batch costly author questions after related work converges. The [consultation rule](../../ask-the-wise/references/when-to-consult.md) also covers explicit requests, decisions that are about to become expensive to undo, and reuse. Blind [cases 12 and 13](../../drift-review/evals/cases.md) distinguished exploration from an agreed public contract.
+
+## Author advice, 2026-12-17
+
+The owner kept the full comparison for explicit invocation only. The [Codex policy](https://developers.openai.com/codex/skills/) and [Claude Code frontmatter](https://code.claude.com/docs/en/skills#control-who-invokes-a-skill) disable implicit invocation. The [search instructions](find-positions.md) serve both skills. The position IDs, sources, and comparison rules stay the same. See the [consultation checks](../../ask-the-wise/references/grounding.md#validation).

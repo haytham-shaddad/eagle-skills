@@ -23,7 +23,9 @@ The parent starts at the requested step. Delegates perform only their assignment
 | On approval, when left unattended, or before unrequested work | Apply `pace-it-safe` at the start of the playbook. |
 | Before a push | Run `pstack:deslop` and `pstack:no-comments` on the branch diff unless waived. Then obtain push approval. |
 
-On request, use `draw-it-clear` for a visual guide, `vibe-it-fast` for a code sketch, or `see-it-first` for a screen preview in place of scratch pages. For a requested skeleton, run `stub-it-fast` after applicable design checks and before implementation. For author advice use `ask-the-gang`. For automatic consultation follow [the shared rule](../ask-the-gang/references/when-to-consult.md) in `earn-its-place` step 7 or `earn-its-hold` step 1.
+On request, use `draw-it-clear` for a visual guide, `vibe-it-fast` for a code sketch, or `see-it-first` for a screen preview in place of scratch pages. For a requested skeleton, run `stub-it-fast` after applicable design checks and before implementation.
+
+Use [ask-the-wise](../ask-the-wise/SKILL.md) for author advice. Planning and review follow its [consultation rule](../ask-the-wise/references/when-to-consult.md). Reserve `ask-the-gang` for explicit user invocation.
 
 ## Decisions and execution
 
