@@ -69,3 +69,9 @@ On 2026-12-17 a fresh agent ran cases 1, 3, 11, 12, 14, and 15 from supplied fac
 ## Review loop, 2026-12-17
 
 The owner chose `principle-dont-reinvent-the-wheel` for focused discovery, including libraries, abstractions, conventions and examples. This skill retains full surveys. Blind decisions on the existing survey cases preserved the distinction between a choice with earlier research and one without it. [Case 11](../../drift-review/evals/cases.md) covers an installed capability.
+
+## Workflow cleanup, 2026-12-17
+
+A single routing table distinguishes a bounded lookup, a survey, and feature planning. The existing survey cases still distinguish owner-supplied designs from unsurveyed agent proposals. [Review evidence](../../drift-review/references/grounding.md#workflow-cleanup-2026-12-17).
+
+The owner requested the read-only boundary restored after drift review. In blind case 16, Astra and Opus 5.5 both reported the installed capability and left the configuration unchanged.

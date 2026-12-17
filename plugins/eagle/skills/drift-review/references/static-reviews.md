@@ -1,24 +1,20 @@
 # Static reviews
 
-The parent owns scope, evidence collection, triage, and the final recommendation. Honor explicit subsets and exclusions. At a checkpoint, select checks relevant to the next decision. At final review, run all checks by default.
+## Prepare one brief
 
-## Check prior work once
+For selected static checks the parent supplies the scope, example, intent, and relevant evidence once. Use the applicable decisions from earlier skills, conversations, plans, approved sketches, tests, and reviews. Prefer current owner decisions to earlier proposals. Surface changed assumptions, new evidence, or increased harm for `earn-its-hold` to assess. Skip per-skill reports and repeated surveys.
 
-Trace the reviewed behavior to the applicable findings and decisions of every skill that guided it. Use the conversation, plan, survey, accepted sketches, test examples, and earlier reviews. Follow source links only where the change could affect the conclusion. Apply current owner decisions over earlier proposals. Reopen an accepted tradeoff only with evidence that its assumptions changed.
+Compare the change with earlier discoveries, including use cases, terms, capabilities, and limits. Cite missed reuse and recommend what fits. For partial coverage, suggest a targeted search to the owner for the remaining need. Leave new research outside the review unless requested. Respect justified rejections. A missing record alone proves no drift.
 
-Use the results of focused lookups under `principle-dont-reinvent-the-wheel`. Compare `find-the-wheel` use cases, terms, capabilities, and limitations with the implementation. If a suitable wheel was missed, cite the duplicate and recommend reuse. For partial coverage, name what to reuse and suggest a targeted search to the user for the remaining need. Respect a justified rejection. If no survey was needed, its absence is no defect.
+## Preflight and dispatch
 
-Feed relevant evidence into the checks below. Report deviations, newly exposed risks, and material gaps where they arise. Skip per-skill summaries and repeated surveys. A missing record alone proves no drift.
+For an explicitly local checkpoint the parent performs the selected checks directly. For independent reviews, follow these steps.
 
-## Independent reviews only
+1. Read pstack's `poteto-mode/references/provider-dispatch.md`. Honor explicit selections and exclusions. For static checks use explicitly named reviewers, even two from one provider. Otherwise take the first descriptor per configured Claude or Codex app in `interrogate reviewers`, using host aliases and panel defaults. Preserve model and effort. Flag an empty selection without substituting the parent.
+2. Before launching anything, announce all selected calls, including any separate passes the caller specifies. Check routes, permissions, access to the same inputs, and required worktrees together. If blocked, stop, name affected calls and remedies, and ask whether to proceed without them. Never substitute providers or weaken isolation.
+3. Start the selected passes in parallel. For static checks the parent sends one read-only call per selected reviewer with the same brief and checks. Include applicable skill text for external reviewers. Store separate reports and receipts for all passes in scratch space outside every worktree. Static reviewers must not edit, post, vote, or delegate. The parent handles further consultation.
 
-For a local-only checkpoint requested by the user, skip this section. For other checkpoints, preflight the selected calls here. For final review, prepare the selected calls here and check access during the combined preflight in `full-review`. Dispatch each selected call once.
-
-Read pstack's `poteto-mode/references/provider-dispatch.md`. Resolve the `interrogate reviewers` panel using its defaults and host aliases. Honor explicit selections first. For both workflows default to the first descriptor per configured Claude or Codex app. A single configured app runs alone. Preserve model and effort. List exclusions and flag an empty selection.
-
-Announce selected calls and check routes, permissions, and access to the same review inputs before launch. If blocked, name the calls and remedies. Ask whether to proceed without them. Never substitute providers or weaken isolation.
-
-The parent dispatches one read-only call per selected app in parallel. Supply the same scope, intent, decisions, evidence, and selected checks. Include the applicable skill text for external reviewers. Keep reports and receipts separate outside the reviewed tree. Reviewers must not dispatch other agents, edit files, post comments, or vote. The parent handles any required further consultation.
+Count only results that cover the reviewed inputs. Preserve completed assessments if another call fails. Name completed providers, exclusions, missing sections, and dropouts beside the recommendation.
 
 ## Checks
 
@@ -34,10 +30,6 @@ For independent calls, give each selected check its own section with findings, a
 
 For placement, type shape, or vocabulary questions, use `find-its-shape` across the selected checks. Compare vertical, horizontal, and semantic precedents once. Cite where they agree or conflict. Distinguish a documented rule from a local pattern.
 
-## Evidence
+## Requirements evidence
 
-For a checkpoint use available evidence for the current slice. At final review the parent supplies the spec, linked work items, decisions, revisions, and proof through the repository's tracker workflow. For a branch or range, follow commit references or repository specs. Report inaccessible sources. If no spec exists, skip Requirements with the reason and continue other checks.
-
-For each in-scope criterion give its item-qualified ID or source line, implementation location or search scope, expected and observed behavior, and Pass, Fail, or Unverified. Cite matching evidence or name the next check. A passing run on an earlier revision cannot prove a changed behavior. For final review require evidence matching the pinned head.
-
-Account for each selected app and section. Keep completed results if another call fails. Report missing sections and dropouts explicitly.
+Use the agreed request, decisions, and examples as the checkpoint spec. If Requirements is selected and no source defines the expected behavior, skip it with the reason and continue the other checks. Report inaccessible sources. For each criterion give its item-qualified ID or source line, implementation location or search scope, expected and observed behavior, and Pass, Fail, or Unverified. Cite matching proof or the next check. An earlier run cannot prove changed behavior.

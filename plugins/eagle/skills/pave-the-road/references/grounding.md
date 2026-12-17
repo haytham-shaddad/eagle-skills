@@ -7,3 +7,7 @@ The owner chose a loop of planning, local review, and final review. A small fix 
 ## Provider selection, 2026-12-17
 
 An isolated fix can still use ordinary verification. The owner requested multi-provider drift reviews. A fresh reader distinguished verification alone from an explicit checkpoint on the same guard. See the [checkpoint evidence](../../drift-review/references/grounding.md).
+
+## Workflow cleanup, 2026-12-17
+
+This skill now owns the planning sequence, including the design checks previously repeated in `haytham-mode`. The existing approval boundaries still apply. [Review evidence](../../drift-review/references/grounding.md#workflow-cleanup-2026-12-17).

@@ -9,26 +9,21 @@ Apply the relevant preferences to the current request. Follow the project's conv
 
 ## With pstack
 
-This mode runs beside `pstack:poteto-mode` and depends on it. `poteto-mode` owns the workflow: its playbooks, its principles, and its subagent rules. This mode holds the owner's preferences. They are the user's instructions, so they come before a playbook step on these topics: approvals, subagent ownership, testing, publication, questions to the owner, writing style, code comments, commit history, and changes to settings or standing instructions. On every other topic, follow the playbook.
+Follow `pstack:poteto-mode` for playbooks, principles, and delegation. These owner preferences take precedence where they differ. Apply them even when entering a pstack skill directly.
 
-Use `pave-the-road` to prepare a change and follow its [checkpoint timing](../pave-the-road/SKILL.md#3-start-the-first-useful-slice). Use `drift-review` for work in progress and `full-review` for an explicitly requested or agreed final review. Start at the requested step. Never start implementation from a review request. The parent owns the loop. Delegates perform only their assigned step.
+The parent starts at the requested step. Delegates perform only their assignment. A review alone never authorizes implementation.
 
-Run each of the owner's skills at its moment. The moments hold inside a playbook and when you enter a pstack skill directly.
+| When | Action |
+|---|---|
+| Preparing a change or revisiting a failed assumption | Use [pave-the-road](../pave-the-road/SKILL.md) for discovery, design checks, and checkpoint timing. Its design interrogation is authorized even without a separate request. |
+| Checking work in progress | Use `drift-review`. |
+| Final review requested or agreed | Use `full-review`. |
+| Findings from another review | Use `earn-its-hold` once unless already triaged. |
+| Before adding or reviewing tests | Use `find-its-tests`. Include the test list in the delegate's brief. |
+| On approval, when left unattended, or before unrequested work | Apply `pace-it-safe` at the start of the playbook. |
+| Before a push | Run `pstack:deslop` and `pstack:no-comments` on the branch diff unless waived. Then obtain push approval. |
 
-| Moment | Skill | Place in a pstack workflow |
-|---|---|---|
-| Before a decision record, design, plan, or work item for a feature, and before features are carried over from another system | `find-the-wheel` | Before `how` in the Feature playbook |
-| The owner requests author advice or a concrete design still has consequential open choices | `ask-the-gang` under the [consultation rule](../ask-the-gang/references/when-to-consult.md) | Batch related questions after the design takes shape and before committing to it |
-| A design or plan with design choices exists, and no code is written yet | `earn-its-place`. Use `principle-one-home` for placement and `find-its-shape` for precedents | After `pstack:architect` produces its design, and before it or a delegate implements it |
-| `earn-its-place` has run on a design or plan with design choices, and no code is written yet. This table authorizes the run | `pstack:interrogate` on the design or plan. Its verified findings revise it before code | After `earn-its-place`, before `pstack:architect` or a delegate implements it |
-| Before tests are added or reviewed | `find-its-tests` | Before a delegate writes tests. Its test list goes in the delegate's brief |
-| Review findings are collected | Apply `earn-its-hold` once. Use the checkpoint scope in `drift-review` when applicable. | Skip repeat triage when the review already performed it |
-| Before a push | `pstack:deslop` and `pstack:no-comments` on the branch diff, unless the user waives them. Then the owner's approval | In Opening a PR |
-| On approval, when left unattended, or before any unrequested work | `pace-it-safe` | At the start of a playbook, and in Autonomous run |
-| The owner requests a diagram, view, or visual guide | `draw-it-clear` | On demand only |
-| The user asks how code would look before it is written | `vibe-it-fast` | In any reply |
-| The user asks for a skeleton or stubs before implementation | `stub-it-fast`. It calls `find-its-tests` for the test list | After `pstack:interrogate` revises the plan, before a delegate implements it |
-| The user asks how a screen would look before it is built or changed | `see-it-first` | In place of the Prototype playbook's scratch pages, before the Feature playbook |
+On request, use `draw-it-clear` for a visual guide, `vibe-it-fast` for a code sketch, or `see-it-first` for a screen preview in place of scratch pages. For a requested skeleton, run `stub-it-fast` after applicable design checks and before implementation. For author advice use `ask-the-gang`. For automatic consultation follow [the shared rule](../ask-the-gang/references/when-to-consult.md) in `earn-its-place` step 7 or `earn-its-hold` step 1.
 
 ## Decisions and execution
 
@@ -51,6 +46,8 @@ Use a principle when its question affects the next decision. Reuse the answer wh
 | What outcome and proof should guide the work? | `principle-eyes-on-the-prize` |
 | How much investigation, delegation, or review will help? | `principle-be-stingy-with-the-budget` |
 | Does today's shortcut cost more over time? | `principle-penny-wise-pound-foolish` |
+| What can we reuse before adding machinery? | `principle-dont-reinvent-the-wheel` |
+| Where should a responsibility or fact live, including after a split or merge? | `principle-one-home` |
 | Is this addition speculative? | `principle-yagni` |
 | Which design is simpler for the same job? | `principle-kiss` |
 | What must a user, caller, maintainer, or reviewer figure out? | `principle-put-yourself-in-their-shoes` |
@@ -58,11 +55,7 @@ Use a principle when its question affects the next decision. Reuse the answer wh
 | Does a nearby cleanup belong in this edit? | `principle-boy-scout-rule` |
 | What should the reader see to verify the result? | `principle-show-dont-tell` |
 
-When a change needs a decision about responsibility placement, type shape, or naming conventions, or when reviewing a slice's fit, use `find-its-shape` to compare relevant precedents and check its vocabulary.
-
-Apply `principle-one-home` while writing and reviewing responsibilities and facts, including splits, layers, and merges. Check for an existing definition first.
-
-Before adding machinery, apply `principle-dont-reinvent-the-wheel`. Explain what can be reused or deleted and what requirement remains unmet. Compare direct solutions with reusable patterns without making generalization a goal of its own.
+Use `find-its-shape` to check placement, type shape, and vocabulary against precedents. Before adding machinery, explain what can be reused or deleted and what remains unmet. Compare direct solutions with reusable patterns without making generalization a goal of its own.
 
 Keep blockers, suggestions, follow-ups, and accepted tradeoffs distinct. Tie each requested change to an observed failure or a concrete maintenance cost.
 
@@ -78,7 +71,7 @@ Apply `principle-evidence` when evaluating claims or reusing proof. State what q
 
 Run the existing tests first. Add a test only when the user or the repository requires it, or when it would fail on a specific regression the existing suite misses.
 
-Run specialized review or inspection tools when requested, at their moment in the table above, or when they answer a specific unresolved question.
+Use specialized review tools when requested, required by the workflow, or needed to answer a specific open question.
 
 Use pstack:technical-writing for human-facing prose. Apply pstack:unslop once to final editable prose. Preserve repository templates and historical records.
 

@@ -35,3 +35,9 @@ A fresh Astra reader simulated P1 through P11, the nine workflow cases, and the 
 ## Review loop, 2026-12-17
 
 The owner approved the three workflows, focused lookup, consultation after convergence, and on-demand visual aids. The parent coordinates the loop. A blind reader simulated the nine existing workflow cases. See the [checkpoint evidence](../../drift-review/references/grounding.md) for the new decisions.
+
+## Workflow cleanup, 2026-12-17
+
+Planning order now lives in `pave-the-road`. Case 5 specifies a host that needs the missing CLI because a native reviewer may be available elsewhere. [Review evidence](../../drift-review/references/grounding.md#workflow-cleanup-2026-12-17).
+
+After drift review, cases 1, 2 and 6 point to the planning sequence in `pave-the-road`. Astra and Opus 5.5 independently simulated the required order and retained interrogation before implementation.

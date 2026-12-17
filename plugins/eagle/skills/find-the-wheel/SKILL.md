@@ -5,18 +5,15 @@ description: "Survey prior art for a feature, a carry-over, or an open-ended que
 
 # Find the wheel
 
-A **wheel** is anything that already exists for the need: a recorded use case, a feature of another product, a term in the glossary, a mechanism in the code, a published method. Find the wheels first. The design step judges them afterward.
+A **wheel** is anything that already serves the need, including a use case, glossary term, feature, or mechanism. Record the evidence. Do not change code or configuration or choose a design. The caller and repository rules determine where to keep the survey.
 
-The skill produces a record. It changes no code and makes no design decision. Where the record is kept, and who writes terms and decisions into the repository, are for the repository's rules and the skills that own those files.
-
-Use the full survey for open-ended discovery or an explicit survey request. For one bounded lookup, follow `principle-dont-reinvent-the-wheel` and stop there. When planning a feature or carry-over, apply the following design test even if a lookup found a match. A plan that changes a feature's decision record, such as a rework after review findings, counts as a feature. For planning, reuse a current survey of the same need. Otherwise skip the survey only when the design is decided:
-
-| Where the design came from | Decided |
+| Request | Action |
 |---|---|
-| The owner stated it in their own words, and no agent or skill had offered it as an option | Yes |
-| The owner picked it after a survey of this need | Yes |
-| The owner picked it from options that an agent or a skill wrote, with no survey behind them | No |
-| An agent or a skill picked it | No |
+| Explicit survey or open-ended discovery | Run the survey below. |
+| One bounded lookup | Apply `principle-dont-reinvent-the-wheel` and stop. |
+| Feature design, carry-over, or revision to a feature decision | Reuse a current survey of this need. Otherwise survey before planning unless the owner supplied the design independently. |
+
+An owner choice from agent-proposed options still needs the survey if those options lacked research. An agent's pick or a single local match never settles discovery.
 
 ## 1. State the need
 
@@ -40,7 +37,7 @@ Continue with the survey even if no source is available.
 | 4 | Installed dependencies and the platform | Their own documentation and interfaces |
 | 5 | Outside products, standards, and published methods | Primary sources, up to a number of sources that you state before you start. Use `research` when it is installed |
 
-A spike or experiment branch is a place to look only when the owner names it.
+Search a spike or experiment branch only when the owner names it. Mention a known exclusion once.
 
 Give each place exactly one result:
 

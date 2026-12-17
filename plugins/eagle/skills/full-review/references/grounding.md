@@ -42,3 +42,7 @@ Separate Standards and Requirements reviewers then examined two completed Azure 
 The owner asked for final interrogation and verification. Recheck integrated behavior using matching proof, including available tests when no spec exists. An initial blind run of the sixteen existing scenarios exposed ambiguity in case 8. The test now distinguishes unavailable equipment from an executable check in case 17. Case 18 covers a missing spec. The security offer belongs to step 2. See the [checkpoint evidence](../../drift-review/references/grounding.md) for the scope of validation.
 
 A fresh reader simulated cases 1, 3, 7, 8, 9, 11, 14, 15, 17 and 18 after the changes. It kept case 8 Unverified, recorded the failure in 17, and ran the existing test in the simulation of 18 while retaining the missing-spec gap.
+
+## Workflow cleanup, 2026-12-17
+
+The shared procedure now owns preflight and coverage. Final review retains the pinned revision, adversarial pass, verification, and verdict. [Review evidence](../../drift-review/references/grounding.md#workflow-cleanup-2026-12-17).
