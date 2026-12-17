@@ -1,6 +1,6 @@
 ---
 name: find-the-wheel
-description: "Finds what already exists for a need before it is designed, so that neither the problem nor the solution is reinvented: use cases, features, terms, challenges, and limitations, in this repository, in the owner's other products, in installed dependencies, and outside. Use before writing a decision record, design, plan, or work item for a feature, before carrying features over from another system, and when asked what exists already or for prior art."
+description: "Survey prior art for a feature, a carry-over, or an open-ended question about what exists. Use before feature plans and design decisions. For one specific library capability, abstraction, convention, or example use principle-dont-reinvent-the-wheel."
 ---
 
 # Find the wheel
@@ -9,7 +9,7 @@ A **wheel** is anything that already exists for the need: a recorded use case, a
 
 The skill produces a record. It changes no code and makes no design decision. Where the record is kept, and who writes terms and decisions into the repository, are for the repository's rules and the skills that own those files.
 
-Use it for a feature or a carry-over. A plan that changes a feature's decision record, such as a rework after review findings, counts as a feature. Skip the survey only when the design is decided:
+Use the full survey for open-ended discovery or an explicit survey request. For one bounded lookup, follow `principle-dont-reinvent-the-wheel` and stop there. When planning a feature or carry-over, apply the following design test even if a lookup found a match. A plan that changes a feature's decision record, such as a rework after review findings, counts as a feature. For planning, reuse a current survey of the same need. Otherwise skip the survey only when the design is decided:
 
 | Where the design came from | Decided |
 |---|---|

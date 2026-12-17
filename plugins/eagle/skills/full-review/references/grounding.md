@@ -36,3 +36,9 @@ Coverage cases added after the skill review of 2026-12-15 passed blind runs on t
 A fresh reviewer read only the skill and the scenarios, without the expected outcomes. The dry run covered cases 1 through 10. It combined the vote and opt-in checks from cases 2 and 3. All expected decisions matched, including the incomplete verdict when both adversarial lanes were absent. The exercise also covered partial tracker access. The reviewer checked the available spec and reported the remaining gap.
 
 Separate Standards and Requirements reviewers then examined two completed Azure DevOps PRs using the historical target and source commits and the linked work items at closure. One PR changed six files. Standards identified an encoding change while Requirements found a conflict with the unchanged-prompt criterion. The second changed 18 files. Standards caught an edit to an accepted decision. Requirements distinguished passing name lookups from unverified browser interactions and found a map selection discrepancy at a border. A separate replay reproduced the encoding and map results. Only the two native lanes ran. No full merge verdict was tested.
+
+## Review loop, 2026-12-17
+
+The owner asked for final interrogation and verification. Recheck integrated behavior using matching proof, including available tests when no spec exists. An initial blind run of the sixteen existing scenarios exposed ambiguity in case 8. The test now distinguishes unavailable equipment from an executable check in case 17. Case 18 covers a missing spec. The security offer belongs to step 2. See the [checkpoint evidence](../../drift-review/references/grounding.md) for the scope of validation.
+
+A fresh reader simulated cases 1, 3, 7, 8, 9, 11, 14, 15, 17 and 18 after the changes. It kept case 8 Unverified, recorded the failure in 17, and ran the existing test in the simulation of 18 while retaining the missing-spec gap.

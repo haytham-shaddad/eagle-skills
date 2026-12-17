@@ -11,19 +11,21 @@ Apply the relevant preferences to the current request. Follow the project's conv
 
 This mode runs beside `pstack:poteto-mode` and depends on it. `poteto-mode` owns the workflow: its playbooks, its principles, and its subagent rules. This mode holds the owner's preferences. They are the user's instructions, so they come before a playbook step on these topics: approvals, subagent ownership, testing, publication, questions to the owner, writing style, code comments, commit history, and changes to settings or standing instructions. On every other topic, follow the playbook.
 
+Use `pave-the-road` to prepare a change and follow its [checkpoint timing](../pave-the-road/SKILL.md#3-start-the-first-useful-slice). Use `drift-review` for work in progress and `full-review` for an explicitly requested or agreed final review. Start at the requested step. Never start implementation from a review request. The parent owns the loop. Delegates perform only their assigned step.
+
 Run each of the owner's skills at its moment. The moments hold inside a playbook and when you enter a pstack skill directly.
 
 | Moment | Skill | Place in a pstack workflow |
 |---|---|---|
 | Before a decision record, design, plan, or work item for a feature, and before features are carried over from another system | `find-the-wheel` | Before `how` in the Feature playbook |
-| `find-its-shape` reports no precedent, or precedents that disagree (its step 5), for a new pattern or type | `ask-the-gang`. Its decisions join the one numbered table | After `find-its-shape`, before `earn-its-place` sets its outcomes in step 7 |
+| The owner requests author advice or a concrete design still has consequential open choices | `ask-the-gang` under the [consultation rule](../ask-the-gang/references/when-to-consult.md) | Batch related questions after the design takes shape and before committing to it |
 | A design or plan with design choices exists, and no code is written yet | `earn-its-place`. Use `principle-one-home` for placement and `find-its-shape` for precedents | After `pstack:architect` produces its design, and before it or a delegate implements it |
 | `earn-its-place` has run on a design or plan with design choices, and no code is written yet. This table authorizes the run | `pstack:interrogate` on the design or plan. Its verified findings revise it before code | After `earn-its-place`, before `pstack:architect` or a delegate implements it |
 | Before tests are added or reviewed | `find-its-tests` | Before a delegate writes tests. Its test list goes in the delegate's brief |
-| Review findings are collected | `earn-its-hold` | Before Opening a PR |
+| Review findings are collected | Apply `earn-its-hold` once. Use the checkpoint scope in `drift-review` when applicable. | Skip repeat triage when the review already performed it |
 | Before a push | `pstack:deslop` and `pstack:no-comments` on the branch diff, unless the user waives them. Then the owner's approval | In Opening a PR |
 | On approval, when left unattended, or before any unrequested work | `pace-it-safe` | At the start of a playbook, and in Autonomous run |
-| A reply shows structure, flow, open choices, or the work in a branch | `draw-it-clear` | In any reply |
+| The owner requests a diagram, view, or visual guide | `draw-it-clear` | On demand only |
 | The user asks how code would look before it is written | `vibe-it-fast` | In any reply |
 | The user asks for a skeleton or stubs before implementation | `stub-it-fast`. It calls `find-its-tests` for the test list | After `pstack:interrogate` revises the plan, before a delegate implements it |
 | The user asks how a screen would look before it is built or changed | `see-it-first` | In place of the Prototype playbook's scratch pages, before the Feature playbook |

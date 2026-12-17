@@ -196,3 +196,7 @@ The review identified a conflict between case 2 and `principle-cost-of-change`. 
 - G26 AWS Well-Architected, Building mechanisms. https://docs.aws.amazon.com/wellarchitected/latest/operational-readiness-reviews/building-mechanisms.html
 - G27 Microsoft Learn, Review pull requests, "Vote on PR changes". https://learn.microsoft.com/azure/devops/repos/git/review-pull-requests?view=azure-devops#vote-on-pr-changes
 - G28 Google Engineering Practices, Emergencies. https://google.github.io/eng-practices/review/emergencies.html
+
+## Review loop, 2026-12-17
+
+The owner's request to consult after convergence supersedes the earlier per-finding requirement in step 1. Consolidate before applying the [consultation rule](../../ask-the-gang/references/when-to-consult.md). A blind simulation retained the five existing evidence and precedent decisions.

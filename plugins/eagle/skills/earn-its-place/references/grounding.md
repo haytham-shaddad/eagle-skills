@@ -97,3 +97,7 @@ The review asked for the earlier inputs and a planning lookup independent of mer
 - F14 https://www.artima.com/articles/the-simplest-thing-that-could-possibly-work
 - F15 https://martinfowler.com/bliki/SacrificialArchitecture.html
 - F16 https://martinfowler.com/bliki/DesignStaminaHypothesis.html
+
+## Review loop, 2026-12-17
+
+The owner requested consultation after convergence. The design review identified step 7 as the last point to apply the [consultation rule](../../ask-the-gang/references/when-to-consult.md) before the affected recommendations.

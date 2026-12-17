@@ -14,7 +14,7 @@ Some questions need more than a sketch. Write the sketch anyway, and offer the o
 - How the code behaves when it runs, such as which option is faster: poteto-mode's Prototype playbook. Do not answer that question from the sketch.
 - Which of several shapes to build, when they differ in structure and the choice is hard to undo: `pstack:architect`, then `earn-its-place`. Show the call site and the cost of each shape, and do not pick one.
 
-When the request is about how the parts connect, or what a branch contains, use `draw-it-clear` instead of this skill.
+Use `draw-it-clear` only when the user asks for a visual view. Explain connections or branch contents directly otherwise.
 
 Run steps 1 to 4 in order.
 

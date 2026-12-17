@@ -65,3 +65,7 @@ Limit of this evidence: in the 13326 session, this skill's body was not loaded b
 Coverage cases added after the skill review of 2026-12-15 passed blind runs on the current text, Sonnet at medium effort, one run each, before they were committed.
 
 On 2026-12-17 a fresh agent ran cases 1, 3, 11, 12, 14, and 15 from supplied facts without seeing the expected outcomes. It never asked for products or source paths. It distinguished missing sources from the owner's statement that no other product served the need. The run checked questions and search decisions only. It did not open the legacy files.
+
+## Review loop, 2026-12-17
+
+The owner chose `principle-dont-reinvent-the-wheel` for focused discovery, including libraries, abstractions, conventions and examples. This skill retains full surveys. Blind decisions on the existing survey cases preserved the distinction between a choice with earlier research and one without it. [Case 11](../../drift-review/evals/cases.md) covers an installed capability.

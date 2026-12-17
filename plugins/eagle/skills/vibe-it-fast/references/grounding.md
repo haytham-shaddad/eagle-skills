@@ -29,3 +29,7 @@ Blind dry runs on 2026-11-20, Sonnet at high effort, cases in `evals/cases.md`. 
 ## Review checks, 2026-12-16
 
 The review traced the table format to `principle-decision-ownership`. A blind run of cases 1, 4 and 5 traced the timeout, withheld a storage recommendation on the contested design and kept authorized implementation work moving.
+
+## Review loop, 2026-12-17
+
+The owner requested `draw-it-clear` only on demand. A blind simulation of [case 14](../../drift-review/evals/cases.md) answered a question about connections directly.

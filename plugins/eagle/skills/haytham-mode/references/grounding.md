@@ -31,3 +31,7 @@ A blind run of cases 1–9 stopped at the two fixups in 7, prepared the push wit
 The owner approved the eleven principles in [case order](../evals/principles.md). The budget includes agent tokens, human cognitive load, and human review time. The owner kept lifetime cost separate, protected better design and cleaner code under YAGNI, combined DRY and SRP in the existing placement rule, and chose the name "Eyes on the prize". Opus 5.5 wrote the prose. Editorial changes clarified the limits and removed an unsupported estimate.
 
 A fresh Astra reader simulated P1 through P11, the nine workflow cases, and the five placement cases without expected answers. Its decisions matched. The short answers omitted the offer to restack in workflow case 3 and the preliminary check in P11. A second blind reader gave full replies for those two cases. It offered the restack without acting and checked for existing timestamp capture before recommending a minimal change subject to independent review. These simulations test decisions, not live tool execution or savings.
+
+## Review loop, 2026-12-17
+
+The owner approved the three workflows, focused lookup, consultation after convergence, and on-demand visual aids. The parent coordinates the loop. A blind reader simulated the nine existing workflow cases. See the [checkpoint evidence](../../drift-review/references/grounding.md) for the new decisions.

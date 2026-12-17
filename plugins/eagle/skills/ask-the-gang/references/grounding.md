@@ -299,3 +299,7 @@ The shared principles review requested blind evidence for the decision table. Fr
 - A repeat of case 20 missed W18 after dropping `database` from an oversized search. Step 3 now requires checking omitted terms before calling an author silent. The query `implementation detail,database,storage,leak,what it does,how it` hit the cap with 79 positions. Searching `database` separately recovered all 79 distinct IDs across both searches. A fresh reader cited W18 and LON10.
 - In a later run of 2 and 20, the searches missed F7 and W18. The script matches substrings. For Fowler, `arguments,parameters,filter` found no position and `parameter` found F7. Section 3 now recommends singular terms and the underlying mechanism. A fresh paired run found F7 for grouping dates and W18 and LON10 for removing the storage detail.
 - Cases 3, 5, 8, 9, 11, 13 and 14 covered scope, proposed parts, objections and unavailable authors. Cases 16–19 used the repository examples for the picks. Cases 21 and 22 covered the async suffix and field names from a Type position.
+
+## Review loop, 2026-12-17
+
+The owner asked to batch costly author questions after related work converges. The [consultation rule](when-to-consult.md) also covers explicit requests, decisions that are about to become expensive to undo, and reuse. Blind [cases 12 and 13](../../drift-review/evals/cases.md) distinguished exploration from an agreed public contract.

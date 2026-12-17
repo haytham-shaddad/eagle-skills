@@ -1,9 +1,11 @@
 ---
 name: ask-the-gang
-description: "Shows what 16 authors each say about the types, functions, and names of the parts of one pattern, as one table with a column for each distinct answer and each author as a bullet under the answer: Martin Fowler, Robert C. Martin, John Ousterhout, David Farley, Michael Feathers, Jort Rodenburg, Christian Clausen, Tom Long, Matthias Noback, Vlad Riscutia, Chris Birchall, Mark Seemann, Marco Faella, Maurício Aniche, Tomasz Lelek and Jon Skeet, and Sedat Kapanoglu. Use when asked for a quad table, what the gang says, or what any of these authors, such as Uncle Bob, would say about a design, and to compare type and function design or naming inside an established or proposed pattern, such as a Mediator handler with its request, response, and POCOs, or a Blazor page with its code-behind, UI state, and view model. Changes no file and does not choose the design."
+description: "Compare 16 authors' positions on a pattern's types, functions, and names. Use for an explicit request for the gang, a quad table, or author advice, or for unresolved consequential questions after a design converges. Read only."
 ---
 
 # Ask the gang
+
+For automatic use apply the [consultation rule](references/when-to-consult.md) first.
 
 A pattern fixes the parts of a design: a handler, a request, a response. The pattern does not say how large each part is, what each part shows and hides, or what each part is called. Sixteen authors disagree on those points in ways that change the code. This skill puts their positions on one pattern in one table, so that the user can decide with the disagreements in view.
 

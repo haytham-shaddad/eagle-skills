@@ -107,7 +107,9 @@ Done when every option that passed the gates has four scores and a net value.
 
 ## 7. Recommend
 
-First, filter the options of each decision:
+Before setting outcomes, apply the [consultation rule](../ask-the-gang/references/when-to-consult.md) to unresolved questions about a concrete pattern. Reuse prior answers.
+
+Filter the options of each decision:
 
 1. If the agreed outcome is only a quality name, the outcome is Ask. Ask for the observable scenario.
 2. If an Unknown gate fact could change whether an option passes a gate, the outcome is Check. Apply this step again after the fact is settled.
