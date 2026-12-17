@@ -19,7 +19,7 @@ Run steps 1 to 6 in order.
 
 ## 1. Fix the slice
 
-Name one story or vertical slice. Read the code that will call the change, and one existing type that does a comparable job, as `find-its-shape` finds precedents. Stop reading there.
+Name one story or vertical slice. Read the code that will call the change, and one existing type that does a comparable job, using `principle-follow-precedent` within that limit. Stop reading there.
 
 Done when the slice fits in one sentence, and the caller and the precedent are each named as `path:line`, or the reply says that none exists.
 
@@ -66,7 +66,7 @@ End with:
 - The test list from step 2, with the "Not tested" list.
 - Each pair of old and new members from step 4, if any.
 - The stubs in the order to implement them. Give each stub the tests it turns green. Put a stub that other stubs call before them.
-- The open questions, as one numbered table with lettered options and your pick, as haytham-mode asks. Include one row that asks who implements: the owner or the agent.
+- The open questions, in the table from `principle-decision-ownership`. Include one row that asks who implements: the owner or the agent.
 - One line that offers to commit the skeleton. Do not commit until the owner says so.
 
 When the owner approves the skeleton, it is the agreed shape for the implementation. When the agent implements, report differences from it as `vibe-it-fast` step 4 says. When the owner implements, follow "When the owner implements".

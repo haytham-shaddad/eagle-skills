@@ -19,22 +19,42 @@ Three of the skills cover one change from plan to merge, and each one answers a 
 | [`stub-it-fast`](plugins/eagle/skills/stub-it-fast/SKILL.md) | What is the skeleton of this change, in code that compiles? | When you ask for a skeleton or stubs before implementation. It writes the tests that `find-its-tests` keeps and the types and calls that make them compile, with bodies that throw a not-implemented error. The build passes, the new tests fail, and nothing is committed. You can implement the stubs yourself, and it then checks your work against the tests and the skeleton. |
 | [`see-it-first`](plugins/eagle/skills/see-it-first/SKILL.md) | What will this screen look like, before it is built? | When you ask for a mockup, a UI prototype, or look-and-feel options. The options go on a Design canvas and load the app's own compiled styles. No app file changes. |
 | [`bot-scout`](plugins/eagle/skills/bot-scout/SKILL.md) | Which cleanups belong in this change? | When you invoke it on a working change. It cleans the code the change edits. It goes further only for cleanups of cost S that move toward a cited precedent or only delete code, and it offers the rest. Code only, in the same commit or pull request. |
-| [`pace-it-safe`](plugins/eagle/skills/pace-it-safe/SKILL.md) | How far may the agent go on this go-ahead? | When you approve work or leave a run unattended. It also holds the rule for when the agent asks and when it acts. |
+| [`pace-it-safe`](plugins/eagle/skills/pace-it-safe/SKILL.md) | How far may the agent go on this go-ahead? | When you approve work or leave a run unattended. It sets run limits and applies the decision rules below. |
 | [`draw-it-clear`](plugins/eagle/skills/draw-it-clear/SKILL.md) | Which view lets the reader decide from the screen? | When you ask for a diagram, a C4 model, a state machine, a call tree, a file tree, a big picture, or a feature, architecture, slice, and review guide for a branch. A guide or a large view is one interactive page, built from a data file. |
 | [`earn-its-hold`](plugins/eagle/skills/earn-its-hold/SKILL.md) | Does this review finding block the merge? | After a review, to sort findings into blockers, suggestions, follow-ups, and accepted tradeoffs. |
 | [`full-review`](plugins/eagle/skills/full-review/SKILL.md) | Does the change meet repository rules and requirements? Can it be simpler? What failures can reviewers reproduce? | Review a PR, branch, or commit range on Claude Code or Codex. By default, each app reviews correctness, standards, and requirements and applies both structural skills in one read-only call. `pstack:interrogate` runs separately. If no adversary completes, the verdict is incomplete. Claude security review is opt-in. |
 | [`haytham-mode`](plugins/eagle/skills/haytham-mode/SKILL.md) | How does Haytham want the agent to work? | On every turn, loaded by his personal standing instructions. It runs beside `pstack:poteto-mode` and says when each skill here runs in a pstack workflow. |
-| [`principle-release-type`](plugins/eagle/skills/principle-release-type/SKILL.md) | Is this release a Preview or GA, and what does that change? | Read by `earn-its-place` and `earn-its-hold`. It is a principle in pstack's form: one short rule with one home. |
-| [`principle-cost-of-change`](plugins/eagle/skills/principle-cost-of-change/SKILL.md) | How large is this change, and can it be undone? | Read by `earn-its-place`, `earn-its-hold`, and `find-its-shape`. It holds the S, M, and L sizes and the one-way door. |
 
-The three skills share these rules:
+## Shared principles
 
-- **Release type.** `earn-its-place` and `earn-its-hold` ask whether the change is a Preview or GA. A release that nobody declared counts as GA.
-- **Cost of change.** `earn-its-place`, `earn-its-hold`, and `find-its-shape` take the sizes and the one-way door from `principle-cost-of-change`.
-- **Placement test.** `find-its-shape` owns the test, and the other two use it. Each responsibility needs one home, each fact one definition, and each home one reason to change.
-- **Precedent rule.** In `earn-its-hold`, code that teaches a bad shape to other developers and agents blocks the merge. It can be deferred only with the owner's acceptance, a fence, and a scheduled fix.
+Eagle follows pstack's convention for principles. Workflows read the relevant rule when they face its decision. Principles have no separate command.
 
-Each rule in these three skills is tied to its source. To see why a rule exists, read the skill's `references/grounding.md`. Some sources are records in the owner's working notes, which are not in this repository. `plugins/eagle/skills/earn-its-place/evals/cases.md` holds the regression cases that a blind dry run must still pass after an edit.
+| Principle | Decision |
+|---|---|
+| [Don't reinvent the wheel](plugins/eagle/skills/principle-dont-reinvent-the-wheel/SKILL.md) | What already exists that we can reuse? |
+| [The Boy Scout Rule](plugins/eagle/skills/principle-boy-scout-rule/SKILL.md) | Which small, safe cleanup belongs in the code we are already changing? |
+| [Be stingy with the budget](plugins/eagle/skills/principle-be-stingy-with-the-budget/SKILL.md) | Where will extra effort save tokens, reduce cognitive load, or shorten review? |
+| [YAGNI](plugins/eagle/skills/principle-yagni/SKILL.md) | Does a known need justify building this now? |
+| [KISS](plugins/eagle/skills/principle-kiss/SKILL.md) | Which option is easiest to understand, use, change, and verify? |
+| [One place for each thing, one thing in each place](plugins/eagle/skills/principle-one-home/SKILL.md) | Does this responsibility or fact belong here, even when its peers do the same? |
+| [Eyes on the prize](plugins/eagle/skills/principle-eyes-on-the-prize/SKILL.md) | What will the user see when this succeeds, and how will we prove it? |
+| [Put yourself in their shoes](plugins/eagle/skills/principle-put-yourself-in-their-shoes/SKILL.md) | What would the next user, caller, maintainer, or reviewer have to guess? |
+| [Measure twice, cut once](plugins/eagle/skills/principle-measure-twice-cut-once/SKILL.md) | Which assumption would cost the most if wrong, and what is the cheapest check? |
+| [Show, don't tell](plugins/eagle/skills/principle-show-dont-tell/SKILL.md) | What evidence shows this claim is true? |
+| [Don't be penny-wise and pound-foolish](plugins/eagle/skills/principle-penny-wise-pound-foolish/SKILL.md) | Does the saving now outweigh the cost over the life of the work? |
+
+### Shared rules and definitions
+
+| Rule | Decision |
+|---|---|
+| [Decision ownership](plugins/eagle/skills/principle-decision-ownership/SKILL.md) | What can the agent do within approval, and which choices go to the owner? |
+| [Evidence](plugins/eagle/skills/principle-evidence/SKILL.md) | What does the evidence establish, and when can it be reused? |
+| [Follow precedent](plugins/eagle/skills/principle-follow-precedent/SKILL.md) | Which example should guide a name or implementation when peers disagree? |
+| [Precedent risk](plugins/eagle/skills/principle-precedent-risk/SKILL.md) | Could a defect become a harmful example? What should a fence say? |
+| [Release type](plugins/eagle/skills/principle-release-type/SKILL.md) | Is this a Preview or GA, and what can wait until GA? |
+| [Cost of change](plugins/eagle/skills/principle-cost-of-change/SKILL.md) | How large is the change, and what becomes irreversible? |
+
+`find-its-shape` recommends a fit. `earn-its-place` decides what belongs in the plan. `earn-its-hold` decides what blocks a merge. For rule sources, follow the links in the principles or the corresponding workflow’s `references/grounding.md`.
 
 ## Requirements
 
@@ -71,8 +91,8 @@ preferences on every turn.
 
 To work on the skills, clone the repository and add the clone as the marketplace, for example `claude plugin marketplace add ./eagle-skills`. Claude Code then loads the plugin from the clone at each session start, so an edit needs no install step.
 
-1. Read the skill's `references/grounding.md` before you change a rule.
+1. Before changing a rule, read the skill's `references/grounding.md` or the source records linked from the principle.
 2. Make the edit in the clone, not in an installed copy.
-3. Run a blind dry run of the affected cases with a model that has not seen the edit.
+3. Run the affected cases with a fresh model that has not seen the edit or expected answers. Check that the results match. Keep earlier boundary cases when clarifying inputs.
 4. Record the result and the source of the new rule in `grounding.md`.
 5. Commit the change. An install from GitHub receives it at its next plugin update.

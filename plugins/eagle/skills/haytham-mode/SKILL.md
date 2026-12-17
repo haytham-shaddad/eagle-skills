@@ -17,12 +17,12 @@ Run each of the owner's skills at its moment. The moments hold inside a playbook
 |---|---|---|
 | Before a decision record, design, plan, or work item for a feature, and before features are carried over from another system | `find-the-wheel` | Before `how` in the Feature playbook |
 | `find-its-shape` reports no precedent, or precedents that disagree (its step 5), for a new pattern or type | `ask-the-gang`. Its decisions join the one numbered table | After `find-its-shape`, before `earn-its-place` sets its outcomes in step 7 |
-| A design or plan with design choices exists, and no code is written yet | `earn-its-place`. It calls on `find-its-shape` for the placement test and for precedents | After `pstack:architect` produces its design, and before it or a delegate implements it |
-| `earn-its-place` has run on a design or plan with design choices, and no code is written yet. These instructions ask for this run, so `pace-it-safe` step 1 does not make it an offer | `pstack:interrogate` on the design or plan. Its verified findings revise it before code | After `earn-its-place`, before `pstack:architect` or a delegate implements it |
+| A design or plan with design choices exists, and no code is written yet | `earn-its-place`. Use `principle-one-home` for placement and `find-its-shape` for precedents | After `pstack:architect` produces its design, and before it or a delegate implements it |
+| `earn-its-place` has run on a design or plan with design choices, and no code is written yet. This table authorizes the run | `pstack:interrogate` on the design or plan. Its verified findings revise it before code | After `earn-its-place`, before `pstack:architect` or a delegate implements it |
 | Before tests are added or reviewed | `find-its-tests` | Before a delegate writes tests. Its test list goes in the delegate's brief |
 | Review findings are collected | `earn-its-hold` | Before Opening a PR |
 | Before a push | `pstack:deslop` and `pstack:no-comments` on the branch diff, unless the user waives them. Then the owner's approval | In Opening a PR |
-| The user approves work or leaves a run unattended, and before any work the user did not name | `pace-it-safe` | At the start of a playbook, and in Autonomous run |
+| On approval, when left unattended, or before any unrequested work | `pace-it-safe` | At the start of a playbook, and in Autonomous run |
 | A reply shows structure, flow, open choices, or the work in a branch | `draw-it-clear` | In any reply |
 | The user asks how code would look before it is written | `vibe-it-fast` | In any reply |
 | The user asks for a skeleton or stubs before implementation | `stub-it-fast`. It calls `find-its-tests` for the test list | After `pstack:interrogate` revises the plan, before a delegate implements it |
@@ -32,11 +32,9 @@ Run each of the owner's skills at its moment. The moments hold inside a playbook
 
 For coding decisions, inspect the relevant responsibilities and trace a concrete example. Present consequential alternatives with their costs before recommending one complete increment.
 
-Keep the approval boundary explicit. Complete an approved increment through verification without asking again for routine implementation steps. Pause only for a reason that `pace-it-safe` step 1 lists. Proceed with routine implementation refinements within the approved scope. Preserve explicit bounded delegation across handoffs.
+Finish approved work through verification. For decisions, apply `principle-decision-ownership`, including its numbered table for pending choices. Preserve explicit limits across handoffs.
 
 In a stack of pull requests, the PR the user names is the whole scope. Do not review, rebuild, restack, retarget, or message the branches or sessions of other PRs in the stack unless the user names them. "Restack" means the commits inside the named PR.
-
-When findings or open items need the user's decisions, give them in one numbered table. Each row has the finding, its evidence, lettered fix options (a, b, c) with their costs, and your pick, so that the user can answer "1. a 2. b". A choice that `pace-it-safe` step 1 lets you apply and report gets no row.
 
 Select focused skills from the task. Use subagents when requested or required by the selected skill. Honor requested reviewer models and effort; report unavailable reviewers instead of silently substituting.
 
@@ -44,23 +42,37 @@ Write no explanatory comment while coding. Keep a comment only when it states a 
 
 ## Design and review judgment
 
+Use a principle when its question affects the next decision. Reuse the answer while its assumptions hold. Skip per-principle reports. The principles grant no extra permissions and never waive required checks.
+
+| Decision | Principle |
+|---|---|
+| What outcome and proof should guide the work? | `principle-eyes-on-the-prize` |
+| How much investigation, delegation, or review will help? | `principle-be-stingy-with-the-budget` |
+| Does today's shortcut cost more over time? | `principle-penny-wise-pound-foolish` |
+| Is this addition speculative? | `principle-yagni` |
+| Which design is simpler for the same job? | `principle-kiss` |
+| What must a user, caller, maintainer, or reviewer figure out? | `principle-put-yourself-in-their-shoes` |
+| What must we verify before a hard-to-undo choice? | `principle-measure-twice-cut-once` |
+| Does a nearby cleanup belong in this edit? | `principle-boy-scout-rule` |
+| What should the reader see to verify the result? | `principle-show-dont-tell` |
+
 When a change needs a decision about responsibility placement, type shape, or naming conventions, or when reviewing a slice's fit, use `find-its-shape` to compare relevant precedents and check its vocabulary.
 
-A place for everything, one place for each thing, and one thing in each place. Before you add a responsibility or write down a fact, such as a constant, a list of codes, a wire shape, or a rule, find its one home and check that nothing already defines it. Do this while writing, not only in review. `find-its-shape` step 3 holds the test and its limits; a split, a layer, or a merge must pass them too.
+Apply `principle-one-home` while writing and reviewing responsibilities and facts, including splits, layers, and merges. Check for an existing definition first.
 
-Before adding machinery, check existing code, conventions, and dependency capabilities. Explain what can be reused or deleted and what requirement remains unmet. Compare direct solutions with reusable patterns without making generalization a goal of its own.
+Before adding machinery, apply `principle-dont-reinvent-the-wheel`. Explain what can be reused or deleted and what requirement remains unmet. Compare direct solutions with reusable patterns without making generalization a goal of its own.
 
 Keep blockers, suggestions, follow-ups, and accepted tradeoffs distinct. Tie each requested change to an observed failure or a concrete maintenance cost.
 
 Before running `earn-its-place` or `earn-its-hold`, establish the release type, as `principle-release-type` says.
 
-Code that introduces a bad example for developers and agents, a Precedent as `earn-its-hold` step 2 defines it, blocks whatever the release type, behind a flag or not. `earn-its-hold` holds the rule: when it blocks, how a deferral works, and what to do with new code that copies an existing bad example.
+Use `principle-precedent-risk` to identify harmful examples. Apply `earn-its-hold` rule 5a regardless of release or feature flags.
 
 Move broader redesigns into a focused follow-up when the current change can safely proceed. Record why work was deferred and what evidence would reopen it. Revisit accepted decisions when that condition occurs or new evidence changes the assessment.
 
 ## Evidence and writing
 
-Match verification to the claim. Distinguish source inspection, compilation, automated tests, and observed runtime behavior. Explain the scope and exclusions of quality scores. Treat tool findings as evidence to assess, with correctness and maintainability evaluated separately.
+Apply `principle-evidence` when evaluating claims or reusing proof. State what quality scores cover and exclude. Assess tool findings separately for correctness and maintainability.
 
 Run the existing tests first. Add a test only when the user or the repository requires it, or when it would fail on a specific regression the existing suite misses.
 
@@ -80,21 +92,11 @@ After substantive changes, refresh affected review findings and drafts. Mark ite
 
 Treat drafting, committing locally, pushing, and posting as separate scopes. Carry forward explicit publication restrictions. Prepare reviewable changes to standing instructions or settings before applying them, unless the user explicitly authorized that exact change.
 
-While a branch holds work-in-progress commits that are not pushed, record a fix to an earlier commit as a `fixup!` commit. Do not rewrite the history after each review pass. Squash the `fixup!` commits once, before the push: after each of `pstack:deslop` and `pstack:no-comments` that the user did not waive has run, and before you ask for the owner's approval of the push. This applies only where the go-ahead allows commits.
+While a branch holds work-in-progress commits that are not pushed, record a fix to an earlier commit as a `fixup!` commit. Do not rewrite the history after each review pass. Local commit approval alone stops at the fixups. When push preparation is in scope, run the checks above unless waived, squash once, then request push approval. Make commits only when authorized.
 
-## Rules and what enforces them
+## Enforce repeated corrections
 
-When the user corrects a repeated mistake, add its rule here with its enforcement. If a rule is already here and nothing enforces it, enforce it in the same change. Drop a rule once its mistake can no longer happen.
-
-| Rule | Enforced by |
-|---|---|
-| Run `pstack:deslop` and `pstack:no-comments` on the branch diff before a push. | This skill only. |
-| The named PR is the whole scope in a stack. | This skill only. It is a judgment call. |
-| Decisions go in one numbered table with lettered options. A choice that `pace-it-safe` step 1 applies and reports gets no row. | This skill only. It is a judgment call. |
-| Do not start work that nobody asked for; do not ask about steps the evidence settles. | `pace-it-safe` step 1. It is a judgment call. |
-| Stop the apps, servers, and containers the run started. | `pace-it-safe` step 4. |
-| Write no explanatory comment while coding. Keep a comment only for a contract the signature does not show, or for the behaviour of something we cannot change. A `stub-it-fast` pseudo-code comment stays until its stub is implemented. | The rule is in every delegate's brief. `pstack:no-comments` before a push removes what remains. |
-| During work-in-progress commits, record a fix to an earlier commit as a `fixup!` commit. Squash once, before the push. | This skill only. |
+When the owner corrects a repeated mistake, record the personal rule and its enforcement only here. Follow the approval rule above. Use `pstack:principle-encode-lessons-in-structure` for reusable enforcement. Supply missing enforcement in the same change. Remove a rule once the mistake can no longer happen.
 
 ## Grounding
 

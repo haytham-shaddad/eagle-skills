@@ -10,7 +10,7 @@ Researched 2026-11-20. **[checked]** means the source was read and the claim is 
 | 1. Question | Order views from the whole to the parts. | Owner, 2026-10-18: "I find it useful to see the big picture and the possible decision trees first, even if I have to decide, review, and approve work in smaller chunks." [checked] |
 | 2. Feature map, C4, slices | These are the views the owner asks for by name. | Owner, six times from 2026-11-16 to 2026-11-19: "Write a feature, architecture and C4, vertical slices, and code review guide for all work in branch." [checked] |
 | 2. C4 levels | Context, container, and component are separate levels; one level per diagram. | C4 model, Simon Brown [unverified, recalled] |
-| 2. Decision tree | Choices go in a numbered table with lettered options. | haytham-mode [checked] |
+| 2. Decision tree | Choices go in a numbered table with lettered options. | `principle-decision-ownership` [checked] |
 | 2. Naming matrix | A matrix of names by responsibility and layer. | Owner, 2026-10-24: "Show me the complete naming matrix now, including providers, factories, results, and mappers." [checked] |
 | 2. Code shape | Call sites and signatures are left to `vibe-it-fast`. | Owner choice, 2026-11-20 [own] |
 | 3. Nine boxes | A limit on boxes per diagram, with an overview and details above it. | [own]. No source was checked for the number. |
@@ -123,3 +123,7 @@ Source links, added 2026-11-30.
   - In headless Edge over the DevTools protocol, a click copied `plugins/eagle/skills/draw-it-clear/assets/build.mjs:40` and showed "Copied". With no clipboard access, the click showed the full path and selected it. A click on a reference did not move the step in a sequence. The details panel, which is rebuilt on each selection, showed its references as buttons. The page logged no error.
   - On the owner's rebuilt guide, file names with no folder and no line, such as `ChatState.cs`, and lone lines, such as `(:135)` and `to :140`, stayed text [checked, owner's screenshot, 2026-11-30]. After a known extension became enough and a lone line took the last file named before it in the same string, the page showed 151 buttons over 15 views, and the read-order list had no reference left as text. Seven lone lines stayed text, in four strings that name no file, such as `Byte counts per commit (:214, :341, :417)`. The page cannot know their file, so `page-data.md` now asks the writer to name the file in each string that gives a line.
 - Not checked: a click inside Rider's, VS Code's, or Visual Studio's built-in browser; pasting into Quick Open or Go to File.
+
+## Review checks, 2026-12-16
+
+The review traced the table format to `principle-decision-ownership`. A blind run of case 3 showed the dependent choice in the tree before the three numbered rows, with lettered options and picks.

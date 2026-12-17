@@ -18,10 +18,14 @@ Researched 2026-11-20. **[checked]** means the source was read and the claim is 
 | 2. Options | The same call site for each option. | Owner, 2026-11-12: "Show me how Option 2 code will look" [checked]. The limit of three is [own]. |
 | 2. One screen | Keep the sketch small. | [own] |
 | 3. Marks | Existing names, new names, and guesses are told apart. | [own] |
-| 4. Questions | Numbered table with lettered options. | haytham-mode [checked] |
-| 4. Offer, do not take | The next step is an offer. | `pace-it-safe` step 1 [checked] |
+| 4. Questions | Numbered table with lettered options. | `principle-decision-ownership` [checked] |
+| 4. Offer, do not take | The next step is an offer. | `principle-decision-ownership` [checked] |
 | 4. Approved sketch | An approved sketch is the agreed shape; report differences. | Owner, 2026-10-18: "Approved as sketched…" and "Sketch approved as written (with the addendum). Implement Phase 1…" [checked]. `pstack:architect`: deviations from the sketch are reported [checked] |
-| Intro | Write the sketch anyway; offer the other skill and do not start it. | First blind dry run, 2026-11-20; owner picked the fix [own]. `pace-it-safe` step 1 [checked] |
+| Intro | Write the sketch anyway; offer the other skill and do not start it. | First blind dry run, 2026-11-20; owner picked the fix [own]. `principle-decision-ownership` [checked] |
 | 4. After reporting a difference | Continue inside the approved scope; ask beyond it. | First blind dry run, 2026-11-20; owner picked the fix [own]. haytham-mode: "Proceed with routine implementation refinements within that authorization" [checked] |
 
 Blind dry runs on 2026-11-20, Sonnet at high effort, cases in `evals/cases.md`. The first run matched five of six cases. Case 4 failed: for a choice that is hard to undo, the run wrote no sketch and started `pstack:architect` itself, because the intro said "use another skill". After the fixes marked above, a second run of cases 3, 4, and 5 matched all three. Still open from the runs: "side by side" does not fit multi-line code, the sketch for three shapes ran longer than one screen, and the skill does not say when to report a difference from an approved sketch. The cases and the skill have the same author.
+
+## Review checks, 2026-12-16
+
+The review traced the table format to `principle-decision-ownership`. A blind run of cases 1, 4 and 5 traced the timeout, withheld a storage recommendation on the contested design and kept authorized implementation work moving.

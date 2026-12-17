@@ -12,7 +12,7 @@ The owner's request, 2026-11-28: "a skill for seeing the skeleton of the solutio
 | Intro | The stubs go in the real files. They become the first commit after the owner approves them. | Answer 2b: "the real files, as the first commit", behind an approval stop [checked]. `pstack:architect` Phase C: the sketch "can ship as its own commit", the "scaffold first" mode of `principle-foundational-thinking` [checked] |
 | Intro | Bodies throw a not-implemented error. Tests compile and fail red. | Answer 3a [checked]. `pstack:architect` `references/runner-prompt.md:13`: "`not implemented` errors for bodies" [checked]. EXACT: each test starts red, through `find-its-tests` grounding P1 [checked there as a summary] |
 | Intro | A new skill, not a mode of `vibe-it-fast`. | Answer 4 and the name choice [checked]. Whether `vibe-it-fast` keeps its rule of no file changes is open: the owner chose to decide later (2026-11-28). |
-| Intro | `pstack:architect` is offered for a contested shape, not started. | `pace-it-safe` step 1 [checked]. The same routing as `vibe-it-fast` [checked] |
+| Intro | `pstack:architect` is offered for a contested shape, not started. | `principle-decision-ownership` [checked]. The same routing as `vibe-it-fast` [checked] |
 | 1. Slice | One story or slice. One caller and one precedent. | `find-its-tests` step 1 [checked]. `vibe-it-fast` step 1 [checked] |
 | 2. Test list | `find-its-tests` chooses the tests. | Owner request: "acceptance or important unit tests with EXACT" [checked]. One home for each rule, haytham-mode [checked] |
 | 3. Tests | Exact calls and real values. | Owner request: "types and calls that compile" [checked]. `find-its-tests` step 2: examples with real values [checked] |
@@ -20,7 +20,7 @@ The owner's request, 2026-11-28: "a skill for seeing the skeleton of the solutio
 | 4. Pseudo-code | Only where the signature does not explain the logic. At most ten lines. | Owner request: "pseudo-code when absolutely needed" [checked]. The ten-line limit is the same as in `vibe-it-fast` [own] |
 | 4. Existing bodies | Do not replace an existing body with a stub. | [own]. A stub over an existing body breaks the behavior that existing callers and tests depend on. |
 | 5. Verify | Each new test fails with the not-implemented error, not with another error. | `earn-its-place` check of the outline, 2026-11-28: a red test that fails for a setup reason proves nothing [own]. `find-its-tests`, Writing the tests: "Each test must first fail for the reason its break names" [checked] |
-| 6. Hand back | Numbered table with lettered options. | haytham-mode [checked] |
+| 6. Hand back | Numbered table with lettered options. | `principle-decision-ownership` [checked] |
 | 6. No commit | Offer the commit and wait. | haytham-mode: drafting and committing are separate scopes [checked]. Answer 2b: an approval stop before the commit [checked] |
 | 6. Order and who implements | The stubs come in order, each with the tests it turns green. The questions ask who implements. | Owner, 2026-11-28: "Can I use this to pair-program with AI? AI stubs, and I convert pseudo-code to code or implement the features?" Picks 1a and 2a, applied the same day [checked] |
 | When the owner implements | The agent runs the tests, lists the remaining stubs, reports differences from the skeleton, and changes no file unless asked. It does not judge style. | Same question, pick 3a [checked]. Reviewers are read-only unless edits are part of the request, from the owner's global instructions [checked]. Leaving style out is [own]. |
@@ -52,3 +52,7 @@ A second blind dry run on 2026-11-28, with the same model, setup, and limits, ra
 - A method whose whole body returns a property could count as logic or as plain data. It now counts as plain data and is written as real code.
 
 No run has checked these two fixes.
+
+## Review checks, 2026-12-16
+
+The review traced the table format to `principle-decision-ownership`. In blind cases 1 and 4 the reader chose the timeout test first and asked for a storage choice with costs and a recommendation before writing a stub. No build or edit ran.

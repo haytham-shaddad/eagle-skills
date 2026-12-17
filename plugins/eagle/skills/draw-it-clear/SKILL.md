@@ -26,7 +26,7 @@ Done when each planned view has one question.
 | What happens, in what order? | Sequence or flow diagram of one concrete request, traced end to end | A numbered list of the steps |
 | What does one call run, from its entry point down, in the code that exists? | Call tree: an indented tree in a text block, one line for each call | The tree is the view |
 | Which states can this be in, and what moves it between them? | State view: the states, and the events that move between them | A table of the transitions: from, event, condition, to |
-| Which choices are open, and what follows from each? | Decision tree, with the whole tree before any single choice | A numbered table of choices with lettered options, as haytham-mode asks |
+| Which choices are open, and what follows from each? | Decision tree, with the whole tree before any single choice | The decision table from `principle-decision-ownership` |
 | How does the work split by slice and layer? | Slice table: one row for each vertical slice, one column for each layer, files in the cells | The table is the view |
 | Which files make this up, and what does each one do? | File tree: the folders and files in a text block, with one short comment for each entry | The tree is the view |
 | What changed? | When the change is a few lines of a call tree, a file tree, or a list that already exists: that shape as a `diff` block. Otherwise before and after, side by side | A `diff` block is the view. Before and after comes with a table: item, before, after |

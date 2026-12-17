@@ -7,7 +7,7 @@ description: "Leaves the code a change touches cleaner than it was, and goes bey
 
 Leave the code that a change touches a little better than you found it. Go further only when the extra work is worth it and goes in the right direction.
 
-The user's request to run this skill is the request for the cleanups that it builds. `pace-it-safe` step 1, "Offer, do not start", does not apply to them. Every other limit in `pace-it-safe` still holds: the level, the fences, the budget, and other branches and pull requests. The rule "leave what you find" does not apply.
+Invoking this skill authorizes Build cleanups, including corrections to misleading locals when the evidence settles the name. A genuine naming preference still needs the owner. Keep all `pace-it-safe` limits, including restrictions on commits and other branches.
 
 Scope: code only, including the comments in it. Docs, skills, and agent instructions are out of scope. `pstack:deslop` and `simplify` clean the code that the branch adds. This skill cleans the code that was already there.
 
@@ -29,7 +29,7 @@ A candidate is one small change that makes existing code easier to read or chang
 1. Read tier 1 and list each candidate.
 2. List each candidate in tier 2. Do not search the codebase for more code.
 3. Give each candidate its place (`file:line`), its tier, and the maintenance cost it removes. Name a cost a reader or a change pays now, such as "the name says count and holds an ID". A taste is not a cost.
-4. A change that would alter what the code does at run time is not a candidate. List it as a finding. Report a finding only; acting on it is an offer, as `pace-it-safe` step 1 says. A rename of a public name keeps the run-time behavior, so it is a candidate, and step 4 decides it.
+4. A change that would alter what the code does at run time is not a candidate. List it as a finding. Report a finding only; acting on it is an offer, as `principle-decision-ownership` requires. A rename of a public name keeps the run-time behavior, so it is a candidate, and step 4 decides it.
 
 Done when each candidate has a place, a tier, and a cost, or the list says "none found" and names the code that was read.
 
@@ -40,7 +40,7 @@ For each candidate, collect these facts from `earn-its-place`. Use its definitio
 - **Constraint gate** (step 3): does the cleanup break an agreed constraint or a fence? A public name or an external contract is a one-way-door flag, not a constraint failure.
 - **Evidence class** (step 3): Verified when the place and the cost are cited. Redundant when a tool that already runs on this code without anyone asking, such as a formatter on save or in CI, will make the same cleanup. Duplicated code that the cleanup removes does not make the cleanup Redundant. Settle an Unknown with read-only work.
 - **Cost now and flags** (step 4): the size from `principle-cost-of-change`, and the one-way-door flags. A name that code outside the repository can see, such as a public property or a parameter that callers name, is a one-way door.
-- **Direction**: `find-its-shape` step 3 and its precedents. The cleanup moves toward a cited precedent or a fence's named alternative, moves away from one, or neither. A shape other than the one a cited precedent uses for the same job is away. Judge a split or a merge by the units it would create.
+- **Direction**. Apply `principle-follow-precedent` within the area already read. Classify the result as toward a cited example or fence alternative, away, or neither. A different shape for the same job is away. Apply `principle-one-home` to the resulting units, including splits and merges.
 - **Proof**: can the existing tests, the build, or a refactoring tool show that behavior did not change?
 - **Slop** (step 5): would the pragmatic senior skip this cleanup, while only the novice or the mid-level would want it?
 
@@ -81,7 +81,7 @@ Done when the Build changes are made, the tests pass, and nothing is committed o
 Report in the reply:
 
 - Each Build change, with its place and the cost it removes.
-- The Offer rows, in the one numbered table that `haytham-mode` asks for: the cleanup, its evidence, lettered options with their costs, and your pick.
+- The Offer rows in the decision table from `principle-decision-ownership`.
 - The findings from step 2 that would change behavior.
 - The Cut rows in one line, with their count and the rules that cut them.
 - When step 2 found no candidate: "none found", and the code that was read.

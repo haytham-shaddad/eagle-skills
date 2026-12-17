@@ -17,7 +17,7 @@ Run steps 1 to 5 in order.
 
 ## 1. Fix the scope
 
-Name the story or slice, and the release type, Preview or GA, as `earn-its-hold` step 2 defines it. Keep the scope small enough that one test list covers it. Split a larger change into vertical slices and give each its own list.
+Name the story or slice, and the release type, Preview or GA, as `principle-release-type` defines it. Keep the scope small enough that one test list covers it. Split a larger change into vertical slices and give each its own list.
 
 Done when the scope fits in one sentence.
 
@@ -48,7 +48,7 @@ Keep an example as a test only when all of these hold:
 1. Nothing from step 3 catches its break.
 2. The break would harm a caller: wrong data, a wrong decision, a security or tenant leak, a lost write, or a broken contract.
 3. It is the only kept example for that break. Two examples that one break makes fail are one test.
-4. It passes the principle's two edits: it fails when the behavior breaks, and it keeps passing when only the internals change.
+4. It passes both edits in `pstack:principle-test-behavior-not-implementation`.
 
 Cut these, and give the reason in one line:
 

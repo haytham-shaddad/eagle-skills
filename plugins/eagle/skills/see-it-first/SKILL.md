@@ -21,7 +21,7 @@ Run steps 1 to 6 in order.
 
 Name the screen, the states that matter, and the one choice that is open: a layout, a density, a component, theme values, or a library. When the request names no choice, propose the choice that the options will differ in, and go on.
 
-Read the repository's instructions and its design documents. List each variant the product requires: every theme and every text direction.
+Read the repository's instructions and its design documents. List the required themes, text directions and combinations. When the source lists dimensions separately, label any assumed combinations.
 
 Done when the choice and the variants are written, and each variant cites its source or says "none stated".
 
@@ -73,7 +73,7 @@ You may not be able to open the canvas yourself. Give the user:
 - **The link,** and what to compare with the app on each artboard: the app bar, one primary button, and one input, in each theme and direction.
 - **What is real.** The styles each option loads, the mark of each part from step 4, and what the page does not show, such as the library's behavior, real data, and the accessibility of the real components.
 - **What each option costs to build.** The components that exist in the library, the custom styles the option needs, and the tokens it changes.
-- **The open choices,** as one numbered table with lettered options and your pick, as haytham-mode asks.
+- **The open choices,** in the table from `principle-decision-ownership`.
 
 When the user picks an option, record the choice and the link where the repository keeps design decisions. Then offer the build as a separate step, and do not start it. The real screen uses the library's components. Do not paste the prototype's markup into the app.
 

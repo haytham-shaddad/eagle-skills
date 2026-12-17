@@ -52,10 +52,10 @@ Done when a reader can tell the existing names from the new ones and the read fa
 
 End with:
 
-- The open questions, as one numbered table with lettered options and your pick, as haytham-mode asks.
+- The open questions, in the table from `principle-decision-ownership`. Leave the hard-to-undo design choice above without a pick.
 - One line that offers the next step and does not take it: implement the sketch, measure it with a prototype, or take a contested choice to `pstack:architect`.
 
-When the user approves a sketch, it is the agreed shape. During implementation, report each place where the code must differ from it, and why. Continue when the difference stays inside the approved scope. Ask first when it goes beyond that scope, as `pace-it-safe` step 1 says.
+When the user approves a sketch, it is the agreed shape. During implementation, report each place where the code must differ from it, and why. Continue when the difference stays inside the approved scope. Ask first when it goes beyond that scope, as `principle-decision-ownership` requires.
 
 Done when the open questions and the offer are in the reply.
 

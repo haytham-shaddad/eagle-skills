@@ -17,7 +17,7 @@ Three records hold the evidence:
 | Intro | The canvas's own instructions hold the format and the order of work. | The Design type's instructions, received when the canvas was created [checked]. The first draft repeated three rules of the tool it built on: review finding 8 [run] |
 | Intro | Without a canvas, use the Prototype playbook's pages. | `poteto-mode/playbooks/prototype.md`, pstack 1.21.0 [checked]. This path was not tried with the present rules [own] |
 | Intro | Design documents and the installed design skill decide the look. | `impeccable/SKILL.md` loads `PRODUCT.md` and `DESIGN.md` [checked] |
-| Intro | Offer a real-framework prototype for behavior; do not start it. | `pace-it-safe` step 1 [checked]. `vibe-it-fast` intro [checked] |
+| Intro | Offer a real-framework prototype for behavior; do not start it. | `principle-decision-ownership` [checked]. `vibe-it-fast` intro [checked] |
 | 1. Choice | Propose the choice when the request names none. | Review finding 7: a request with no named choice stopped the first draft before its other rules [run] |
 | 1. Variants | Required themes and directions come from the product's documents. | First case: `PRODUCT.md:20,22,52` [checked] |
 | 2. Ask | Ask before uploading the app's files. | [own]: the upload sends the app's files to a service outside the repository. Trial: the owner was asked and approved [run] |
@@ -36,8 +36,8 @@ Three records hold the evidence:
 | 5. Token options | Set changed tokens under every selector where the app sets them. | Review finding 5: a rule under `:root` alone changed the light theme and left the dark theme unchanged [run] |
 | 6. The user looks | Name what to compare; the agent may not be able to open the canvas. | Trial: the browser pane was not signed in [run]. The Design type's instructions say not to verify unless asked [checked] |
 | 6. What is real, cost | Marks and the cost of each option. | `vibe-it-fast` step 3 [checked]. haytham-mode: "Present consequential alternatives with their costs" [checked] |
-| 6. Table | Numbered table with lettered options. | haytham-mode [checked] |
-| 6. After the choice | Record it, offer the build, do not start it. | A reviewer read the first draft's sentence as permission to build [reported]. `pace-it-safe` step 1 [checked] |
+| 6. Table | Numbered table with lettered options. | `principle-decision-ownership` [checked] |
+| 6. After the choice | Record it, offer the build, do not start it. | A reviewer read the first draft's sentence as permission to build [reported]. `principle-decision-ownership` [checked] |
 
 Set aside on 2026-11-22:
 
@@ -45,4 +45,8 @@ Set aside on 2026-11-22:
 - Kendo UI for jQuery as a markup source. It renders for the same themes, but it needs a license key, and the canvas loads no outside scripts. Whether the owner's license covers it is unknown.
 - Telerik's Agentic UI Generator. It builds real pages in the app, after the look is chosen. Not installed.
 
-No blind dry run has tested this skill. The trial was done before the skill was rewritten, by the session that wrote it. The cases and the skill have the same author.
+The original author ran the trial before the rewrite. See the [blind runs after the rewrite](../../haytham-mode/references/grounding.md#shared-principles-2026-12-16).
+
+## Review checks, 2026-12-16
+
+The review asked to preserve the original product note alongside the explicit variants. In blind cases 1–8 the reader waited for upload and build approval when required. It produced six planned artboards in case 2 and labeled the eight in case 8 as an assumption. A second reader also assumed eight from the original note. No build or upload ran.

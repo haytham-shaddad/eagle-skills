@@ -29,3 +29,15 @@ Consults: Fable, GPT-6 Astra, and GPT-6.1 Terra. The synthesis is in `placement-
 - P3 Bill Venners, Orthogonality and the DRY Principle, a conversation with Andy Hunt and Dave Thomas (2003). https://www.artima.com/articles/orthogonality-and-the-dry-principle
 - P4 Martin Fowler, GetterEradicator (2006). https://martinfowler.com/bliki/GetterEradicator.html
 - P5 Sandi Metz, The Wrong Abstraction (2016). https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction
+
+## Shared principles, 2026-12-16
+
+At the owner's request, steps 2 and 5 now use `principle-follow-precedent` and step 3 uses `principle-one-home`. The clause sources above still apply. A fresh blind reader matched cases 1 to 4 in `evals/cases.md`, including the difference between a failing peer and a binding convention. The reader also distinguished a DTO field from a caller forced to know an internal initialization order.
+
+## Review checks, 2026-12-16
+
+The review removed the duplicate mechanical-edit instruction. In a blind run of cases 1–5, the reader reused `Tests.cs:9` in case 5 and retained the different outcomes for a failing peer, a written convention, independent values and a fenced name.
+
+## One home, 2026-12-17
+
+The owner chose "One place for each thing, one thing in each place" for DRY and SRP together. The placement checks remain unchanged. A fresh reader matched all five placement cases and kept the independent tax and gratuity rules separate in [P6](../../haytham-mode/evals/principles.md).

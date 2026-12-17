@@ -28,7 +28,7 @@ Researched 2026-11-12. **[checked]** means the source was read and the claim is 
 | 3. Rules, rules 2 and 3 | On a Preview, a holding row still holds. It is a GA gate candidate only when the failure harms only the Preview's own audience and data, is not One-way, and fails no criterion agreed for the Preview. The owner lifts each candidate by scoped acceptance. | Owner decision that a Preview blocker stays a blocker until accepted [own], 2026-11-17. Uses the existing scoped-acceptance lift. |
 | 2. Facts | Precedent is a sourced fact for an Introduced Health row: an effect, in a reusable unit, with a Diverges, First, or Documented source. Novelty and forecasts are not sources. Release type and flags do not change it. A restack is named beside the fix size, not added to it. | Owner's request after a Preview triage deferred pattern-setting code [own], 2026-11-17. Consults: Fable, GPT-6 Astra, GPT-6.1 Terra (`precedent-rubric/synthesis.md` in the owner's working notes). The restack rule follows Fable: counting it would make a longer stack defer more. |
 | 3. Rules, rule 5a | An Introduced, Verified Health Precedent holds the merge. It lifts through a verified fix or a scheduled deferral: owner acceptance, an installed fence, and a Follow up with a responsible role and a fixing milestone. | Owner decision that bad examples block, with a way to defer when a fix is scheduled soon [own], 2026-11-17. Deliberately narrows the earlier policy that Health never holds. Astra and Terra proposed the Hold; Fable proposed no Hold. |
-| 2. Facts | A placement clause from `find-its-shape` names the mechanism and counts as evidence only with its observation; it is not a written standard or a Precedent source. A defect confined to one member's implementation is excluded, but a misplaced responsibility is a placement. A copy of an unfenced failing precedent is not a Precedent: its copies make cost Grow, and the row proposes a fence on the original. | Owner decision "Fix and fence" for copies [own], 2026-11-17. Consults: Fable (loophole sentence, copy rule), Astra (member narrowing). Definitions live in `find-its-shape` step 3. |
+| 2. Facts | A placement clause from `principle-one-home` names the mechanism and counts as evidence only with its observation; it is not a written standard or a Precedent source. A defect confined to one member's implementation is excluded, but a misplaced responsibility is a placement. A copy of an unfenced failing precedent is not a Precedent: its copies make cost Grow, and the row proposes a fence on the original. | Owner decision "Fix and fence" for copies [own], 2026-11-17. Consults: Fable (loophole sentence, copy rule), Astra (member narrowing). The placement clauses now live in `principle-one-home`. |
 | 3. Rules | A release flag is a gate when it defaults off, is read at one point, is tested off, and names its removal trigger. It lifts a runtime Hold only when off makes the path unreachable outside the Preview, and never a Precedent Hold. A configuration option is not a gate. | [own], 2026-11-17. Repository precedent: citation footnote TDR 2026-10-08 (`Microsoft.FeatureManagement`, default false, one reader, expiry). |
 | 3. Rules | Rules decide, nothing is scored. | `earn-its-place`, "Gates decide" [own]. Scores removed because a finding has no options to rank |
 | 3. Rules, rule 2 | Hold on Verified Production harm that the change introduces. Nothing justifies a change that worsens the system, outside an emergency. | Google, The Standard [G1, checked] |
@@ -89,11 +89,13 @@ This table covers the listed combinations, not every possible finding. Step 2 ha
 
 ## Shared with `earn-its-place`
 
-These definitions mirror `earn-its-place`. When you change one skill, read the other.
+Shared definitions live in the principles below. Keep outcomes and exceptions in the workflow that decides them.
 
 | Definition | In `earn-its-place` | Here |
 |---|---|---|
-| A fact without a source is Unknown | Step 3 | Step 2 |
+| `principle-evidence` | Step 3, evidence of need | Step 2, evidence of harm |
+| `principle-one-home` | Steps 5 and 7, placement | Step 2, observation required |
+| `principle-precedent-risk` | Step 7, planning a fence | Steps 2 and 4, classification and fence. Rule 5a decides the Hold. |
 | Evidence class names | Verified, Plausible, Redundant, Speculative, and Unknown until checked, about the need | Verified, Plausible, Speculative, Refuted, about the harm |
 | Sizes S, M, and L | Step 4, from `principle-cost-of-change` | Step 2, from `principle-cost-of-change`. Here a deletion is S, and a restack does not raise the size |
 | One-way door | Step 4, a flag, from `principle-cost-of-change` | Step 2, a cost fact, from `principle-cost-of-change` |
@@ -155,6 +157,14 @@ No skill found on 2026-11-12 in the owner's installed set does this job. `code-r
 - The contradiction fixes on 2026-11-17 followed a skill-review and pstack authoring review (`haytham-skills-review/summary.md` in the owner's working notes, C1 to C5). An Accept is always drafted, because rule 11 already decides that an entry is worth its cost. The size row in "Shared with `earn-its-place`" now states where the two scales differ instead of claiming one scale. `haytham-mode` now defers to the GA gate candidate test and the Precedent definition here. `earn-its-place` defines Unknown as an evidence class. No blind run has tested these fixes.
 - The cost-of-change increment on 2026-11-21 moved the sizes and the one-way door to `principle-cost-of-change`, and the GA gate's definition and reopen triggers to `principle-release-type`. Until then the two size scales differed, as the contradiction fixes of 2026-11-17 recorded. Three things change in review: L now also names an external consumer and a security boundary; S and M now exclude a contract or persisted data; and a defect on a Preview is not One-way when a cited source shows that the data, contract, or name is discarded before GA. No blind run has tested this increment: the one that was started did not finish. Owner's decision, 2026-11-21, after a survey of rules written in two or more skills and a two-round consult with GPT-6.2 Astra (`eagle-v2/discuss-astra` in the owner's working notes).
 - The `ask-the-gang` increment on 2026-12-11 added step 1 item 3. Owner decision, 2026-12-11, ingestion-quality session [own]. The skill has no `evals/cases.md`, and no blind run has tested this increment.
+
+## Shared principles, 2026-12-16
+
+At the owner's request, `principle-evidence` now supplies the common evidence checks and `principle-precedent-risk` defines the source and fence. This skill still decides what blocks a merge. Blind runs of `evals/cases.md` cases 1 through 5 held the divergent Preview example under rule 5a, assigned the unfenced copy to rule 8, reused an inconclusive lookup, reopened it on new evidence, and kept a missing precedent source Unknown.
+
+## Review checks, 2026-12-16
+
+The review identified a conflict between case 2 and `principle-cost-of-change`. A blind run of cases 1–5 classified the two-file internal repair as M, with future cost growing because of live copies. It chose Fix under rule 8 and proposed a separate fence on the original. The divergent example still triggered rule 5a. The other cases preserved the distinction between blocking and non-blocking checks.
 
 ## Sources
 

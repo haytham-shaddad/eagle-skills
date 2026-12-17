@@ -1,25 +1,15 @@
 ---
 name: pace-it-safe
-description: "Sets and keeps the limits of a go-ahead or an unattended run: what was approved, how far the agent may go (edit, commit locally, push, post), the usage budget, and what ends the run. Use when the user approves work, when the user leaves a run unattended (\"I'm going to sleep\", \"don't stop until done\"), and before starting any work the user did not name. Holds the rule for when to ask and when to act. Ends with a report and stops what the run started."
+description: "Set the scope, action level, limits, and stopping conditions for approved or unattended work. Use on a go-ahead, before unrequested work, or to decide whether to ask or act."
 ---
 
 # Pace it safe
 
-A go-ahead has limits. This skill records them before the work starts, keeps to them during the work, and reports against them at the end. haytham-mode treats drafting, committing locally, pushing, and posting as separate scopes; this skill records which of them a go-ahead covers.
-
-Run step 1 on every decision to ask or act. Run steps 2 to 4 for a go-ahead or an unattended run.
+Use step 1 for any decision to ask or act. For an approved or unattended run, also complete steps 2 to 4.
 
 ## 1. Ask or act
 
-- **Act** on a step that the approved request or your own evidence settles. Report it afterwards. Do not ask the user to confirm it.
-- **Ask** only for a real choice: a product or naming preference, a conflict with a decision the user made, a material change beyond the approved scope, a change to an external contract or policy that the user authorized, or an action that cannot be undone or that other people will see.
-- **Offer, do not start,** work that nobody asked for. That includes running a review, applying a review's findings, acting on the result of a subagent or another session, and changing another branch or pull request. Offer it in one line and wait.
-- **Relay, do not unpack,** a result that nobody asked for. When a subagent or another session returns one, say what came back in one line, with the number of findings, and offer to triage it. Do not list the findings in full, triage them, or pick fixes until the user asks.
-- **Apply and report** your recommended option, without a table, when all of these hold: its cost is S, as `principle-cost-of-change` defines the size; it can be undone; it is inside the approved scope; and it is not a name, a product choice, or a one-way door. Report each applied option in one line, with the option you did not take. Every other choice stays a row in the one numbered table that `haytham-mode` asks for. This changes nothing for work that nobody asked for: apply a finding from a review, a subagent, or another session only after the user asks for its fixes. The reasons to ask above and the Level limit in step 2 still hold.
-
-Give this rule to every subagent and session you start. It applies over the autonomy defaults of any other skill, including poteto-mode.
-
-Done when each step you take is inside the approved request, and each piece of work outside it is an offer.
+Read `principle-decision-ownership`. Keep each action inside the request and its Level. Give delegates the same rule. Step 3 governs unattended choices.
 
 ## 2. Record the limits
 
@@ -62,7 +52,7 @@ Done when the run ends inside every limit, or each exception is recorded with th
    - what was verified, and how;
    - the level reached, for example "committed locally, not pushed";
    - where the run stopped, and why;
-   - what waits for the user, as the one numbered table that `haytham-mode` asks for.
+   - what waits for the user, in the `principle-decision-ownership` table.
 
 Done when nothing the run started is still running, and the report covers the five points.
 

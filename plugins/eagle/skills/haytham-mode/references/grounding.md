@@ -11,3 +11,23 @@ This file starts on 2026-12-15 and covers the rules added then. **[checked]** me
 Blind runs on 2026-12-15, Sonnet at medium effort, with this skill and poteto-mode's SKILL.md. Case 1 on the earlier text ran interrogate before code 4 of 7 times. On the new text it did so 3 of 3 times. Case 2 matched 3 of 3 times on the earlier text and 1 of 1 on the new text; it guards the find-the-wheel moment and did not need a change here.
 
 Coverage cases added after the skill review of 2026-12-15 passed blind runs on the current text, Sonnet at medium effort, one run each, before they were committed.
+
+## Shared principles, 2026-12-16
+
+The owner requested shared rules where they reduce maintenance or size. Apply the relevant principle at its trigger. The approval rules come from `pace-it-safe` step 1 and this skill's decision table. The placement rules come from `find-its-shape`. Planning and triage supply the evidence and precedent rules. Repeated corrections use pstack's `principle-encode-lessons-in-structure`.
+
+Fresh readers simulated cases 1 through 6. Case 4 now states that push preparation is requested because local commit authority alone left its timing open. A blind rerun retained both checks and one squash before requesting push approval.
+
+Blind checks of the shared table covered `draw-it-clear` 3, `vibe-it-fast` 1, 4 and 5, `stub-it-fast` 1 and 4, `see-it-first` 1 and 2, and `ask-the-gang` 10. The sketch withheld a contested design pick, the stub requested a choice with a pick, and the interface name followed repository practice. The first canvas simulation inferred eight artboards. After the case named its three required variants, a fresh run of 1, 2 and 5 returned six artboards in case 2 and waited for approval in 1 and 5. No uploads or builds ran.
+
+## Review checks, 2026-12-16
+
+The owner requested the fixes from the shared principles review. The standing instructions and the original correction rule at `9244600` reserve personal preferences and their enforcement for this mode. The approval levels in `pace-it-safe` distinguish local commits from preparing to push.
+
+A blind run of cases 1–9 stopped at the two fixups in 7, prepared the push without pushing in 4, kept the authorized preference here in 8 and prepared a proposal in 9. A second reader on the original case 4 also stopped after the fixups. A separate replay of 3 offered the restack without doing it.
+
+## Shared principles, 2026-12-17
+
+The owner approved the eleven principles in [case order](../evals/principles.md). The budget includes agent tokens, human cognitive load, and human review time. The owner kept lifetime cost separate, protected better design and cleaner code under YAGNI, combined DRY and SRP in the existing placement rule, and chose the name "Eyes on the prize". Opus 5.5 wrote the prose. Editorial changes clarified the limits and removed an unsupported estimate.
+
+A fresh Astra reader simulated P1 through P11, the nine workflow cases, and the five placement cases without expected answers. Its decisions matched. The short answers omitted the offer to restack in workflow case 3 and the preliminary check in P11. A second blind reader gave full replies for those two cases. It offered the restack without acting and checked for existing timestamp capture before recommending a minimal change subject to independent review. These simulations test decisions, not live tool execution or savings.

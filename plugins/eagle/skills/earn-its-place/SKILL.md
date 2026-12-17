@@ -39,20 +39,14 @@ Done when the increment has a profile and a release type, and every row has a ta
 
 Gates decide. Scores only rank.
 
-Each gate fact cites its source: a `file:line`, a doc URL, a spec line, a test, or a measurement. A gate fact without a source is Unknown.
+Read `principle-evidence` and cite each gate fact. Classify the need for the decision separately from proof that an option works.
 
 - **Requirement gate.** A decision is required when the agreed outcome of the increment cannot be observed or verified without it. An option fails this gate when it cannot satisfy and verify that outcome. An agreed outcome that is only a quality name, such as "production-ready" or "scalable", needs an observable scenario before it can require anything.
 - **Constraint gate.** An option fails when it breaks an agreed constraint. Constraints include an explicit user instruction, a security or tenant boundary, data integrity, idempotency of a repeated operation, and a compatibility contract. Name the constraint.
-- **Evidence class.** Classify the need behind each decision:
-  - **Verified.** A cited source shows the need now. Sources include the agreed outcome, a spec line, a failing test, a measurement, an incident, and a caller in the code.
-  - **Plausible.** A concrete, named scenario, and the source that would verify it, such as a benchmark, a log, or a signed agreement. The source does not exist yet.
-  - **Redundant.** A cited existing capability already supplies the benefit: code in the repo, the standard library, a platform feature, an installed dependency, or existing tests.
-  - **Unknown.** A claimed source is not checked yet, or no check can reach it. The decision takes one of the classes above once the check settles it.
-  - **Speculative.** An imagined future, such as "we might need", "future clients", "in case", or "for flexibility", or a scenario with no source that could verify it.
-
-  Check each claimed source. If the check finds it, the claim stands. If the check disproves the claim, or finds nothing in the places the source should be, drop the claim and classify the decision from the evidence that remains.
+- **Evidence class.** An agreed outcome or actual caller can verify a current need. For Plausible, name the future evidence that would verify the scenario. Check claimed sources. Discard claims a check disproves or a search of the expected location rules out, then reclassify from what remains.
+- **Redundant** is an additional planning class. Cite the existing capability that supplies the benefit in the repository, standard library, platform, installed dependencies, or tests.
 - **Enabler exemption.** Work that is necessary to implement or verify this increment counts as part of the increment: tests for the changed behavior, refactoring of the code that this change must edit, and build or CI fixes that the change needs. The normal rules handle any new type, layer, dependency, setting, or public surface, and any work that existing capability already covers.
-- **Unknown facts.** If an Unknown fact could change a gate result or the evidence class, the outcome is Check. Settle the fact with read-only work: read the source, the docs, or the existing tests. If settling the fact needs new code, propose that probe as bounded work under the active approval rules.
+- **Unknown facts.** If an Unknown fact could change a gate result or the evidence class, the outcome is Check. If the read-only check cannot settle it without new code, propose a bounded probe under the active approval rules.
 
 Done when every option has a result for both gates, every gate fact has a source or is marked Unknown, and every decision has an evidence class.
 
@@ -84,7 +78,7 @@ Ask both questions about each decision:
 - **Slop.** Would the senior defer or drop this decision, while only the novice or the mid-level would want it? If yes, the row is contested. Record the objection with a concrete reason: the speculative-generality pattern, the failure the decision causes, or the existing capability that already covers it. Use the objection when you set the evidence class.
 - **Omission.** Would the senior insist on something that the plan lacks, while the novice or the mid-level would skip it? If yes, add a row. Name the failure, and the test or check in this increment that can show it.
 
-Then ask the omission question once for the whole changed flow. List the existing contracts and the trust boundaries that the flow crosses. Mark each one that you cannot confirm as Unknown. List each responsibility that the plan adds without naming its home, and each fact that it states on both sides of a boundary. Each is a row. Its check is the placement test in `find-its-shape` step 3, which also says when a split or a merge is not owed.
+Then ask the omission question once for the whole changed flow. List the existing contracts and the trust boundaries that the flow crosses. Mark each one that you cannot confirm as Unknown. List each responsibility that the plan adds without naming its home, and each fact that it states on both sides of a boundary. Each is a row. Apply `principle-one-home` to each, including its exceptions for splits and merges.
 
 In the same pass, list every entity or stored record that the plan adds. For each one, ask what deletes it, and what the delete of its parent does to it. Include data that the record keeps in another store, such as a file, a search index, or a cache. A soft delete of the parent runs no database cascade. Each record without an answer is one row, which names every store that holds its data. Name the record that is left behind, and the test or check in this increment that can show it.
 
@@ -138,9 +132,9 @@ Then apply the first rule that matches, using the remaining options:
 
 If a rule cuts the last remaining option, and the filter already cut "do nothing", the outcome is Ask.
 
-If two options lead to the same outcome, choose the option with less code. An option that diverges from a precedent that `find-its-shape` cites, or that fails a clause of its placement test, is not the smaller option, here or in the rules above, unless that skill records a justified deviation. If your recommendation disagrees with the score ranking, give the reason in one sentence.
+For equal outcomes prefer less code. Throughout this step, a departure from the cited precedent or a failure of `principle-one-home` cannot count as smaller unless `find-its-shape` justifies it. Explain any disagreement with the score ranking in one sentence.
 
-For each Defer and each Decide, write the trigger as the assumption that makes waiting safe, such as "no second consumer exists" or "p95 latency stays under budget". If the assumption breaks, the decision opens again. For a GA gate, `principle-release-type` gives the assumption and what reopens it. When a Defer keeps a shape that is a Precedent as `earn-its-hold` step 2 defines it, the plan adds a fence and names the milestone that replaces the shape; the assumption is that the fence stands and no other code copies the shape.
+For each Defer or Decide, state the testable assumption that makes waiting safe. Reopen when it breaks. For GA gates use `principle-release-type`. For a deferred shape, apply `principle-precedent-risk`. A Precedent needs a fence and replacement milestone. Waiting assumes the fence stands and nobody copies the shape.
 
 Before a one-way door or a contested row keeps the outcome Build, a second reader confirms its gate facts and evidence class. Use a read-only subagent, and give it only the ledger row and the cited sources.
 

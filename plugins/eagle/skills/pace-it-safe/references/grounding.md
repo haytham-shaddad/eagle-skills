@@ -20,7 +20,7 @@ Researched 2026-11-20. **[checked]** means the source was read and the claim is 
 | 3. Blocked choice, unattended | Take the recommended option when it can be undone, and record it. | poteto-mode's rule for a full-autonomy grant [checked], limited here to steps that can be undone [own] |
 | 4. Stop what the run started | Stop apps, servers, and containers. | Owner asked 11 times (0, 8, 3), for example "Stop the AppHost" and "Stop the containers too" [checked]. Whether the agent had started them was not checked. |
 | 4. Leftovers | List them and offer removal; do not delete unasked. | Owner, 2026-10-19: "remove the three check containers and the local launch.json"; 2026-10-08: "remove the prototype worktree" [checked]. Offering first is [own]. |
-| 4. Report | Numbered table for what waits. | haytham-mode [checked] |
+| 4. Report | Numbered table for what waits. | `principle-decision-ownership` [checked] |
 | 1. Relay, do not unpack | One line with the count, and an offer to triage. | First blind dry run, 2026-11-20; owner picked the fix [own]. Claude memory `no-unrequested-review-actions`: "relay the outcome in a line and stop" [checked] |
 | 2. Scope default | The scope includes what the work makes false or unused. | First blind dry run, 2026-11-20; owner picked the fix [own]. Claude memory `act-on-clear-next-steps` names "a doc line that is now wrong" [checked] |
 | 3. Partly done unit | Leave it uncommitted and report what is missing. | First blind dry run, 2026-11-20; owner picked the fix [own] |
@@ -30,3 +30,11 @@ Researched 2026-11-20. **[checked]** means the source was read and the claim is 
 | 3. Blocked choice, unattended | The rule includes a name that stays inside the codebase. | Owner decision, 2026-12-12 [own]. The blind dry run of case 4 that day found step 1 ("a product or naming preference" is a reason to ask) and this rule both readable for a private class name. Case 4 already expects the recommended name. |
 
 Blind dry runs on 2026-11-20, Sonnet at high effort, cases in `evals/cases.md`. The first run matched all six cases and reported three gaps. After the fixes marked above, a second run of cases 1, 2, and 4 matched all three. Still open from the runs: whether the one-line relay may say where the findings fall. The cases and the skill have the same author.
+
+## Decision ownership, 2026-12-16
+
+The owner requested shared principles where they reduce duplication. Step 1 and the decision table from `haytham-mode` moved to `principle-decision-ownership`. The unattended exception stays in step 3. A blind run of cases 1 through 7 preserved the approval levels, the one-line relay, and the different treatment of a private name while unattended and a public route while the owner is present.
+
+## Review checks, 2026-12-16
+
+The review moved the report citation to `principle-decision-ownership`. Blind cases 1–7 preserved scope, the one-line relay, the unattended naming exception, cleanup and the owner’s route choice.

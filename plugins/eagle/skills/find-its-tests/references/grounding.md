@@ -25,7 +25,7 @@ Researched 2026-11-19. **[checked]** means the source was read and the claim is 
 | 4. Costly test | Prefer the closest cheap check, and no new test over a bad one. | pstack:tdd, "If a Failing Test Is Impractical" [checked] |
 | Review mode | Weak existing tests are reported only in files the change edits. | Owner choice, 2026-11-19 [own] |
 
-No blind dry run has tested this skill yet.
+On 2026-12-16 the owner's shared-principle change routed release classification to `principle-release-type` and the two edits to pstack's existing test principle. A blind discount scenario kept the existing cutoff test, added a check of the amount sent to the payment API, and cut an internal call-count assertion.
 
 ## Sources
 
