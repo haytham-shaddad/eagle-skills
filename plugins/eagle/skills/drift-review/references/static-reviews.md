@@ -12,9 +12,9 @@ Feed relevant evidence into the checks below. Report deviations, newly exposed r
 
 ## Independent reviews only
 
-Skip this section only for a checkpoint with no independent calls. For an independent checkpoint, preflight the requested reviewers here. For final review, prepare the selected calls here and check access during the combined preflight in `full-review`. Dispatch each selected call once.
+For a local-only checkpoint requested by the user, skip this section. For other checkpoints, preflight the selected calls here. For final review, prepare the selected calls here and check access during the combined preflight in `full-review`. Dispatch each selected call once.
 
-Read pstack's `poteto-mode/references/provider-dispatch.md`. Resolve the `interrogate reviewers` panel using its defaults and host aliases. Honor explicit selections first. Otherwise select the first descriptor per configured Claude or Codex app for static work. Preserve model and effort. List exclusions and flag an empty selection.
+Read pstack's `poteto-mode/references/provider-dispatch.md`. Resolve the `interrogate reviewers` panel using its defaults and host aliases. Honor explicit selections first. For both workflows default to the first descriptor per configured Claude or Codex app. A single configured app runs alone. Preserve model and effort. List exclusions and flag an empty selection.
 
 Announce selected calls and check routes, permissions, and access to the same review inputs before launch. If blocked, name the calls and remedies. Ask whether to proceed without them. Never substitute providers or weaken isolation.
 

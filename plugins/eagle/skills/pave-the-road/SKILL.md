@@ -23,7 +23,7 @@ When an API is unclear, trace one real call with concrete values before choosing
 
 Proceed when the next change, its proof, and any decisions it depends on are clear. A small fix can fit in one sentence. For larger work, link the existing decisions, examples, and evidence in the plan or brief. Record only consequential choices missing from those sources. No separate handoff document.
 
-For planning requests, stop with the plan. For approved implementation, build and verify the first end-to-end example. Run `drift-review` after each meaningful increment, before copying a pattern, or before relying on a changed assumption. Combine coincident checks. Even for a small fix, check the first instance before copying it. A one-off fix can fold its checkpoint into verification.
+For planning requests, stop with the plan. For approved implementation, build and verify the first end-to-end example. Run `drift-review` after each meaningful increment, before copying a pattern, or before relying on a changed assumption. Combine coincident checks. Even for a small fix, check the first instance before copying it. A one-off fix with no pattern to repeat can fold its check into ordinary verification. When a drift review is requested or due, keep its selected providers and reuse the verification evidence.
 
 If an assumption fails, revisit only the affected decision here. Otherwise continue with the next increment. Run `full-review` when requested or included in the approved plan.
 

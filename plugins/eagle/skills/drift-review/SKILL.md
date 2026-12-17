@@ -1,6 +1,6 @@
 ---
 name: drift-review
-description: "Review work in progress against feature intent, repository conventions, structure, naming, and tests. Use after the first representative slice, before repeating a pattern, after a design change, or to recheck fixes. Accepts uncommitted work. Gives guidance on continuing development."
+description: "Review work in progress across configured providers against feature intent, repository conventions, structure, naming, and tests. Use after the first representative slice, before repeating a pattern, after a design change, or to recheck fixes. Accepts uncommitted work. Gives guidance on continuing development."
 ---
 
 # Drift review
@@ -17,16 +17,20 @@ On a repeat, start with changes since the last checkpoint, affected callers, and
 
 ## 2. Review the slice
 
-By default, run the [shared checks](references/static-reviews.md) locally. Trace one affected example through the change. Follow the risks it exposes. Before copying a pattern, check its shape and conventions. When an independent review is requested or required, use the shared dispatch rules. Honor explicit reviewer choices and both lanes for requested structural reviews.
+Run the [shared static reviews](references/static-reviews.md) across the configured providers by default, including on repeat checkpoints. Narrow the checks and the diff to the decision at hand. Honor explicit reviewer selections. Use a local check alone only when explicitly requested.
+
+Give each reviewer the same example to trace and the same relevant changes, including uncommitted files. Before copying a pattern, check its shape and conventions. Honor both lanes for requested structural reviews.
 
 Skip adversarial dispatch and merge checks. Flag deferred work only if today's change already breaks a requirement or prevents that work. Name the smallest check that would resolve each material uncertainty.
 
 ## 3. Decide what needs attention now
 
-Merge duplicates and keep their sources. For a clean local check, skip triage. For findings, apply the evidence and disposition rules of `earn-its-hold` once. Defer unsettled author questions under the [consultation rule](../ask-the-gang/references/when-to-consult.md). Omit merge-only steps, votes, and merge verdicts.
+Merge duplicates and keep their sources. Skip triage when there are no findings. For findings, apply the evidence and disposition rules of `earn-its-hold` once. Defer unsettled author questions under the [consultation rule](../ask-the-gang/references/when-to-consult.md). Omit merge-only steps, votes, and merge verdicts.
 
-If no selected review completed, report **Incomplete** and the reason. Otherwise lead with **Correct before continuing** when the next step would copy a defect, depend on an invalid assumption, or make a demonstrated problem costlier to undo. Cite the next step and the consequence. Use **Check first** when missing evidence could change that decision. Otherwise say **Continue** within the reviewed scope.
+If a call fails after preflight, keep completed reviews and name the dropout. If no selected reviewer assessed the current slice, report **Incomplete** and the reason. The parent counts only for an explicitly local-only review.
 
-For a clean checkpoint, one sentence naming the example, evidence, and next step suffices. Otherwise report consequences, gaps, and changed findings. Route an invalid design premise back to `pave-the-road` with the evidence that broke it. A local defect needs a fix and a focused recheck. Stop after the recommendation.
+For completed reviews lead with **Correct before continuing** when the next step would copy a defect, depend on an invalid assumption, or make a demonstrated problem costlier to undo. Cite the next step and the consequence. Use **Check first** when missing evidence could change that decision. Otherwise say **Continue** within the reviewed scope.
+
+Name the providers that completed the review and any gaps beside the recommendation. For a clean checkpoint, keep the result to one sentence with the example, evidence, and next step. Otherwise report consequences, gaps, and changed findings. Route an invalid design premise back to `pave-the-road` with the evidence that broke it. A local defect needs a fix and a focused recheck. Stop after the recommendation.
 
 [Rule sources and validation](references/grounding.md).

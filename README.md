@@ -6,14 +6,14 @@ Haytham means young eagle. These skills set the goal from altitude and choose th
 
 ## What each skill decides
 
-Use `pave-the-road` to choose the next useful change and how to prove it. Check work in progress with `drift-review`. Run `full-review` for a final assessment of a pinned revision. Start at any step. A local fix needs a focused recheck. A failed design assumption sends just that decision back to planning.
+Use `pave-the-road` to choose the next useful change and how to prove it. By default, `drift-review` sends the same focused checks to each configured review provider in parallel. Run `full-review` for a final assessment of a pinned revision. Start at any step. A local fix needs a focused recheck. A failed design assumption sends just that decision back to planning.
 
 For a single question about a library, abstraction, convention, or example, [look for an existing solution](plugins/eagle/skills/principle-dont-reinvent-the-wheel/SKILL.md). Save the full survey for feature discovery and prior art.
 
 | Skill | Question it answers | Run it |
 |---|---|---|
 | [`pave-the-road`](plugins/eagle/skills/pave-the-road/SKILL.md) | What should we build first and how will we check it? | At the start of work or when a design assumption fails. |
-| [`drift-review`](plugins/eagle/skills/drift-review/SKILL.md) | Would the next step repeat a mistake? | Check a slice, including uncommitted work, before repeating a pattern or after a significant change. |
+| [`drift-review`](plugins/eagle/skills/drift-review/SKILL.md) | Would the next step repeat a mistake? | Before repeating a pattern or after a significant change. Each configured Claude or Codex app reviews the same slice, including uncommitted work, in one read-only call. Ask for a single provider or a local-only check to narrow it. |
 | [`find-the-wheel`](plugins/eagle/skills/find-the-wheel/SKILL.md) | What already exists for this need, in the problem and in the solution? | Before a decision record, design, plan, or work item for a feature, including a plan that changes a feature's decision record, and before carrying features over from another system. |
 | [`earn-its-place`](plugins/eagle/skills/earn-its-place/SKILL.md) | Is this part of the plan worth building now? | Before code is written, on a plan that has design choices. |
 | [`find-its-shape`](plugins/eagle/skills/find-its-shape/SKILL.md) | Where does this change belong, and what should it be called? | When a change places a responsibility, shapes a type, or names something. |
