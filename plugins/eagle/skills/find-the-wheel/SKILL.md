@@ -24,11 +24,11 @@ Write one sentence: who needs what. If the request names a solution, write the n
 
 Done when the sentence names the people, or says they are not stated, and names their need and no mechanism.
 
-## 2. Ask the owner about other products
+## 2. Use known sources for other products
 
-Ask once, at the start: "Which other products or legacy systems serve this need, and where is their source?" A repository document that lists them for this need replaces the question. Go on with the places that do not depend on the answer.
+Use product and legacy system references from the conversation, repository documents, and prior notes on this need. Do not ask the owner to name products or locate their source, even in the closing questions.
 
-Done when the answer is in the record, or the record says that no answer was available.
+Continue with the survey even if no source is available.
 
 ## 3. Search the five places, nearest first
 
@@ -36,7 +36,7 @@ Done when the answer is in the record, or the record says that no answer was ava
 |---|---|---|
 | 1 | The repository's recorded decisions, rejected ideas, glossary, and product notes | As the repository's instructions say |
 | 2 | The repository's code and documents, and earlier agent notes on the same need | Read them. Agent notes are often ignored by Git, so search their folder directly |
-| 3 | The owner's other products and legacy systems | Read-only, at the places the owner named in step 2 |
+| 3 | The owner's other products and legacy systems | Read the sources identified in step 2 without changing them |
 | 4 | Installed dependencies and the platform | Their own documentation and interfaces |
 | 5 | Outside products, standards, and published methods | Primary sources, up to a number of sources that you state before you start. Use `research` when it is installed |
 
@@ -46,9 +46,9 @@ Give each place exactly one result:
 
 - **Found**, with the wheels.
 - **None found**, with where you searched.
-- **Not searched**, with the reason, such as no answer in step 2 or no network.
+- **Not searched**, with the reason, such as no known source or no network.
 
-When the owner answers that no other product serves the need, place 3 is "none found", with that answer as its source.
+If the owner already stated that no other product serves the need, record place 3 as "none found" and cite that statement.
 
 Done when each of the five places has one of the three results.
 
