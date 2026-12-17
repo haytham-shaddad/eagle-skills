@@ -17,6 +17,7 @@ The parent starts at the requested step. Delegates perform only their assignment
 |---|---|
 | Preparing a change or revisiting a failed assumption | Use [pave-the-road](../pave-the-road/SKILL.md) for discovery, design checks, and checkpoint timing. Its design interrogation is authorized even without a separate request. |
 | Checking work in progress | Use `drift-review`. |
+| Finishing an approved change | Run [finish-it-right](../finish-it-right/SKILL.md) once after implementation passes its checks, before handoff or any agreed final review. It covers every deliverable, including tests, configuration, docs and skills. |
 | Final review requested or agreed | Use `full-review`. |
 | Findings from another review | Use `earn-its-hold` once unless already triaged. |
 | Before adding or reviewing tests | Use `find-its-tests`. Include the test list in the delegate's brief. |

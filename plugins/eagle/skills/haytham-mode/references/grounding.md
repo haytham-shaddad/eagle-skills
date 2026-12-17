@@ -45,3 +45,9 @@ After drift review, cases 1, 2 and 6 point to the planning sequence in `pave-the
 ## Author advice, 2026-12-17
 
 The owner reserved `ask-the-gang` for explicit invocation. [Ask the wise](../../ask-the-wise/SKILL.md) handles ordinary advice and automatic consultations. See the [consultation checks](../../ask-the-wise/references/grounding.md#validation).
+
+## Finish it right, 2026-12-17
+
+The owner named the proposed post-implementation simplification pass `finish-it-right`. [Cases A, B and F](../../finish-it-right/references/grounding.md#validation) checked timing, scope and review-only behavior.
+
+The owner's request to review the complete body of work extends the trigger to [all deliverables](../../finish-it-right/references/grounding.md#reconsider-every-deliverable-2026-12-17), including a task that changes only skills or documentation.

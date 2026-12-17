@@ -39,3 +39,9 @@ Blind runs covered all 13 cases in `evals/cases.md`. Cases 4, 8, 9, 10 and 13 no
 ## Review checks, 2026-12-16
 
 The review separated precedent selection, fence content and the report format in the source map. A blind run of cases 1–18 kept the Build rows within S. In 14–18 the reader cut the cosmetic rename, required proof for both unverified cleanups, offered the tier 2 rename and flagged the conflicting cross-module estimate. A separate run of the five earlier inputs identified its assumptions about cost and proof.
+
+## Finish it right, 2026-12-17
+
+The owner named the proposed post-implementation simplification pass `finish-it-right`. [Cases A, B and F](../../finish-it-right/references/grounding.md#validation) checked timing, scope and review-only behavior.
+
+The owner's [completed-work prompt](../../finish-it-right/references/grounding.md#revisit-the-completed-work-2026-12-17) assigns code made obsolete by this task to `finish-it-right`. Other pre-existing cleanup stays here.

@@ -9,7 +9,7 @@ Leave the code that a change touches a little better than you found it. Go furth
 
 Invoking this skill authorizes Build cleanups, including corrections to misleading locals when the evidence settles the name. A genuine naming preference still needs the owner. Keep all `pace-it-safe` limits, including restrictions on commits and other branches.
 
-Scope: code only, including the comments in it. Docs, skills, and agent instructions are out of scope. `pstack:deslop` and `simplify` clean the code that the branch adds. This skill cleans the code that was already there.
+Scope: code only, including the comments in it. Docs, skills, and agent instructions are out of scope. [Finish it right](../finish-it-right/SKILL.md) simplifies added or rewritten code and removes code the change made obsolete. `pstack:deslop` removes AI-generated clutter. This skill cleans other pre-existing code.
 
 Run steps 1 to 6 in order, after the change works and before it is committed.
 
