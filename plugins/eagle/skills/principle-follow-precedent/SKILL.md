@@ -6,16 +6,14 @@ user-invocable: false
 
 # Follow precedent
 
-Reuse a known match for mechanical edits. Start with the feature, same-layer siblings, and domain terms. Expand only to resolve uncertainty and respect the caller's search limits.
+For mechanical work, reuse a known match. For a full search, cite a path and line in each direction, or the scope you searched without success.
 
-For a full search, cite a `path:line` or the unsuccessful search scope in each direction.
+- **Vertical** — trace a sibling feature through its layers and tests.
+- **Horizontal** — check peers doing the same job in the same layer.
+- **Semantic** — follow the same domain meaning, wherever it lives.
 
-- **Vertical.** Trace a comparable feature through its layers to tests.
-- **Horizontal.** Compare peers doing the same job in the same layer.
-- **Semantic.** Find the same domain meaning wherever it lives. Meaning outranks proximity.
+Read applicable instructions. Documented conventions come first, including named alternatives to fenced debt. Prefer domain vocabulary and same-layer implementation precedents. Use history to break ties. Explain any tie that remains and your pick.
 
-Read the instructions covering each candidate before citing it. Exclude fenced debt and use the named alternative. Follow documented conventions first. Otherwise prefer the closest match, using domain meaning for vocabulary and same-layer responsibilities for implementation. Consult nearby history to settle ties. Report any remaining tie and explain your pick.
+Apply `principle-one-home` before you copy structure. Reject only the aspect that fails. If a documented convention conflicts with this principle, follow the convention and flag the conflict. If every peer fails and history gives no reason, propose a sound alternative and flag the choice.
 
-Before copying structure, apply `principle-one-home` to each aspect. Reject only the failing aspect. Keep valid names and other passing aspects. Follow a conflicting documented convention and flag the conflict for the owner. If every peer fails, check history. Without a recorded reason, recommend a passing alternative and flag the tie for the owner.
-
-[Search and selection sources](../find-its-shape/references/grounding.md).
+[Sources](../find-its-shape/references/grounding.md)

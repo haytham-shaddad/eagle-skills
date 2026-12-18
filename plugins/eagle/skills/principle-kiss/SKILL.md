@@ -6,4 +6,4 @@ user-invocable: false
 
 # KISS
 
-KISS means keep it simple. Choose the design that is easiest to understand, use, change, and verify. Simple can mean an extra type, a named step, or a few more lines. Line count does not decide. Ask how long a new reader takes to see what the code does and to check that it is right.
+Prefer the solution a maintainer can most easily understand, change and verify. Sometimes that takes more code.

@@ -51,3 +51,9 @@ The owner reserved `ask-the-gang` for explicit invocation. [Ask the wise](../../
 The owner named the proposed post-implementation simplification pass `finish-it-right`. [Cases A, B and F](../../finish-it-right/references/grounding.md#validation) checked timing, scope and review-only behavior.
 
 The owner's request to review the complete body of work extends the trigger to [all deliverables](../../finish-it-right/references/grounding.md#reconsider-every-deliverable-2026-12-17), including a task that changes only skills or documentation.
+
+## Consolidation, 2026-12-18
+
+The owner kept KISS and the bounded lookup separate after a standalone review found that the proposed move hid the preference for clarity and loaded the full survey for a single question. Seven other principles moved into this mode, planning and scope decisions. The [shared cases](../evals/principles.md) still describe the intended choices.
+
+Astra and Opus each answered four fresh scenarios with each draft. A blind reader rated six of eight decisions strong for each draft. Both preserved dispatch history without speculative machinery and gave the controller ownership of restart order. Checks for hidden export dependencies and verification after local cleanup varied. The consolidated replies were shorter in both pairs, but this mode alone grew from 704 to 772 words. The runs did not establish lower everyday reading effort.

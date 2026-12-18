@@ -6,17 +6,15 @@ user-invocable: false
 
 # One place for each thing, one thing in each place
 
-Give each piece of knowledge one authoritative home (DRY) and each unit one responsibility (SRP).
+Use DRY and SRP. Share a rule when its uses must change together. Similar code can have different owners.
 
-Check the member, type, file, or folder itself, even when its peers agree. Cite a `path:line` for each failure. For a plan, identify the proposed decision and its source.
+Judge each member, type, file or folder on its own merits, even when peers agree. Cite the location or planned decision and its source.
 
-| Clause | Failure | Limits |
-|---|---|---|
-| Home | The unit is named or documented for a different job and no unit names this one. Or two units enforce the rule without identifying a deliberate second check. Or most reads and calls belong to one other unit. | Allow a private member serving its unit and a coordinator whose documented job names the operation. |
-| One definition | Two statements of a fact must change together for correctness and lack a reference, generation step, or test that reads both. Search across languages and configuration. | Similar code can change independently. Expected test literals and fields holding settings are readers. Documentation follows repository rules. |
-| One reason | Cite two independent changes requested by different sources, each editing this unit while leaving the other's part alone. | Size, member count, or a changed callee signature cannot establish the second reason. |
-| Hidden decision | Only the owner's internals explain a value the caller must supply, a key it builds, a lifecycle exception it catches, or a call order it must follow. | Contracts and DTOs expose their shape by design. Access modifiers and getters alone settle nothing. |
+- **Home** — the job has no named owner, two units enforce it without a deliberate second check, or most calls and reads belong elsewhere. Allow private helpers and explicit coordinators.
+- **One definition** — facts that must stay in sync need a reference, generation or a check across definitions, including configuration and other languages. Expected literals and settings consumers are readers. Follow project rules for documentation.
+- **One reason** — show two independent changes from different sources that each leave the other's part alone. Size and signature churn prove little.
+- **Hidden decision** — callers need internal knowledge to supply values, construct keys, handle lifecycle exceptions or sequence calls. DTO shape and visibility alone prove little.
 
-Report each defect under the clause whose fix clears the others. Link duplicate definitions. Choose the smallest passing home, preferring a member before a type and a type before a layer. Keep things that change together in one unit. Send proposed interfaces, base classes, and layers to `earn-its-place`.
+Report the root defect once. Link duplicate definitions. Prefer a member over a type and a type over a layer. Take proposed interfaces, base classes and layers through `earn-its-place`.
 
-[Placement sources](../find-its-shape/references/grounding.md).
+[Sources](../find-its-shape/references/grounding.md)

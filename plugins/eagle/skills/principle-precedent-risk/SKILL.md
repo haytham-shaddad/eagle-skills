@@ -6,18 +6,18 @@ user-invocable: false
 
 # Precedent risk
 
-A defect sets a Precedent if it affects a reader, caller, or test and occurs in a shape another change would reuse, such as a contract, type member, boundary, placement, or name. Cite the effect and one of these sources.
+A defect sets a **Precedent** when it affects a reader, caller or test in a reusable shape. Cite the effect and one source.
 
-- **Diverges.** A precedent or documented convention does the same job differently.
-- **First.** A recorded search finds no equivalent and other code can reach the example.
-- **Documented.** A durable record added or edited by this change teaches the defective shape as the rule or contract.
+- **Diverges** from a comparable precedent or documented convention.
+- **First** reachable example after a recorded search found no equivalent.
+- **Documented** as a rule or contract by this change.
 
-Exclude implementation details confined to a member and types used only in their own file. A misplaced responsibility counts as placement. Novelty, predicted copies, and placement failures alone supply no source. Release type and flags do not limit who can read shared code.
+Exclude member-local details and file-local types. A misplaced responsibility counts as placement. Novelty, placement alone or predicted copying is not enough. Flags and release type leave shared code visible.
 
-Reuse the record lookup from `earn-its-hold` step 1 in review. In planning, check the applicable instructions, decisions and examples for the proposed shape. If no source settles the question, make one focused search. Record **Yes** when established, **No** for an exclusion or no supporting source after that search, and **Unknown** when decisive evidence is unavailable.
+Reuse `earn-its-hold` step 1 or the plan's instructions, decisions and examples. Make one focused search if needed. Record **Yes** with proof. Record **No** for exclusions or when a search finds no support. Record **Unknown** when decisive evidence is inaccessible.
 
-Copying the same unfenced defect counts as **No**. Live copies make future cost grow. Propose a fence on the original, separately if outside the change. Copying a fenced shape is a Recurrence. A fence's named alternative counts as a documented convention.
+Copying an unfenced defect is **No** but raises future cost. Propose a fence on the original, separately if it is outside scope. Copying a fenced defect is a Recurrence.
 
-A **fence** names the place, replacement or instruction to ask before a second use, linked follow-up, and removal when that work closes. Put it in the nearest agent instructions with a one-line code pointer when readers could miss it. Correct any record teaching the defect. A fence changes neither harm nor the outstanding obligation.
+A **fence** in the nearest agent instructions names the place, the replacement or a request to ask before reuse, a linked follow-up and removal on closure. Add a one-line code pointer if needed. Correct misleading guidance. The replacement is a convention. The harm and outstanding work remain.
 
-[Precedent and fence sources](../earn-its-hold/references/grounding.md).
+[Sources](../earn-its-hold/references/grounding.md)

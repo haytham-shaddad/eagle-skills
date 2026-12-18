@@ -1,108 +1,46 @@
 ---
 name: find-the-wheel
-description: "Survey prior art for a feature, a carry-over, or an open-ended question about what exists. Use before feature plans and design decisions. For one specific library capability, abstraction, convention, or example use principle-dont-reinvent-the-wheel."
+description: "Survey prior art before feature plans, carry-overs, and design decisions or for open-ended discovery. Use principle-dont-reinvent-the-wheel for a bounded lookup."
 ---
 
 # Find the wheel
 
-A **wheel** is anything that already serves the need, including a use case, glossary term, feature, or mechanism. Record the evidence. Do not change code or configuration or choose a design. The caller and repository rules determine where to keep the survey.
+Survey what people need and what already serves them. Leave code, configuration, and design decisions alone. Keep the survey where the caller and repository say.
 
-| Request | Action |
-|---|---|
-| Explicit survey or open-ended discovery | Run the survey below. |
-| One bounded lookup | Apply `principle-dont-reinvent-the-wheel` and stop. |
-| Feature design, carry-over, or revision to a feature decision | Reuse a current survey of this need. Otherwise survey before planning unless the owner supplied the design independently. |
-
-An owner choice from agent-proposed options still needs the survey if those options lacked research. An agent's pick or a single local match never settles discovery.
+For one bounded lookup, use `principle-dont-reinvent-the-wheel` and stop. Run explicit surveys and open-ended discovery. Before planning a feature, a carry-over, or a revised decision, survey unless current research covers the need or the owner supplied the design independently. Picking an agent's unresearched option still requires a survey.
 
 ## 1. State the need
 
-Write one sentence: who needs what. If the request names a solution, write the need behind it. If the request does not say who, write "not stated" for the people and make that the first question to the owner.
-
-Done when the sentence names the people, or says they are not stated, and names their need and no mechanism.
+Write who needs what in one sentence without naming a mechanism. If you don't know who, write "not stated" for the people and ask who they are first.
 
 ## 2. Use known sources for other products
 
-Use product and legacy system references from the conversation, repository documents, and prior notes on this need. Do not ask the owner to name products or locate their source, even in the closing questions.
-
-Continue with the survey even if no source is available.
+Use references from the conversation, the repository, and prior notes. Never ask for products or paths, even at close. Continue without them.
 
 ## 3. Search the five places, nearest first
 
-| # | Place | How |
-|---|---|---|
-| 1 | The repository's recorded decisions, rejected ideas, glossary, and product notes | As the repository's instructions say |
-| 2 | The repository's code and documents, and earlier agent notes on the same need | Read them. Agent notes are often ignored by Git, so search their folder directly |
-| 3 | The owner's other products and legacy systems | Read the sources identified in step 2 without changing them |
-| 4 | Installed dependencies and the platform | Their own documentation and interfaces |
-| 5 | Outside products, standards, and published methods | Primary sources, up to a number of sources that you state before you start. Use `research` when it is installed |
+1. Decisions, rejected ideas, glossary, and product notes, as repository instructions locate them.
+2. Code, docs, and prior notes on this need. Search ignored notes directly.
+3. Known products and legacy systems, read-only.
+4. Installed dependencies and platform interfaces and docs.
+5. Outside products, standards, and methods. State a primary-source limit first. Use `research` if installed. Count only sources you read.
 
-Search a spike or experiment branch only when the owner names it. Mention a known exclusion once.
-
-Give each place exactly one result:
-
-- **Found**, with the wheels.
-- **None found**, with where you searched.
-- **Not searched**, with the reason, such as no known source or no network.
-
-If the owner already stated that no other product serves the need, record place 3 as "none found" and cite that statement.
-
-Done when each of the five places has one of the three results.
+Search spike or experiment branches only when the owner names them. Mention exclusions once. Give each place one result. **Found** names the matches. **None found** names where you looked, or cites the owner's explicit "none" for place 3. **Not searched** says why.
 
 ## 4. Record what each wheel shows
 
-Keep one record for the problem and one for the solution.
+Keep problem records apart from solution records. Compare use cases, features and behavior, terms, challenges, and limits. Name each product, feature, term, or mechanism directly. Include drawbacks. For an empty entry, give "none found" and the search scope.
 
-| Output | Problem | Solution |
-|---|---|---|
-| Use cases | Who needs what, and when | Which use cases each wheel serves |
-| Features | What users must be able to do | What each wheel offers, behaviors included, such as which widgets a filter reaches |
-| Terms | What the people with the need call things | What each wheel calls them, beside the glossary's term |
-| Challenges | What makes the need hard | What each wheel had to solve |
-| Limitations | Limits that come from the need | Limits of each wheel |
+Label each claim **Read** with the owning source at `path:line` or URL, **Reported** with the secondhand note, or **Stated** for recall or owner input. Verify counts at the source.
 
-Give every item one evidence label:
-
-- **Read**: you read the owning source, which is the code, the product, or the primary document. Cite a path and line, or a URL.
-- **Reported**: the item comes from someone else's note or summary. Cite the note.
-- **Stated**: the item comes from recall or from the owner.
-
-An output with nothing in it says "none found" and where you searched. It takes no evidence label.
-
-Read an old system for the problem it solved:
-
-- For each of its features, write the use case behind it, or a question to the owner about which work needs it.
-- Label each of its features and limits **needed**, **accident**, or **unknown**, from evidence. An unknown item becomes a question to the owner.
-- Count a thing in the owning source before you write the count.
-- Record each feature as it is. Whether it fits the current design is judged after the survey.
-
-Done when every item has an evidence label, every feature has a use case or a question, and every feature and limit of an old system has one of the three labels.
+Record legacy behavior before judging fit. Tie each feature to a use case or a question. Classify each legacy feature and limit as **needed**, **accident**, or **unknown** from evidence.
 
 ## 5. Compare
 
-Make one table with the use cases as rows and the wheels as columns. Mark which wheel serves which use case. The table shows a use case that no wheel serves and a feature that serves no recorded use case.
-
-List the terms beside it: each wheel's term, the glossary's term, and the terms the glossary lacks.
-
-Done when every use case and every wheel is in the table.
+Use one matrix with use cases as rows and every candidate as a column. Show gaps and features without a use case. Check each candidate's terms against the glossary and flag missing terms.
 
 ## 6. Close the survey
 
-The survey ends when all four hold:
+Give all five results. Reach the outside limit, exhaust the sources, or explain why you couldn't search. List the Reported and Stated items. Number the owner's questions in one list, including every unknown and any missing use case. Hand the evidence to `earn-its-place`.
 
-1. Each place has a result.
-2. The record has at least one use case, or it says that none was found and asks the owner.
-3. Each unknown item is a question to the owner.
-4. The outside search reached its stated number of sources, ran out of them, or is recorded as not searched. Only a source that you read counts toward the number.
-
-A wheel is evidence for the design, and precedent alone does not decide it. Record what is bad about a wheel as well as what is good. Hand the record to the design step: `earn-its-place` judges what is worth building.
-
-Done when the four conditions hold and the questions for the owner are in one numbered list.
-
-## Output
-
-The need, the five places with their results, the two records, the comparison table, the numbered questions for the owner, and the list of items that are Reported or Stated. In the record, name each wheel by what it is: a product, a feature, a term, a mechanism.
-
-## Grounding
-
-`references/grounding.md` maps each rule to its source. Read it before you change a rule.
+Read [grounding](references/grounding.md) before changing a rule.

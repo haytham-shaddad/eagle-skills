@@ -1,28 +1,28 @@
 ---
 name: full-review
-description: "Assess merge readiness for a pull request, branch, or commit range. Use for a final review, full review, all review lanes, or a requested subset. Review the pinned change, interrogate it, and verify acceptance criteria."
+description: "Assess merge readiness for a PR, branch, or commit range. Use for a full or final review, all lanes, or a requested subset."
 ---
 
 # Full review
 
-Can the complete change merge? Leave the user's checkout untouched. Do not fix code, stage, commit, post comments, or vote.
+Assess merge readiness. Leave the user's checkout untouched. No fixes, staging, commits, comments or votes.
 
 ## 1. Pin the change
 
-Record the target branch, target SHA, and head SHA. For a PR, including a merged PR, use the reviewed iteration's target and source. For a branch use the target and tip. Diff their merge base to head. For `A..B`, diff A to B. Record Preview or GA per `principle-release-type`.
+Record the target branch, target and head SHAs, and Preview or GA per `principle-release-type`. Use the reviewed PR iteration, even after merge, or else the branch target and tip. Diff merge base to head. For `A..B`, compare the endpoints.
 
-Create a clean detached checkout at the pinned head. Exclude working changes.
-
-Recover the agreed scope and exclusions from `pave-the-road` or the original sources. Use prior checkpoints to locate risks. Review the entire agreed change again, including interactions between slices.
+Use a clean detached checkout at head. Recover scope and exclusions from `pave-the-road` or the original sources. Recheck the entire agreed change across slices, using checkpoints to locate risks.
 
 ## 2. Run independent passes
 
-Honor subsets and exclusions. Default to all [static checks](../drift-review/references/static-reviews.md) and interrogation. Skip empty passes. For Requirements, supply the spec, linked work items, decisions, revisions, and proof through the repository's tracker workflow. For a branch or range follow commit references or repository specs. Require proof matching the pinned head.
+By default, run all [static checks](../drift-review/references/static-reviews.md) and interrogation. Honor subsets and exclusions. Skip empty passes. For Requirements, supply specs, work items, decisions, revisions and matching proof through the repository tracker. For branches and ranges, follow commit references or specs.
 
-Offer Claude security review when authentication, authorization, tenant isolation, secrets, or cryptography change. Include it only on request. Use the shared preflight and dispatch procedure once for all selected calls, including the separate passes below.
+Offer Claude security review for changes to authentication, authorization, tenant isolation, secrets or cryptography. Include it only on request. Use the linked preflight, and dispatch once across all selected calls.
 
-- Invoke `pstack:interrogate` once on the pinned range from the clean checkout. Preserve its panel, worktrees, brief, verification, and dropout rules. Save `interrogate.md`. Keep static findings outside its executable-proof filter.
-- For a requested security review run the following command from the clean checkout. In Git Bash set `MSYS_NO_PATHCONV=1`. Save `security-review.md` or record the failure.
+Run selected passes from the clean checkout.
+
+- Invoke `pstack:interrogate` once on the pinned range, unchanged, including panel, worktrees, brief, verification and dropout rules. Save `interrogate.md`. Keep static findings outside its executable-proof filter.
+- For a requested security review, set `MSYS_NO_PATHCONV=1` in Git Bash. Save `security-review.md` or record the failure.
 
 ```sh
 claude -p "/security-review Review only git diff <base SHA> HEAD" --permission-mode plan --allowedTools "Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git status:*)"
@@ -30,20 +30,20 @@ claude -p "/security-review Review only git diff <base SHA> HEAD" --permission-m
 
 ## 3. Verify the agreed behavior
 
-In a default review check existing test results for the changed behavior even without a spec. When Requirements is selected, reconcile each criterion with the reviewers' evidence. A clean adversarial report alone proves no acceptance criterion.
+Default reviews check existing test results, even without a spec. For Requirements, reconcile each criterion with head-specific evidence. A clean interrogation proves no criterion.
 
-Within that scope, reuse proof for this head. Resolve missing or conflicting evidence with the smallest authorized check in isolation, starting with relevant existing tests. Record the command or steps, revision, expected result, and observation. If a check cannot run safely or needs unavailable data or credentials, mark it Unverified and name what would settle it. Preserve demonstrated failures.
+Resolve gaps or conflicts with the smallest isolated authorized check, starting with existing tests. Record the command or steps, revision, expectation and observation. Preserve failures. Mark blocked checks Unverified and say what would settle them.
 
 ## 4. Triage and report
 
-Run `earn-its-hold` once on static findings, acceptance results, verified interrogate findings, and any security results. Merge duplicates with all contributing apps and reviews.
+Run `earn-its-hold` once across static findings, acceptance results, verified interrogation findings and security results. Deduplicate with attribution.
 
-Report scope, coverage by app and review with counts, evidence paths, ledger, and verdict. List unverified criteria beside the verdict. Limit conclusions to the selected scope and verified behavior. If no adversary completed, even by request, replace the merge verdict with "Incomplete: no adversarial lane ran".
+Report scope, coverage counts by app and review, evidence paths, ledger, and a verdict limited to verified scope. Show unverified criteria alongside it. If no adversary completed, even by request, replace the verdict with "Incomplete: no adversarial lane ran".
 
-For follow-up, identify the earliest failed decision. A broken premise returns to `pave-the-road`. A local correction needs `drift-review`. A changed head needs a fresh final verdict. Leave implementation to the authorized workflow.
+Send the earliest failed premise to `pave-the-road` and local corrections to `drift-review`. A changed head needs a fresh verdict.
 
 ## 5. Clean up
 
-On every exit remove only remaining worktrees created for this run with `git worktree remove <path>`. Preserve reports and receipts. Disclose cleanup failures.
+On every exit, use `git worktree remove <path>` only for remaining worktrees this run created. Keep reports and receipts. Disclose cleanup failures.
 
 [Rule sources and validation](references/grounding.md).

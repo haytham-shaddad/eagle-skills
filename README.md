@@ -2,11 +2,17 @@
 
 These are Haytham Shaddad's agent skills for planning, placing, and reviewing code changes. The repository is one plugin, `eagle`, for Claude Code and Codex. Each skill is a folder under `plugins/eagle/skills`.
 
-Haytham means young eagle. These skills set the goal from altitude and choose the hunts, and they leave the flying to pstack and the harness.
+Use the skills independently or with pstack. The principles capture Haytham’s preferences when reasonable engineers might choose differently.
 
 ## What each skill decides
 
-Use `pave-the-road` to choose the next useful change and how to prove it. By default, `drift-review` sends the same focused checks to each configured review provider in parallel. Run `full-review` for a final assessment of a pinned revision. Start at any step. A local fix needs a focused recheck. A failed design assumption sends just that decision back to planning.
+Start at the requested step. Use [Eyes on the prize](plugins/eagle/skills/principle-eyes-on-the-prize/SKILL.md) throughout the work.
+
+- **Planning** — What could we leave out and still deliver the outcome?
+- **Drift review** — What have we learned that changes the approach?
+- **Before handoff** — What can we now remove, share or finish properly?
+
+These questions belong in the work already underway. A review stays read-only. Use `full-review` for an agreed final assessment.
 
 For a single question about a library, abstraction, convention, or example, [look for an existing solution](plugins/eagle/skills/principle-dont-reinvent-the-wheel/SKILL.md). Save the full survey for feature discovery and prior art.
 
@@ -24,7 +30,6 @@ For a single question about a library, abstraction, convention, or example, [loo
 | [`vibe-it-fast`](plugins/eagle/skills/vibe-it-fast/SKILL.md) | What will this code look like, before it is written? | When you ask for a sketch, a call site, signatures, or pseudo-code. One agent, no file changes. |
 | [`stub-it-fast`](plugins/eagle/skills/stub-it-fast/SKILL.md) | What is the skeleton of this change, in code that compiles? | When you ask for a skeleton or stubs before implementation. It writes the tests that `find-its-tests` keeps and the types and calls that make them compile, with bodies that throw a not-implemented error. The build passes, the new tests fail, and nothing is committed. You can implement the stubs yourself, and it then checks your work against the tests and the skeleton. |
 | [`see-it-first`](plugins/eagle/skills/see-it-first/SKILL.md) | What will this screen look like, before it is built? | When you ask for a mockup, a UI prototype, or look-and-feel options. The options go on a Design canvas and load the app's own compiled styles. No app file changes. |
-| [`bot-scout`](plugins/eagle/skills/bot-scout/SKILL.md) | Which cleanups belong in this change? | When you invoke it on a working change. It cleans the code the change edits. It goes further only for cleanups of cost S that move toward a cited precedent or only delete code, and it offers the rest. Code only, in the same commit or pull request. |
 | [`pace-it-safe`](plugins/eagle/skills/pace-it-safe/SKILL.md) | How far may the agent go on this go-ahead? | When you approve work or leave a run unattended. It sets run limits and applies the decision rules below. |
 | [`draw-it-clear`](plugins/eagle/skills/draw-it-clear/SKILL.md) | Which view lets the reader decide from the screen? | When you ask for a diagram, a C4 model, a state machine, a call tree, a file tree, a big picture, or a feature, architecture, slice, and review guide for a branch. A guide or a large view is one interactive page, built from a data file. |
 | [`earn-its-hold`](plugins/eagle/skills/earn-its-hold/SKILL.md) | Does this review finding block the merge? | After a review, to sort findings into blockers, suggestions, follow-ups, and accepted tradeoffs. |
@@ -38,16 +43,9 @@ Eagle follows pstack's convention for principles. Workflows read the relevant ru
 | Principle | Decision |
 |---|---|
 | [Don't reinvent the wheel](plugins/eagle/skills/principle-dont-reinvent-the-wheel/SKILL.md) | What already exists that we can reuse? |
-| [The Boy Scout Rule](plugins/eagle/skills/principle-boy-scout-rule/SKILL.md) | Which small, safe cleanup belongs in the code we are already changing? |
-| [Be stingy with the budget](plugins/eagle/skills/principle-be-stingy-with-the-budget/SKILL.md) | Where will extra effort save tokens, reduce cognitive load, or shorten review? |
-| [YAGNI](plugins/eagle/skills/principle-yagni/SKILL.md) | Does a known need justify building this now? |
 | [KISS](plugins/eagle/skills/principle-kiss/SKILL.md) | Which option is easiest to understand, use, change, and verify? |
 | [One place for each thing, one thing in each place](plugins/eagle/skills/principle-one-home/SKILL.md) | Does this responsibility or fact belong here, even when its peers do the same? |
 | [Eyes on the prize](plugins/eagle/skills/principle-eyes-on-the-prize/SKILL.md) | What will the user see when this succeeds, and how will we prove it? |
-| [Put yourself in their shoes](plugins/eagle/skills/principle-put-yourself-in-their-shoes/SKILL.md) | What would the next user, caller, maintainer, or reviewer have to guess? |
-| [Measure twice, cut once](plugins/eagle/skills/principle-measure-twice-cut-once/SKILL.md) | Which assumption would cost the most if wrong, and what is the cheapest check? |
-| [Show, don't tell](plugins/eagle/skills/principle-show-dont-tell/SKILL.md) | What evidence shows this claim is true? |
-| [Don't be penny-wise and pound-foolish](plugins/eagle/skills/principle-penny-wise-pound-foolish/SKILL.md) | Does the saving now outweigh the cost over the life of the work? |
 
 ### Shared rules and definitions
 

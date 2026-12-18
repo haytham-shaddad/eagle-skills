@@ -6,8 +6,6 @@ user-invocable: false
 
 # Don't reinvent the wheel
 
-For one question about a library, abstraction, convention, example, test, or existing solution, start with checked work that still applies. Search the nearest relevant source, such as the installed version's interface or a comparable caller. Follow `principle-follow-precedent` for repository examples. Expand only while the answer could change the decision.
+For a single question, reuse applicable evidence or check the nearest authoritative source. Follow `principle-follow-precedent` for repository examples. Widen the search only while it could change the choice.
 
-Stop when the evidence settles the question. Cite what fits, its limits, and any remaining gap in the caller's existing output. If nothing turned up, say where you looked. Leave the choice to the calling skill. Skip a separate survey or report for this lookup.
-
-Use `find-the-wheel` for a requested survey, open-ended prior art, or feature discovery under its design rules. A local match alone cannot replace a required survey.
+Give the caller the source, its fit and the remaining gap, or say where you looked. No separate report. Use `find-the-wheel` for feature discovery, open-ended prior art and requested surveys, even when you have a local match.

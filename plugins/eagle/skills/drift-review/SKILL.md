@@ -5,33 +5,33 @@ description: "Review work in progress across configured providers against featur
 
 # Drift review
 
-Would the next slice repeat a mistake? Review the current work without editing it. Leave the checkout, tracker, and PR untouched.
+**Knowing what we know now, should we keep building this way?**
+
+Review only. Apply [eyes on the prize](../principle-eyes-on-the-prize/SKILL.md) to the work so far. Before refining the next increment, look for work the feature no longer needs.
 
 ## 1. Identify the checkpoint
 
-Start with the outcome and evidence from `pave-the-road`, or recover them from the request and existing records. Distinguish what should work now from deferred work. Report uncertainty where the boundary is unclear.
+Recover the outcome and proof from `pave-the-road` or existing records. Separate today's obligation from deferred work, and flag uncertainty.
 
-Use the requested scope. By default include the feature since the branch point, staged and unstaged edits, and relevant untracked files. Identify the base and HEAD. Verify that every reviewer sees the same local edits and new files. A detached HEAD alone omits them. Exclude unrelated work.
+Honor explicit scope. Otherwise cover the feature since the branch point, including staged, unstaged and relevant new files. Identify base and HEAD, and make sure every reviewer sees the same changes. A detached HEAD misses local work.
 
-On repeats, start with the delta, affected callers, and open findings. Reuse evidence while its inputs and assumptions hold. Widen the review when a shared decision changes or the previous scope is unclear.
+On a repeat, start with the delta, affected callers and open findings. Widen when a shared decision changed or scope is uncertain. Reuse valid evidence.
 
 ## 2. Review the slice
 
-Run the [shared static reviews](references/static-reviews.md) across configured providers by default. On repeats within the same task, keep the owner's explicit reviewer selection until they change it or its stated scope ends. A failed call does not change the selection. Narrow the checks to the next decision. Trace one affected example. Before copying a pattern check its shape and conventions. Include both structural assessments when structural review is requested. Skip adversarial and merge checks.
+By default, run [shared static reviews](references/static-reviews.md) in parallel across configured providers. Keep explicit reviewer choices until they are changed or expire, even after a failed call. Trace one relevant example. Before copying a pattern, check its shape and conventions. Include both structural assessments when requested. Skip adversarial and merge checks.
 
-Flag deferred work only if the current change already breaks a requirement or prevents that work. If inputs change or a reviewer missed relevant files, recheck affected conclusions or mark them stale and exclude them from coverage.
+Flag deferred work only if the current change already violates a requirement or prevents that work. Recheck missing or stale coverage, or exclude it explicitly.
 
 ## 3. Decide what needs attention now
 
-Triage findings once with `earn-its-hold`. Merge duplicates with their sources and omit merge-only steps and verdicts. Lead with the first applicable outcome.
+Triage once with `earn-its-hold`. Merge duplicates and keep their sources. Omit merge-only steps and verdicts. Lead with the first outcome that applies.
 
-| Outcome | When | Next step |
-|---|---|---|
-| Incomplete | No selected reviewer assessed the current slice. The parent counts only for an explicitly local review. | Name the missing coverage. |
-| Correct before continuing | The next step would copy a defect, rely on an invalid assumption, or make a demonstrated problem costlier to undo. | Cite the consequence. Return a failed premise to `pave-the-road` or recommend a local fix and recheck. |
-| Check first | Missing evidence could change the decision. | Name the smallest decisive check. |
-| Continue | No reason to stop within the reviewed scope. | Identify the next step. |
+- **Incomplete.** No selected reviewer covered the slice. Name the gap. The parent counts only for explicitly local review.
+- **Correct before continuing.** The next step repeats a defect, relies on a false assumption or raises the cost of a demonstrated problem. Cite the consequence. Return changed premises to `pave-the-road`. For local defects, recommend a focused fix and a recheck.
+- **Check first.** Name the smallest check that could change the decision.
+- **Continue.** Give coverage, example, evidence and next step in one sentence.
 
-For a clean checkpoint combine coverage, example, evidence, and next step in one sentence. Otherwise report changed findings and gaps. Stop after the recommendation.
+Report changes and gaps. Stop at the recommendation.
 
-[Rule sources and validation](references/grounding.md).
+[Sources](references/grounding.md)
