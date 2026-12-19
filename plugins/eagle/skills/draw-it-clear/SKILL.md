@@ -41,13 +41,15 @@ Use an interactive page for more than nine boxes overall, a branch guide, or an 
 node "<skill dir>/assets/build.mjs" DATA.json --out DIR
 ```
 
-Fix validation errors in the data. Never edit generated files. The builder embeds the [shared theme](../../shared/theme.html). Keep the plugin directory intact and check a diagram in both themes. Open every tab and view if you can. Diagrams render on first display and fall back to source and tables if Mermaid can't load. Report what you checked and link `index.html` and `guide.md`. For a requested Claude Code desktop link, build with `--artifact` and publish privately.
+Fix validation errors in the data. Never edit generated files. The builder embeds the [shared theme](../../shared/theme.html). Keep the plugin directory intact and check a diagram in both themes. Open every sidebar entry if you can, at desktop and phone widths.
+
+Every page has the same navigation: a permanent sidebar with one entry per view, grouped by section, Previous and Next in sidebar order, a search across all views, filters built from each table's `stateColumn` and each view's `facets`, tracker links and copy icons. The page remembers only the last view shown, in one browser storage key. It stores no notes or progress. Diagrams render on first display and fall back to source and tables if Mermaid can't load. Report what you checked and link `index.html` and `guide.md`. For a requested Claude Code desktop link, build with `--artifact` and publish privately.
 
 Without Node, report the limitation and supply one Markdown file with Mermaid and matching text. Never handwrite the interactive page.
 
 ## Branch guide
 
-State the target branch and head commit. In a stack, cover only the named PR. Work from the diff, the work item, and recorded review results. Keep these sections in this order, one tab each unless the request names another format. Mark empty sections "none".
+State the target branch and head commit. In a stack, cover only the named PR. Work from the diff, the work item, and recorded review results. Keep these sections in this order, one sidebar section each unless the request names another format. Mark empty sections "none".
 
 1. **Feature.** Map what each user can do now.
 2. **Decisions.** Locate retained product and design choices in code.
@@ -63,12 +65,16 @@ The Review guide section gives the reading order. It does not set up checks. For
 
 ## Review desk
 
-Render a `review-desk` page as a separate page, built with the same builder from one data file. Keep these sections in this order.
+Render a `review-desk` page as a separate page, built with the same builder from one data file. Keep the sections that [review-desk](../review-desk/SKILL.md#build-the-walkthrough) defines, in its order: Overview, Requirements, one walk section per requirement or group, Tests, Release, Recommendation and Record.
 
-1. **Checks.** One `table` view per check, titled with its question. Use the columns Step and Content. Follow [the check format](../review-desk/SKILL.md#discuss-each-check) for row order. Keep all hints, the assessment and the supporting rows visible together. Open with the recommended action and its reason when a risk remains unresolved. An optional `decisions` view for a judgment call comes last, with a `leavesOut` that says a pick is not evidence or approval.
-2. **Review record.** One `table` view with the columns Claim, Implementation, Evidence, Expected, Observed and Status, and Status as the `stateColumn`. Give the item-qualified example ID in Claim and the revision and environment in Evidence. Status text carries the meaning without color. When `full-review` covers the head, scope and current requirements, link its ledger and add rows only for claims it lacks.
-3. **Next step.** One `list` view with each open check and its source.
+- **Overview.** A `table` view with the columns Aspect and Content: Scenario, Before, After, Success criteria, Scope and Evidence, in that order. Then a `structure` view that maps requirements to code areas and tests.
+- **Checks.** One `table` view per check, titled with its question, with the columns Step and Content. Follow [the check format](../review-desk/SKILL.md#discuss-each-check) for row order. Keep all hints, the assessment and the supporting rows visible together. Requirement challenges and design examinations use the same columns.
+- **Walk diagrams.** A `sequence` or `structure` view for the execution flow, beside the checks it explains.
+- **Tests.** A `table` view of tests with a judgment column as the `stateColumn`.
+- **Release.** One `table` view with the columns Stage, Owner, Deployment, Failure, Monitoring, Recovery and Rollback, and one row each for merge, Preview and general availability.
+- **Recommendation.** A `table` view with the columns Category, Item, Evidence and What changes it, and Category as the `stateColumn`. Then a `list` view with the next check and its source.
+- **Record.** A `table` view with the columns Claim, Group, Depth, Implementation, Evidence, Expected, Observed and Status, and Status as the `stateColumn`. Then a `table` view of changed paths with the columns Path, Change, Role and Covered in, and Change as the `stateColumn`.
 
-Link reference views in the handoff. Do not add branch-guide sections to a review desk page.
+Give each view `facets` for its requirement and, where it has one, its depth. Status and category text carry their meaning without color. Use no `decisions` view: the tracker records the reviewer's decisions. Link reference views in the handoff. Do not add branch-guide sections to a review desk page.
 
 [Read before changing a rule](references/grounding.md).

@@ -59,6 +59,7 @@ function check(data) {
     need(v, at, [['question', isStr, 'a string']]);
     textList(v.leavesOut, at, 'leavesOut');
     textList(v.notVerified, at, 'notVerified');
+    if (v.facets != null && (typeof v.facets !== 'object' || Array.isArray(v.facets) || !Object.keys(v.facets).every((k) => k.trim() !== '') || !Object.values(v.facets).every(isStr))) fail(at, '"facets" must map each filter name to one string value.');
     const unique = (items, key, label) => {
       const seen = new Set();
       items.forEach((it, i) => {
@@ -117,6 +118,7 @@ function check(data) {
       asList(v.rows).forEach((r, i) => {
         if (!Array.isArray(r) || r.length !== width || !r.every((c) => typeof c === 'string' || typeof c === 'number')) fail(at, `row ${i + 1} must be a list of ${width} strings, one per column.`);
       });
+      if (v.keepTogether != null && typeof v.keepTogether !== 'boolean') fail(at, '"keepTogether" must be a boolean.');
       if (v.stateColumn != null && !(isInt(v.stateColumn) && v.stateColumn >= 0 && v.stateColumn < width)) fail(at, `"stateColumn" must be a column index from 0 to ${width - 1}.`);
     } else if (v.kind === 'decisions') {
       const choices = asList(v.choices);
@@ -224,6 +226,8 @@ const mdTable = (head, rows) => [`| ${head.map(cell).join(' | ')} |`, `|${head.m
 
 function guideView(v) {
   const md = [`### ${cell(v.question)}`, ''];
+  const facets = Object.entries(v.facets || {});
+  if (facets.length) md.push(facets.map(([k, x]) => `${k}: ${x}`).join(' · '), '');
   if (v.mermaid) md.push('```mermaid', v.mermaidSource || v.mermaid, '```', '', `Legend: ${v.legend}`, '');
   const byId = (items, id) => items.find((x) => x.id === id);
   if (v.kind === 'structure') {

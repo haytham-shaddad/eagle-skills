@@ -94,6 +94,7 @@
   picker.value=preference
   picker.onchange=()=>{
    apply(picker.value)
+   if(picker.hasAttribute('data-temporary'))return
    try{
     if(preference!=='system')localStorage.setItem(key,picker.value)
     else localStorage.removeItem(key)

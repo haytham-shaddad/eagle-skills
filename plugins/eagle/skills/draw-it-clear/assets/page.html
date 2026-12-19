@@ -18,7 +18,8 @@ body {
   font: 15px/1.55 var(--font-body);
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-.page { max-width: 68rem; margin: 0 auto; padding-block: 28px 64px; display: grid; gap: 28px; }
+.shell { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 28px; max-width: 88rem; margin: 0 auto; }
+.page { min-width: 0; max-width: 68rem; padding-block: 28px 64px; display: grid; gap: 28px; align-content: start; }
 .views { display: grid; gap: 36px; min-width: 0; }
 h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.2; }
 h1 { font-size: 1.9rem; font-weight: 600; }
@@ -34,20 +35,44 @@ code, pre, .mono { font-family: var(--font-mono); font-size: 0.86em; }
 .titleblock .scope { color: var(--muted); grid-column: 1 / -1; }
 [data-theme-picker] { margin-top: 6px; border: 1px solid var(--node-line); background: var(--surface); color: var(--ink); padding: 4px; border-radius: 5px; }
 .sheetcount { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); text-align: right; }
-.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1.5px solid var(--ink); }
-.tabs [role="tab"] { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--muted); background: var(--paper); border: 1px solid var(--rule); border-bottom: 0; border-radius: 3px 3px 0 0; padding: 6px 14px; margin-bottom: -1.5px; }
-.tabs [role="tab"][aria-selected="true"] { color: var(--ink); background: var(--surface); border-color: var(--ink); border-bottom: 1.5px solid var(--surface); }
-.tabs.view-tabs { border-bottom-width: 1px; border-bottom-color: var(--rule); }
-.tabs.view-tabs [role="tab"] { font-family: var(--font-body); font-weight: 500; font-size: 0.86rem; max-width: 26rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: -1px; }
-.tabs.view-tabs [role="tab"][aria-selected="true"] { border-color: var(--rule); border-bottom: 1px solid var(--surface); }
+.rail { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 28px 12px 28px 0; border-right: 1px solid var(--rule); display: grid; gap: 2px; align-content: start; }
+.rail .menu { display: none; justify-self: start; min-width: 36px; min-height: 36px; }
+.rail-title { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; margin-bottom: 6px; overflow-wrap: anywhere; }
+.rail-section { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 14px 0 4px; }
+.rail button.entry { display: flex; gap: 8px; width: 100%; text-align: left; border: 0; background: none; padding: 5px 8px; border-radius: 3px; font-size: 0.88rem; line-height: 1.35; }
+.rail button.entry:hover:not(:disabled) { background: var(--accent-soft); }
+.rail button.entry[aria-current="page"] { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); font-weight: 500; }
+.rail .num { font-family: var(--font-mono); color: var(--muted); min-width: 2ch; text-align: right; flex: none; }
+.rail .label { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.findbar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.findbar input, .findbar select { font: inherit; font-size: 0.9rem; padding: 5px 8px; border: 1px solid var(--node-line); background: var(--surface); color: var(--ink); border-radius: 3px; min-width: 0; max-width: 100%; }
+.findbar input { flex: 1 1 14rem; }
+.results { display: grid; gap: 14px; }
+.results .result { background: var(--surface); border: 1px solid var(--rule); padding: 12px 14px; display: grid; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.results ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; }
+@media (max-width: 859px) {
+  body { padding-left: max(6px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); }
+  .shell { grid-template-columns: 2.75rem minmax(0, 1fr); gap: 10px; }
+  .rail { min-width: 0; grid-template-columns: minmax(0, 1fr); padding: 12px 4px 12px 0; }
+  .rail .menu { display: inline-block; min-width: 0; width: 100%; padding: 2px; }
+  .rail-title, .rail-section, .rail .label { display: none; }
+  .rail button.entry { padding: 6px 4px; justify-content: center; }
+  .page { padding-block: 12px 48px; gap: 20px; }
+  html.rail-open .rail { position: fixed; inset: 0 auto 0 0; z-index: 50; width: min(85vw, 20rem); max-height: none; padding: 12px; background: var(--surface); box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.35); }
+  html.rail-open .rail-title, html.rail-open .rail-section { display: block; }
+  html.rail-open .rail .label { display: -webkit-box; }
+  html.rail-open .rail button.entry { justify-content: flex-start; padding: 6px 8px; }
+}
 .pager { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--rule); padding-top: 12px; }
 .pager button { max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pager .next { margin-inline-start: auto; }
 .eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 
-section.part { display: grid; gap: 18px; scroll-margin-top: 16px; }
+section.part { display: grid; gap: 18px; scroll-margin-top: 10px; }
 section.part > header { display: grid; gap: 6px; border-bottom: 1.5px solid var(--ink); padding-bottom: 8px; }
-article.view { background: var(--surface); border: 1px solid var(--rule); padding: 18px; display: grid; gap: 16px; scroll-margin-top: 16px; min-width: 0; }
+article.view { background: var(--surface); border: 1px solid var(--rule); padding: 18px; display: grid; gap: 16px; scroll-margin-top: 10px; min-width: 0; }
+article.view, .views, section.part, .page, .results { grid-template-columns: minmax(0, 1fr); }
+article.view > * { min-width: 0; overflow-wrap: break-word; }
 article.view > header { display: grid; gap: 4px; }
 article.view h3:focus { outline: none; }
 article.view h3:focus-visible { outline: 2px solid var(--accent); }
@@ -59,7 +84,14 @@ article.view h3:focus-visible { outline: 2px solid var(--accent); }
 .stage.stacked .panel { position: sticky; bottom: 8px; max-height: 45vh; overflow-y: auto; background: var(--surface); }
 .diagram { overflow-x: auto; border: 1px solid var(--rule); background: var(--surface); padding: 12px; min-height: 120px; }
 .diagram svg { display: block; margin: 0 auto; max-width: none; height: auto; }
-.diagram .fallback { display: grid; gap: 8px; }
+.diagram .fallback { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+.map-edge { display: grid; grid-template-columns: 1fr 1fr 1fr; text-align: center; align-items: center; gap: 6px; overflow-wrap: anywhere; }
+.map-edge strong { padding: 6px; background: var(--accent-soft); border: 1px solid var(--rule); }
+@media (max-width: 600px) {
+  .findbar { position: static; }
+  article.view { padding: 12px; }
+  .map-edge { grid-template-columns: 1fr; }
+}
 .diagram .fallback pre { margin: 0; white-space: pre; overflow-x: auto; }
 .figure { display: grid; gap: 8px; min-width: 0; align-content: start; }
 .toolbar { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
@@ -122,7 +154,7 @@ ol.steps li { padding: 4px 8px; cursor: pointer; }
 ol.steps li[aria-current="step"] { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); font-weight: 500; }
 ol.steps li[aria-current="step"]::after { content: "  current step"; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
 
-.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 12px 24px; }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 12px 24px; }
 .notes h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-family: var(--font-mono); font-weight: 500; margin-bottom: 4px; }
 .notes ul { margin: 0; padding-left: 1.1rem; }
 details.source { border-top: 1px dashed var(--rule); padding-top: 10px; }
@@ -156,15 +188,29 @@ legend { font-weight: 600; padding: 0 4px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 </style>
 
-<div class="page">
-  <header class="titleblock">
-    <div><div class="eyebrow">View guide</div><h1 id="page-title"></h1></div>
-    <div class="sheetcount"><div id="page-count"></div>
-      <select aria-label="Color theme" data-theme-picker><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+<div class="shell">
+  <nav class="rail" id="page-rail" aria-label="Views">
+    <button type="button" class="menu" id="rail-toggle" aria-expanded="false" aria-label="Show view names">☰</button>
+    <div class="rail-title" id="rail-title"></div>
+    <div id="rail-entries"></div>
+  </nav>
+  <div class="page">
+    <header class="titleblock">
+      <div><div class="eyebrow">View guide</div><h1 id="page-title"></h1></div>
+      <div class="sheetcount"><div id="page-count"></div>
+        <select aria-label="Color theme" data-theme-picker data-temporary><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      </div>
+      <p class="scope" id="page-scope" hidden></p>
+    </header>
+    <div class="findbar" role="search">
+      <input id="page-find" type="search" autocomplete="off" aria-label="Search all views" placeholder="Search all views">
+      <span id="page-filters" class="filter"></span>
+      <button type="button" id="page-reset">Reset</button>
+      <span id="page-found" class="hint" aria-live="polite"></span>
     </div>
-    <p class="scope" id="page-scope" hidden></p>
-  </header>
-  <main id="page-views" class="views"></main>
+    <section id="page-results" class="results" aria-label="Search results" hidden></section>
+    <main id="page-views" class="views"></main>
+  </div>
 </div>
 
 <script type="application/json" id="page-data">/*PAGE_DATA*/</script>
@@ -193,10 +239,13 @@ legend { font-weight: 600; padding: 0 4px; }
   const mark = (state) => h('span', { class: 'mark', 'data-state': state, text: state });
   const sourceText = (s, cls = 'mono') => (s ? h('span', { class: cls, text: s }) : h('span', { class: 'hint', text: 'No source' }));
 
-  const FILE_REF = /(?<![\w./\\:-])((?:[\w.-]+[/\\])*[\w-][\w.-]*\.(?:cs|csx|razor|cshtml|vb|fs|fsx|ts|tsx|js|jsx|mjs|cjs|vue|svelte|json|jsonc|md|mdx|yml|yaml|xml|xaml|axaml|csproj|fsproj|vbproj|props|targets|sln|slnx|config|resx|html|htm|css|scss|less|sql|py|go|rs|java|kt|kts|swift|c|h|cpp|hpp|rb|php|sh|ps1|psm1|bat|cmd|toml|ini|txt|proto|graphql|tf|bicep))(?::(\d+(?:-\d+)?))?(?![\w-])|(?<=^|[\s(,]):(\d+(?:-\d+)?)(?![\w-])/g;
+  const FILE_REF = /(?<![\w./\\:-])((?:[\w.-]+[/\\])*[\w-][\w.-]*\.(?:cs|csx|razor|cshtml|vb|fs|fsx|ts|tsx|js|jsx|mjs|cjs|vue|svelte|json|jsonc|md|mdx|yml|yaml|xml|xaml|axaml|csproj|fsproj|vbproj|props|targets|sln|slnx|config|resx|html|htm|css|pcss|postcss|scss|sass|less|sql|py|go|rs|java|kt|kts|swift|c|h|cpp|hpp|rb|php|sh|ps1|psm1|bat|cmd|toml|ini|txt|proto|graphql|tf|bicep))(?::(\d+(?:-\d+)?))?(?!\.?[\w-])|(?<=^|[\s(,]):(\d+(?:-\d+)?)(?![\w-])/g;
   const ITEM_REF = /(?:(?<![\w/#])#|(?<=\b(?:PBI|Feature|Item|Task|Bug|Story|Epic)\s))([1-9]\d*)\b/i;
-  const REFERENCES = new RegExp(FILE_REF.source + '|' + ITEM_REF.source, 'gi');
-  const NO_REFS = 'a, .source-ref, svg, pre, code, button, script, style, textarea, select, option, label, .diagram, .eyebrow, .tabs, .pager';
+  const mapped = Object.keys(data.fileLinks || {}).filter((key) => /:\d+$/.test(key))
+    .sort((a, b) => b.length - a.length).map((key) => key.replace(/[.*+?^{}$()|[\]\\]/g, '\\$&'));
+  const exact = mapped.length ? '(?<![\\w./\\\\:-])(' + mapped.join('|') + ')(-\\d+)?(?![\\w-])|' : '';
+  const REFERENCES = new RegExp(exact + FILE_REF.source + '|' + ITEM_REF.source, 'gi');
+  const NO_REFS = 'a, .source-ref, svg, pre, code, button, script, style, textarea, select, option, label, .diagram, .eyebrow, .rail, .findbar, .pager';
   function webLink(label, href) {
     if (typeof href !== 'string' || !/^https:\/\//i.test(href)) return null;
     try {
@@ -243,9 +292,16 @@ legend { font-weight: 600; padding: 0 4px; }
     let at = 0;
     let last = null;
     for (const m of text.matchAll(REFERENCES)) {
-      const [whole, path, lines, lone, item] = m;
+      const whole = m[0];
+      const [key, end] = mapped.length ? m.slice(1, 3) : [];
+      const [path, lines, lone, item] = m.slice(mapped.length ? 3 : 1);
       let ref;
-      if (item) {
+      if (key) {
+        const split = key.lastIndexOf(':');
+        last = key.slice(0, split);
+        const range = key.slice(split + 1) + (end || '');
+        ref = fileRef(last, range, last.split(/[/\\]/).pop() + ':' + range);
+      } else if (item) {
         if (/\b(?:PR|pull request)\s*$/i.test(text.slice(0, m.index))) continue;
         ref = webLink(whole, data.workItems?.[item]);
         if (!ref) continue;
@@ -253,6 +309,7 @@ legend { font-weight: 600; padding: 0 4px; }
         if (!last) continue;
         ref = fileRef(last, lone, ':' + lone);
       } else {
+        if (!lines && data.fileLinks && !Object.hasOwn(data.fileLinks, path)) continue;
         const name = path.split(/[/\\]/).pop();
         ref = fileRef(path, lines, lines ? name + ':' + lines : name);
         last = path;
@@ -306,41 +363,132 @@ legend { font-weight: 600; padding: 0 4px; }
   const controllers = new Map();
   const itemById = new Map();
   const sections = [];
-  let sectionTabs = null;
+  const items = [];
   let shown = null;
   let maximized = null;
 
-  function tabList(label, cls, entries, onPick) {
-    const tabs = entries.map((e, i) => h('button', { type: 'button', role: 'tab', id: e.id, 'aria-controls': e.controls, title: e.title, onclick: () => onPick(i) }, e.text));
-    const el = h('div', {
-      role: 'tablist', 'aria-label': label, class: `tabs ${cls}`,
-      onkeydown: (ev) => {
-        const i = tabs.indexOf(document.activeElement);
-        const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[ev.key];
-        if (i < 0 || j == null) return;
-        ev.preventDefault();
-        const k = (j + tabs.length) % tabs.length;
-        onPick(k);
-        tabs[k].focus();
-      },
-    }, tabs);
-    const set = (i) => tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
-    return { el, set };
+  const LAST_VIEW = 'eagle.view-guide.last';
+  const pageKey = () => `${location.pathname}|${data.title}`;
+  function remember(viewId) {
+    try { localStorage.setItem(LAST_VIEW, JSON.stringify({ page: pageKey(), view: viewId })); } catch {}
+  }
+  function recalled() {
+    try {
+      const last = JSON.parse(localStorage.getItem(LAST_VIEW));
+      return last?.page === pageKey() && itemById.has(last.view) ? last.view : null;
+    } catch { return null; }
+  }
+
+  function setRail(open) {
+    document.documentElement.classList.toggle('rail-open', open);
+    const toggle = document.getElementById('rail-toggle');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Hide view names' : 'Show view names');
   }
 
   function show(viewId, record = true) {
     const it = itemById.get(viewId);
     if (!it) return false;
     if (maximized) setMax(maximized, false);
+    clearFind();
     for (const sec of sections) sec.el.hidden = sec !== it.section;
-    sectionTabs?.set(it.section.index);
     for (const x of it.section.items) x.article.hidden = x !== it;
-    it.section.tabs?.set(it.section.items.indexOf(it));
+    for (const x of items) x.entry?.setAttribute('aria-current', x === it ? 'page' : 'false');
+    it.entry?.scrollIntoView({ block: 'nearest' });
     shown = it;
+    remember(viewId);
     // Not on load: the browser scrolls to a fragment that is in the address when loading ends.
     if (record) try { history.replaceState(null, '', `#v-${viewId}`); } catch { /* a sandboxed frame may refuse; the page still works */ }
     renderDiagrams([it]).catch(() => {});
     return true;
+  }
+
+  const words = (x) => (typeof x === 'string' || typeof x === 'number' ? [String(x)]
+    : Array.isArray(x) ? x.flatMap(words)
+    : x && typeof x === 'object' ? Object.entries(x).filter(([k]) => !['id', 'kind', 'mermaid', 'mermaidSource', 'mid', 'detail', 'stateColumn'].includes(k)).flatMap(([, y]) => words(y))
+    : []);
+  let filterSelects = [];
+
+  function clearFind() {
+    const results = document.getElementById('page-results');
+    document.getElementById('page-find').value = '';
+    filterSelects.forEach((s) => { s.value = ''; });
+    results.hidden = true;
+    results.replaceChildren();
+    document.getElementById('page-found').textContent = '';
+    document.getElementById('page-views').hidden = false;
+  }
+
+  function find() {
+    const input = document.getElementById('page-find');
+    const results = document.getElementById('page-results');
+    const main = document.getElementById('page-views');
+    const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean).map((t) => t.replace(/^#/, '')).filter(Boolean);
+    const picks = filterSelects.filter((s) => s.value);
+    if (!terms.length && !picks.length) { clearFind(); return; }
+    const match = (text) => { const t = text.toLowerCase(); return terms.every((x) => t.includes(x)); };
+    const facetPicks = picks.filter((s) => s.dataset.kind === 'facet');
+    const statePicks = picks.filter((s) => s.dataset.kind === 'state');
+    const stateOf = (v, r) => (v.stateColumn != null ? { name: v.columns[v.stateColumn], value: String(r[v.stateColumn]) } : null);
+    const found = [];
+    let count = 0;
+    const addIntro = (title, text, target, view) => {
+      if (picks.length || !match([title, text].join(' '))) return;
+      count++;
+      found.push(h('div', { class: 'result' },
+        h('button', { type: 'button', class: 'link', text: title, onclick: () => {
+          show(view.v.id);
+          target.scrollIntoView({ block: 'start' });
+        } }), h('p', { text })));
+    };
+    addIntro(data.title, data.scope, document.getElementById('page-title'), items[0]);
+    for (const sec of sections) {
+      addIntro(sec.title, data.sections[sec.index].text, sec.el, sec.items[0]);
+    }
+    for (const it of items) {
+      const v = it.v;
+      const col = (name) => (v.kind === 'table' ? v.columns.indexOf(name) : -1);
+      const rowFacets = facetPicks.filter((s) => col(s.dataset.name) >= 0);
+      if (!facetPicks.filter((s) => col(s.dataset.name) < 0).every((s) => v.facets?.[s.dataset.name] === s.value)) continue;
+      const rows = v.kind === 'table' && !v.keepTogether && (terms.length || statePicks.length || rowFacets.length)
+        ? v.rows.map((r, i) => ({ r, i })).filter(({ r }) => statePicks.every((s) => { const st = stateOf(v, r); return st && st.name === s.dataset.name && st.value === s.value; })
+          && rowFacets.every((s) => String(r[col(s.dataset.name)]) === s.value) && match(r.join(' ')))
+        : [];
+      const viewHit = !statePicks.length && !rowFacets.length && match(`${it.section.title} ${words(v).join(' ')}`);
+      if (!rows.length && !viewHit) continue;
+      count += rows.length || 1;
+      found.push(h('div', { class: 'result' },
+        h('div', null, h('button', { type: 'button', class: 'link', text: `${it.number}. ${v.question}`, onclick: () => goTo(v.id) }), h('span', { class: 'hint', text: ` · ${it.section.title}` })),
+        rows.length ? h('ul', null, rows.map(({ r, i }) => h('li', null,
+          v.stateColumn != null ? [mark(String(r[v.stateColumn])), ' '] : null,
+          h('span', { text: r.filter((_, k) => k !== v.stateColumn).join(' · ') }), ' ',
+          h('button', { type: 'button', class: 'link', text: 'Show row', onclick: () => goTo(v.id, (c) => c?.showRow?.(i)) })))) : null));
+    }
+    if (maximized) setMax(maximized, false);
+    results.replaceChildren(h('h2', { text: `${count} ${count === 1 ? 'match' : 'matches'}` }),
+      ...(found.length ? found : [h('p', { class: 'hint', text: 'Nothing matches. Change the search or reset the filters.' })]));
+    document.getElementById('page-found').textContent = `${count} ${count === 1 ? 'match' : 'matches'}`;
+    results.hidden = false;
+    main.hidden = true;
+  }
+
+  function buildFinder() {
+    const options = new Map();
+    const add = (kind, name, value) => {
+      const key = `${kind}:${name}`;
+      if (!options.has(key)) options.set(key, { kind, name, values: new Set() });
+      options.get(key).values.add(String(value));
+    };
+    for (const it of items) {
+      const v = it.v;
+      if (v.kind === 'table' && v.stateColumn != null) v.rows.forEach((r) => add('state', v.columns[v.stateColumn], r[v.stateColumn]));
+      for (const [name, value] of Object.entries(v.facets || {})) add('facet', name, value);
+    }
+    filterSelects = [...options.values()].map((o) => h('select', { 'aria-label': o.name, 'data-kind': o.kind, 'data-name': o.name, onchange: find },
+      h('option', { value: '', text: `${o.name}: all` }), [...o.values].sort().map((x) => h('option', { value: x, text: x }))));
+    document.getElementById('page-filters').append(...filterSelects);
+    document.getElementById('page-find').addEventListener('input', find);
+    document.getElementById('page-reset').addEventListener('click', () => { if (shown) show(shown.v.id); });
   }
 
   function goTo(viewId, then) {
@@ -558,7 +706,8 @@ legend { font-weight: 600; padding: 0 4px; }
   function tableView(v) {
     const rows = v.rows.map((r) => h('tr', { 'data-find': r.join(' ').toLowerCase() }, r.map((c, i) => td(i === v.stateColumn ? mark(String(c)) : String(c)))));
     const parts = [];
-    if (v.rows.length > 8) {
+    let clear = () => {};
+    if (!v.keepTogether && v.rows.length > 8) {
       const id = `filter-${v.id}`;
       const count = h('span', { class: 'hint', 'aria-live': 'polite' });
       const input = h('input', { id, type: 'search', autocomplete: 'off' });
@@ -570,10 +719,18 @@ legend { font-weight: 600; padding: 0 4px; }
       };
       input.addEventListener('input', run);
       run();
+      clear = () => { input.value = ''; run(); };
       parts.push(h('div', { class: 'filter' }, h('label', { for: id, text: 'Filter rows' }), input, count));
     }
     parts.push(table(null, v.columns, rows, []));
-    return { facts: parts };
+    const showRow = (i) => {
+      const tr = rows[i];
+      if (!tr) return;
+      if (tr.hidden) clear();
+      rows.forEach((r) => r.classList.toggle('is-current', r === tr));
+      tr.scrollIntoView({ block: 'center' });
+    };
+    return { facts: parts, showRow };
   }
 
   function decisionsView(v) {
@@ -634,7 +791,7 @@ legend { font-weight: 600; padding: 0 4px; }
       src ? h('details', { class: 'source' }, h('summary', { text: 'Mermaid source' }), h('div', { class: 'row' }, copyButton(() => src, pre, 'Copy source')), pre) : null);
     if (ctrl.apply) ctrl.apply();
     controllers.set(v.id, ctrl);
-    const it = { article, diagram, stage, maxBtn, ctrl, v, drawn: false };
+    const it = { article, diagram, stage, maxBtn, ctrl, v, number: index, drawn: false };
     maxBtn?.addEventListener('click', () => setMax(it, maximized !== it));
     return it;
   }
@@ -642,7 +799,16 @@ legend { font-weight: 600; padding: 0 4px; }
   function showFallback(it, message) {
     if (maximized === it) setMax(it, false);
     it.maxBtn.hidden = true;
-    it.diagram.replaceChildren(h('div', { class: 'fallback' }, h('p', { class: 'hint', text: message }), h('pre', null, h('code', { text: it.v.mermaid }))));
+    const source = h('pre', null, h('code', { text: it.v.mermaid }));
+    const v = it.v;
+    const nodes = new Map((v.nodes || v.actors || []).map((n) => [n.id, n.n ? named(n) : n.label]));
+    const edges = v.links || v.steps || [];
+    const map = nodes.size ? edges.map((edge) => h('div', { class: 'map-edge' },
+      h('strong', { text: nodes.get(edge.from) }),
+      h('span', { text: edge.label + (edge.stated === false || !edge.source ? ' (not stated)' : '') + ' →' }),
+      h('strong', { text: nodes.get(edge.to) }))) : [];
+    it.diagram.replaceChildren(h('div', { class: 'fallback' }, h('p', { class: 'hint', text: message }),
+      map, map.length ? h('details', null, h('summary', { text: 'Mermaid source' }), source) : source));
   }
 
   // Mermaid sets width 100%, which shrinks a wide diagram until its labels cannot be read. Keep at least 80% of
@@ -674,7 +840,7 @@ legend { font-weight: 600; padding: 0 4px; }
     const drawn = items.filter((it) => it.diagram && !it.drawn);
     if (!drawn.length) return;
     if (!window.mermaid) {
-      drawn.forEach((it) => { it.drawn = true; showFallback(it, 'The diagram library did not load, so this view shows its Mermaid source. The tables state the same facts.'); });
+      drawn.forEach((it) => { it.drawn = true; showFallback(it, 'The diagram library did not load, so the tables and Mermaid source are available here.'); });
       return;
     }
     // Mermaid sizes each box from measured text, so the font must be loaded first or labels are clipped.
@@ -736,28 +902,35 @@ legend { font-weight: 600; padding: 0 4px; }
     const pageRoot = main.parentElement;
     new MutationObserver((records) => records.forEach((r) => r.addedNodes.forEach(linkRefs))).observe(pageRoot, { childList: true, subtree: true });
     linkRefs(pageRoot);
-    const items = [];
+    const rail = document.getElementById('rail-entries');
+    document.getElementById('rail-title').textContent = data.title;
     let index = 0;
     data.sections.forEach((s, si) => {
       const sid = `s-${si + 1}`;
-      const section = { index: si, items: [], tabs: null, el: null };
-      s.views.forEach((v) => { const it = renderView(v, ++index, total); it.section = section; section.items.push(it); items.push(it); itemById.set(v.id, it); });
-      if (section.items.length > 1) {
-        section.tabs = tabList(`Views in ${s.title}`, 'view-tabs',
-          section.items.map((it, i) => ({ id: `t-${it.v.id}`, controls: `v-${it.v.id}`, title: it.v.question, text: `${i + 1}. ${it.v.question}` })),
-          (i) => show(section.items[i].v.id));
-        section.items.forEach((it) => { it.article.setAttribute('role', 'tabpanel'); it.article.setAttribute('aria-labelledby', `t-${it.v.id}`); });
-      }
+      const section = { index: si, title: s.title, items: [], el: null };
+      rail.append(h('div', { class: 'rail-section', text: s.title }));
+      s.views.forEach((v) => {
+        const it = renderView(v, ++index, total);
+        it.section = section;
+        it.entry = h('button', { type: 'button', class: 'entry', title: v.question, 'aria-current': 'false', onclick: () => { setRail(false); goTo(v.id); } },
+          h('span', { class: 'num', text: String(index) }), h('span', { class: 'label', text: v.question }));
+        rail.append(it.entry);
+        section.items.push(it);
+        items.push(it);
+        itemById.set(v.id, it);
+      });
       section.el = h('section', { class: 'part', id: sid, 'aria-labelledby': `${sid}-h` },
         h('header', null, h('div', { class: 'eyebrow', text: `Section ${si + 1} of ${data.sections.length}` }), h('h2', { id: `${sid}-h`, text: s.title }), s.text ? h('p', { text: s.text }) : null),
-        section.tabs?.el, section.items.map((it) => it.article));
+        section.items.map((it) => it.article));
       sections.push(section);
     });
-    if (sections.length > 1) {
-      sectionTabs = tabList('Sections', 'section-tabs', data.sections.map((s, si) => ({ id: `st-${si + 1}`, controls: `s-${si + 1}`, text: s.title })), (i) => show(sections[i].items[0].v.id));
-      sections.forEach((sec, si) => { sec.el.setAttribute('role', 'tabpanel'); sec.el.setAttribute('aria-labelledby', `st-${si + 1}`); });
-      main.append(sectionTabs.el);
-    }
+    document.getElementById('rail-toggle').addEventListener('click', () => setRail(!document.documentElement.classList.contains('rail-open')));
+    document.addEventListener('click', (e) => { if (document.documentElement.classList.contains('rail-open') && !e.target.closest('.rail')) setRail(false); });
+    buildFinder();
+    const bar = document.querySelector('.findbar');
+    if (window.ResizeObserver) new ResizeObserver(() => {
+      document.documentElement.style.scrollPaddingTop = getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight + 'px' : '0px';
+    }).observe(bar);
     if (items.length > 1) items.forEach((it, i) => {
       const prev = items[i - 1];
       const next = items[i + 1];
@@ -767,10 +940,14 @@ legend { font-weight: 600; padding: 0 4px; }
     });
     main.append(...sections.map((sec) => sec.el));
     const fromHash = viewFromHash();
-    show(fromHash || items[0].v.id, false);
+    show(fromHash || recalled() || items[0].v.id, false);
     if (fromHash) document.getElementById(`v-${fromHash}`).scrollIntoView({ block: 'start' });
     addEventListener('hashchange', () => { const id = viewFromHash(); if (id && id !== shown?.v.id) goTo(id); });
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && maximized) setMax(maximized, false); });
+    addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (maximized) setMax(maximized, false);
+      else if (document.documentElement.classList.contains('rail-open')) { setRail(false); document.getElementById('rail-toggle').focus(); }
+    });
     addEventListener('resize', () => { if (shown?.drawn) refit(shown); });
     const rerender = () => { items.forEach((it) => { it.drawn = false; }); renderDiagrams([shown]).catch(() => {}); };
     new MutationObserver(rerender).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

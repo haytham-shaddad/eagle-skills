@@ -23,8 +23,9 @@ The command writes `DIR/index.html` and `DIR/guide.md`. With `--artifact`, `inde
 ```
 
 - `title` is the page's name, in two to four words.
-- Each section is a tab of the page. A section with more than one view shows one view at a time, with a tab for each view. A page with one section shows no section tabs.
+- Each section is a group in the page's sidebar, with one entry for each of its views. The page shows one view at a time. Previous and Next follow the sidebar order.
 - The page's address for a section is `#s-` followed by the section's number, counted from 1. That address opens the section's first view.
+- Without an address, the page opens the last view shown on that page, or else the first view. It keeps only that view in one browser storage key.
 - `scope` is optional. A branch guide gives the target branch and the head commit.
 - A single view is one section with one view.
 
@@ -37,6 +38,11 @@ The command writes `DIR/index.html` and `DIR/guide.md`. With `--artifact`, `inde
 | `question` | Yes | The one question the view answers. |
 | `leavesOut` | No | What the view leaves out: one string or a list of strings. |
 | `notVerified` | No | Facts the view shows that no source states. The command adds each link, step, and transition that has `"stated": false` or no `source`. |
+| `facets` | No | Filter values for the whole view, such as `{ "Requirement": "Item 31", "Depth": "Deep" }`. Each name becomes a filter in the page, and `guide.md` prints the values under the view's heading. |
+
+## Search and filters
+
+The search box searches the title, scope, section introductions, view questions, text and table rows for all terms, and lists matching views and rows. A leading `#` is ignored, so `#31` finds `Item 31`. The page adds one filter for each `facets` name, and one for each distinct column name used as a `stateColumn`, such as Status. A state filter selects table rows. A facet filter selects table rows when the table has a column of that name, and whole views otherwise. Give a record table a column such as Depth when its rows differ. Filters combine, so Status Verified with Depth Brief lists only rows that match both. Reset clears the search and the filters.
 
 A `source` is `path:line`, a path, or the name of a document. Give one for each link, step, and transition. Leave it out when you have none, and the command lists the item as not verified.
 
@@ -47,7 +53,7 @@ Include these top-level maps by default for PRs. They are optional for other pag
 - `workItems` maps a decimal ID such as `"13420"` to its tracker URL. Use `#13420`, `PBI 13420`, `Feature 13420` `Item 13420`, `Task 13420`, `Bug 13420`, `Story 13420` or `Epic 13420`. Keep example IDs outside the link. A PR number stays plain.
 - `fileLinks` maps a repository-relative path such as `"src/Chat/ChatController.cs:40"` to the source at the reviewed revision. Use forward slashes and the first line for a range. For a reference without a line, use the path alone.
 
-The HTML page links mapped references in prose, sources, tables and detail panels. Use the table or panel for references attached to interactive diagram nodes. Keep code samples and navigation controls free of nested links. The copy icon beside a file copies the original path and optional line for the editor even without a URL.
+The page recognizes a file by its last extension, so `src/Shared/Nav.razor.pcss:12` is one reference with the full path. The HTML page links mapped references in prose, sources, tables, detail panels and search results. Use the table or panel for references attached to interactive diagram nodes. Keep code samples and navigation controls free of nested links. The copy icon beside a file copies the original path and optional line for the editor even without a URL.
 
 A lone line, such as `:52` after a space, `(`, or `,`, is a line of the last file named before it in the same string, as in `ChatController.cs: Create (:40), Send (:52)`. Name the file in each string that gives a line. A string such as `Error paths (:386, :398)` names no file, so its lines stay text.
 
@@ -125,7 +131,7 @@ Facts with no arrows: a feature map, a slice table, settings, a naming matrix, o
   "stateColumn": 1 }
 ```
 
-`stateColumn` is optional. It is the index, from 0, of a column that holds a state, and the page draws that column as a mark.
+`stateColumn` is optional. It is the index, from 0, of a column that holds a state. The page draws that column as a mark and adds a filter named after the column.
 
 ## `decisions`
 
@@ -154,3 +160,7 @@ An ordered or plain list, such as the order to read files in.
 { "id": "read-order", "kind": "list", "question": "In which order do I read the change?",
   "ordered": true, "items": ["Domain entities", "Application services"] }
 ```
+
+## Related table rows
+
+Set `keepTogether` to `true` when the rows form one discussion. Global search opens the entire view and the table has no row filter. Use ordinary tables for independently filterable evidence. A mapped `path:line` takes precedence over automatic filename detection, including paths with spaces or unfamiliar extensions.

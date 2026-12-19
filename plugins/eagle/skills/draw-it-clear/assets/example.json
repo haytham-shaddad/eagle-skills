@@ -36,7 +36,8 @@
             { "from": "guide", "to": "mermaid-host", "label": "Mermaid blocks", "source": "SKILL.md, step 4" }
           ],
           "leavesOut": ["The inside of build.mjs; open its detail view.", "Opening index.html as a local file."],
-          "notVerified": ["The state of each part is relative to the change that added the page build, not to a cited line."]
+          "notVerified": ["The state of each part is relative to the change that added the page build, not to a cited line."],
+          "facets": { "Level": "Overview" }
         },
         {
           "id": "build-inside",
