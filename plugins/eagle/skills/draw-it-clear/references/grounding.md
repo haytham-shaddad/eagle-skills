@@ -127,3 +127,7 @@ Source links, added 2026-11-30.
 ## Review checks, 2026-12-16
 
 The review traced the table format to `principle-decision-ownership`. A blind run of case 3 showed the dependent choice in the tree before the three numbered rows, with lettered options and picks.
+
+## Design Desk, 2026-12-19
+
+The owner requested one shared theme for both renderers. See the [decision and verification record](../../design-desk/references/grounding.md).

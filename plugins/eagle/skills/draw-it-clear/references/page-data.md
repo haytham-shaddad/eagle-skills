@@ -40,7 +40,14 @@ The command writes `DIR/index.html` and `DIR/guide.md`. With `--artifact`, `inde
 
 A `source` is `path:line`, a path, or the name of a document. Give one for each link, step, and transition. Leave it out when you have none, and the command lists the item as not verified.
 
-Write a path relative to the repository or solution root, with forward slashes. The page finds file references in all of its text: sources, table cells, list items, steps, and notes. A reference is a file name with a known source or document extension, with or without folders and a line, such as `ChatController.cs`, `src/Chat/ChatController.cs:40`, or `ChatController.cs:40-52`. The page shows the file name and line, and a click copies `path:line` as written, with the first line of a range. The reader pastes it into VS Code's Quick Open (Ctrl+P) or Rider's Go to File (Ctrl+Shift+N).
+## Reference links
+
+Include these top-level maps by default for PRs. They are optional for other pages. Use the project's actual HTTPS links. Omit secrets, credentials and unknown destinations.
+
+- `workItems` maps a decimal ID such as `"13420"` to its tracker URL. Use `#13420`, `PBI 13420`, `Feature 13420` `Item 13420`, `Task 13420`, `Bug 13420`, `Story 13420` or `Epic 13420`. Keep example IDs outside the link. A PR number stays plain.
+- `fileLinks` maps a repository-relative path such as `"src/Chat/ChatController.cs:40"` to the source at the reviewed revision. Use forward slashes and the first line for a range. For a reference without a line, use the path alone.
+
+The HTML page links mapped references in prose, sources, tables and detail panels. Use the table or panel for references attached to interactive diagram nodes. Keep code samples and navigation controls free of nested links. The copy icon beside a file copies the original path and optional line for the editor even without a URL.
 
 A lone line, such as `:52` after a space, `(`, or `,`, is a line of the last file named before it in the same string, as in `ChatController.cs: Create (:40), Send (:52)`. Name the file in each string that gives a line. A string such as `Error paths (:386, :398)` names no file, so its lines stay text.
 

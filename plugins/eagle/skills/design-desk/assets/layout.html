@@ -1,0 +1,294 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Design Desk</title>
+<!--THEME-->
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+body,button,code,pre{overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--control);border-radius:6px;padding:8px 13px;min-width:0;max-width:100%}
+button,select,summary,label.opt{cursor:pointer}
+button{font-weight:600}
+button:hover:enabled,.opt:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+button:disabled{opacity:.56;cursor:default}
+:focus-visible,.opt:has(:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.opt input:focus-visible{outline:none}
+.primary,.primary:hover:enabled{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.primary:hover:enabled{background:var(--accent-hover)}
+header,nav,.row,.between,footer,.brand,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{padding:12px 3%;background:#12213d;color:white}
+.brand{font-size:19px;font-weight:650;letter-spacing:-.5px}
+header small{color:#cdd9f7;border-left:1px solid #506180;padding-left:14px;margin-left:6px}
+header :focus-visible{outline-color:#ffbd73}
+header button{background:transparent;border-color:#6a7c9d;padding:6px 12px;font-size:13px}
+header button:last-child{background:#f7f9ff;color:#17253d}
+.grow{flex:1}
+.appearance{display:flex;position:relative;align-items:center}
+.appearance svg{position:absolute;left:9px;pointer-events:none}
+.appearance select{color-scheme:dark;background:#12213d;color:white;border-color:#6a7c9d;padding:5px 5px 5px 29px;font-size:13px}
+.appearance select:hover{border-color:white}
+@media(max-width:510px){
+.appearance select{width:34px;height:34px;padding:0;appearance:none;color:transparent}
+.appearance option{color:white;background:#12213d}
+header .brand svg{display:none}
+}
+@media(max-width:360px){header .brand{font-size:14px}header .grow{display:none}header{justify-content:space-between}}
+
+nav{padding:0 3%;background:var(--surface);border-bottom:1px solid var(--rule);gap:22px}
+nav button,.link{border:0;background:transparent;border-radius:0;padding:6px 0;color:var(--accent)}
+nav button{padding:13px 0 10px;color:var(--muted);border-bottom:3px solid transparent}
+nav [aria-current]{color:var(--accent);border-color:var(--accent)}
+main{max-width:1640px;margin:auto;padding:22px 3%}
+.grid,.split,.mapdetail{display:grid;grid-template-columns:230px minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.split,.mapdetail{grid-template-columns:1fr 1fr}
+section,aside,.panel{border:1px solid var(--rule);background:var(--surface);border-radius:10px;padding:20px;min-width:0}
+aside{padding:14px 0;overflow:hidden}
+aside .between,.line{margin:0 14px}
+.between{justify-content:space-between}
+.line{height:4px;background:var(--neutral);border-radius:4px;margin-block:12px}
+.line i{background:var(--st-new);display:block;height:100%}
+.side button{width:100%;display:block;text-align:left;border:none;border-left:3px solid transparent;border-radius:0;padding:11px 12px}
+.side button:focus-visible{outline-offset:-3px}
+.side [aria-current],.stage[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
+.side code{display:block;margin-top:4px;color:var(--muted);font-weight:400;font-size:12px}
+.side button .between{margin:0;gap:3px;font-size:13px}
+h1,h2,h3,p,pre{margin:0 0 12px}
+h1{font-size:clamp(21px,1.8vw,28px);letter-spacing:-.65px;line-height:1.18;margin-top:8px;text-wrap:balance}
+h2{font-size:18px;letter-spacing:-.3px}h3{font-size:15px;margin:16px 0 6px}
+p,small,footer,.muted{color:var(--muted)}
+small,footer,.muted,summary{font-size:13px}
+.tag,.word,.hint{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;line-height:18px;padding:1px 6px;background:var(--neutral);color:var(--neutral-ink)}
+.Open{background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule)}
+.Approved,.Pass{background:var(--st-new-bg);color:var(--st-new)}
+.Hold,.Mismatch,.warn{background:var(--st-changed-bg);color:var(--st-changed)}
+.Draft,.hint{background:var(--info-bg);color:var(--info)}
+.demo{padding:10px 12px;background:var(--example);border-left:3px solid #8aa2d1;font-size:13px}
+fieldset{padding:0;margin:12px 0;border:0;min-width:0}
+legend,label{font-size:13px;font-weight:600}
+.opt{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:10px;border:1px solid var(--control);border-radius:6px;margin-top:6px}
+.opt:has(:checked){border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+input[type=radio]{margin:0;accent-color:var(--accent);flex:none;width:16px;height:16px}
+code,pre,#stem{font:13px/1.55 Consolas,monospace}
+.opt code{font-weight:600;flex:1}
+textarea,.opt{scroll-margin-bottom:90px}textarea,#stem{display:block;width:100%;margin-top:4px;resize:vertical;padding:8px}
+.actions{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--rule);margin:14px -20px -20px;padding:12px 20px;border-radius:0 0 10px 10px;z-index:2}
+pre{white-space:pre-wrap;padding:12px;border-radius:6px;background:var(--code-bg);color:#edf3ff;margin-top:6px}
+del,ins{text-decoration:none;border-radius:3px;padding:1px 2px}
+del{background:#612f44;color:#ffdce3;text-decoration:line-through}
+ins{background:#13564f;color:#bdfce0}
+.flow{color:var(--muted);font-size:13px;margin-bottom:12px}
+details{margin-top:10px}summary{color:var(--accent);font-weight:600}
+details code{display:block;font-size:12px;padding-block:4px}
+hr{border:0;border-top:1px solid var(--rule);margin:16px 0}
+footer{margin-top:20px}
+#toast:not(:empty),#error:not([hidden]){padding:10px 14px;margin-bottom:12px;border-radius:6px;background:var(--st-new-bg);color:var(--st-new)}
+#toast:not(:empty){position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;box-shadow:0 3px 10px #12213d22}
+#error:not([hidden]){background:var(--st-removed-bg);color:var(--st-removed)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px;margin:16px 0}
+.stage{padding:12px;text-align:left;display:flex;flex-direction:column;gap:8px;align-items:flex-start;position:relative;border-top:3px solid var(--rule)}
+.stage:before{content:'';position:absolute;left:-12px;width:11px;height:2px;background:var(--control);top:22px}
+.stage:first-child:before{display:none}
+.stage code{font-size:12px;font-weight:500;flex:1}
+.stage strong{font-size:16px}
+.word{background:var(--info-bg);color:var(--info)}
+.tone1{background:var(--info-bg);color:var(--info)}.tag.warn{border:1px solid #ba7119}
+.tone2{background:var(--purple-bg);color:var(--purple)}
+.tone3{background:var(--st-new-bg);color:var(--st-new)}
+.stage .word{font-size:12px}
+.mapdetail{border-top:1px solid var(--rule);padding:18px 0}
+.mode{display:flex;gap:4px;background:var(--neutral);padding:4px;border-radius:8px;flex-wrap:wrap}
+.mode button{padding:6px 9px;border:0;background:transparent;font-size:13px}
+.mode [aria-pressed=true]{background:var(--surface);box-shadow:0 1px 4px var(--code-bg)22;color:var(--accent)}
+table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}
+td,th{padding:9px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;background:var(--paper)}
+td button.link{padding:0}
+.compact,.mobileEvidence{display:none}.tone4{color:var(--pink);background:var(--pink-bg)}.tone5{background:var(--cyan-bg);color:var(--cyan)}
+@media(max-width:1120px){
+.grid{grid-template-columns:1.2fr 1fr}.side{display:none}.compact{display:flex;grid-column:1/-1}.stages{grid-template-columns:repeat(3,1fr)}.stage:nth-child(4):before{display:none}nav small{display:none}
+}
+@media(max-width:760px){
+main{padding:12px 3%}header{gap:6px}.brand{font-size:16px;gap:5px}header small,nav .grow{display:none}header button{padding:6px;font-size:12px}
+.mobileEvidence{display:block}.desktopEvidence,td:not([data-label]):before{display:none}nav{gap:12px;flex-wrap:nowrap;overflow:auto}nav button{flex:none}nav button:focus-visible{outline-offset:-3px}nav button{font-size:13px;padding:8px 0 5px}
+.grid,.split,.mapdetail{grid-template-columns:1fr;gap:12px}section{padding:14px}
+.actions{margin:12px -14px -14px;padding:10px 14px;gap:7px;box-shadow:0 -4px 8px #12213d09}
+.actions button{font-size:13px;padding:8px}
+.opt{flex-wrap:wrap;gap:5px}.opt code{min-width:55%}
+.stages{grid-template-columns:repeat(2,1fr);gap:6px}.stage:before{display:none}.stage{padding:9px;gap:4px}
+table,tbody,tr,td{display:block}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+tr{padding:10px 0;border-top:1px solid var(--rule)}td{border:0;padding:3px 0}td:before{content:attr(data-label);display:inline-block;width:85px;color:var(--muted);font-size:12px}
+.compact select{max-width:68%}#toast:not(:empty){width:90%}
+}
+</style>
+<header><div class="brand"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path fill="#8aa9ff" d="M1 2h10v20H1z"/><path fill="white" d="M14 2h9v8h-9zm0 11h9v9h-9z"/></svg>Design Desk</div><small id="project"></small><span class="grow"></span>
+<label class="appearance">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8 2a6 6 0 0 1 0 12Z" fill="currentColor"/></svg>
+<select data-theme-picker aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</label>
+<button onclick="el('load').click()">Import</button><input hidden type="file" accept=".json" id="load"><button id="save" onclick="download('decisions.json',packet());markSaved()">Save session</button></header>
+<nav id="tabs" aria-label="Workspace"></nav>
+<main><div id="error" hidden><span role="alert" id="problem"></span> <button onclick="el('error').hidden=true;focusTitle()">Dismiss</button></div><div id="view"></div><footer>Snapshot <code id="base"></code><span class="grow"></span>Offline review. Save your session before reloading.</footer></main><div id="toast" role="status"></div>
+<script>
+/*DECISIONS*/
+const model=/*SNAPSHOT*/, E=model.entries,el=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+document.title='Design Desk · '+model.title
+el('project').textContent=model.title
+const generatorSpec=model.generator
+const family=E.find(e=>e.id===generatorSpec?.id)
+let decisions=Object.create(null),at=0,tab=0,timer,layer=1
+const names=['Decide','Vocabulary map',generatorSpec?.label||'Generate','Rules','Agent handoff']
+const pick=e=>decisions[e.id]?.choice||''
+const status=e=>state(e,decisions[e.id])
+const held=e=>status(e)==='Hold'
+const badge=t=>'<span class="tag '+esc(t)+'">'+esc(t)+'</span>'
+const approved=()=>E.filter(e=>status(e)==='Approved')
+const progress=()=>approved().length+' of '+E.length+' approved'
+const packet=(data=decisions)=>({version:1,hash:model.hash,head:model.head,decisions:data})
+const exportApproved=()=>packet(Object.fromEntries(approved().map(e=>[e.id,decisions[e.id]])))
+function say(s){clearTimeout(timer);el('toast').textContent=s;timer=setTimeout(()=>el('toast').textContent='',3200)}
+function problem(s){el('error').hidden=false;el('problem').textContent=s;el('error').querySelector('button').focus()}
+function download(name,data){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function focusTitle(){const h=document.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0)}
+function go(n){tab=n;render();focusTitle()}
+function openItem(i){at=i;go(0)}
+let saved='{}'
+function dirty(){return saved!==JSON.stringify(decisions)}
+function refreshSave(){el('save').textContent=dirty()?'Save session *':'Save session'}
+function markSaved(){saved=JSON.stringify(decisions);refreshSave()}
+window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=true}})
+function edit(e,changes){decisions[e.id]={choice:'',feedback:'',approved:false,...decisions[e.id],...changes};refreshSave()}
+function list(e){return [...new Set([e.pick,...e.options.map(o=>o.name),pick(e)].filter(Boolean))]}
+function choose(i){
+ const e=E[at],value=list(e)[i]
+ if(value!==pick(e))edit(e,{choice:value,approved:false})
+ update()
+ say(held(e)?'On hold. Check the reason below the options.':'Draft saved in this page.')
+}
+function accept(){
+ const e=E[at]
+ if(!pick(e)||held(e)||status(e)==='Approved')return
+ edit(e,{approved:true})
+ say('Approved '+pick(e)+'. Save session to keep it.')
+ const order=E.map((_,i)=>i),cursor=at
+ const next=order.slice(cursor+1).concat(order.slice(0,cursor)).find(i=>['Draft','Open'].includes(status(E[i])))
+ if(next===undefined){layer=2;go(1)}else openItem(next)
+}
+function resetItem(){
+ const e=E[at]
+ if(!confirm('Remove this choice and its note from the session?'))return
+ delete decisions[e.id];refreshSave();openItem(at)
+}
+function source(e,compact=false){
+ const refs=e.refs.map(s=>'<code>'+esc(s)+'</code>').join('')
+ return compact?'<b>Source evidence</b>'+refs:'<details open><summary>Source evidence ('+e.refs.length+')</summary>'+refs+'</details>'
+}
+function diff(e,x){
+ const line=(s,tag)=>{
+  const text=preview(e,s),needle=s
+  return '<pre>'+esc(text).replaceAll(esc(needle),()=>'<'+tag+'>'+esc(needle)+'</'+tag+'>')+'</pre>'
+ }
+ return '<b>Current</b>'+line(e.current,!pick(e)||x===e.current?'span':'del')+(x===e.current?'<p>Same as current code.</p>':'<b>'+(pick(e)?'Your choice':'Suggestion')+'</b>'+line(x,pick(e)?'ins':'span'))
+}
+function queue(){
+ const queueTitle='<b>Decisions</b><small>'+progress()+'</small>'
+ return `<aside class="side"><div class="between">${queueTitle}</div><div class="line"><i style="width:${100*approved().length/E.length}%"></i></div>
+ ${E.map((e,i)=>{return `<button ${i===at?'aria-current="step"':''} onclick="openItem(${i})"><span class="between">${esc(e.kind)} ${badge(status(e))}</span><code>${esc(e.current)}</code></button>`}).join('')}</aside>
+ <div class="compact between"><select aria-label="Decision" onchange="at=+this.value;render();document.querySelector('.compact select').focus()">${stages.map(([i],j)=>`<option value="${i}" ${at===i?'selected':''}>${j+1}. ${esc(E[i].kind)} · ${status(E[i])}</option>`).join('')}</select><small>${progress()}</small></div>`
+}
+function update(){
+ const e=E[at],s=status(e)
+ el('state').innerHTML=badge(s)
+ el('impact').innerHTML=diff(e,pick(e)||e.pick);el('compactPreview').innerHTML=el('impact').innerHTML
+ el('accept').disabled=!pick(e)||held(e)||s==='Approved'
+ el('accept').textContent=held(e)?'On hold':s==='Approved'?'Approved':'Approve choice'
+ el('reset').disabled=!decisions[e.id]
+ el('hold').hidden=!held(e)
+ el('noteHint').textContent=!pick(e)?'Pick an option to enable approval.':s==='Approved'?'Notes update the handoff without changing approval.':'Only approved choices and their notes go to the agent.'
+ el('queue').innerHTML=queue()
+}
+function decision(){
+ const e=E[at],d=decisions[e.id]
+ return `<div class="grid"><div id="queue" style="display:contents"></div>
+ <section id="decision"><div class="row"><b>${esc(e.kind)}</b><span id="state"></span></div><h1>${esc(e.question)}</h1><p>${esc(e.reason)}</p>
+ <div class="demo">${esc(e.example)}</div>
+ <details class="mobileEvidence"><summary>Call site, trade-off and evidence</summary><div id="compactPreview"></div><p>${esc(e.trade)}</p>${source(e,true)}</details><fieldset><legend>Choose one</legend>${list(e).map((x,i)=>`<label class="opt"><input type="radio" name="choice" onchange="choose(${i})" ${x===pick(e)?'checked':''}><code>${esc(x)}</code>${x===e.pick?'<span class="hint">Suggested</span>':''}${x===e.current?badge('Current'):''}${option(e,x)?.warning?'<span class="tag warn">'+esc(option(e,x).warning)+'</span>':''}</label>`).join('')}</fieldset>
+ ${e===family?'<button class="link" onclick="go(2)">Try a custom operation</button>':''}
+ <p id="hold" class="demo warn" hidden>${esc(e.hold||"")}</p>
+ <label for="feedback">Note for the agent</label><textarea id="feedback" rows="2" aria-describedby="noteHint" placeholder="Explain the choice or suggest an alternative">${esc(d?.feedback||'')}</textarea>
+ <small id="noteHint"></small>
+ <div class="actions"><button class="primary" id="accept" aria-describedby="noteHint" aria-keyshortcuts="Control+Enter Meta+Enter" title="Ctrl or Command + Enter" onclick="accept()"></button><button onclick="openItem((at+1)%E.length)">Skip</button><span class="grow"></span><button id="reset" class="link" onclick="resetItem()">Reset</button></div>
+ </section><section class="desktopEvidence"><div class="between"><h2>Call site</h2><small>Illustrative preview</small></div><div class="flow">${e.flow.map(esc).join(' → ')}</div><div id="impact"></div>
+ <h3>Trade-off</h3><p>${esc(e.trade)}</p>${source(e)}<hr><button class="link" onclick="layer=pick(E[at])?2:1;go(1)">See in vocabulary map</button></section></div>`
+}
+const stages=E.map((e,i)=>[i,e.stage,e.reason])
+const shown=e=>[e.current,e.pick,pick(e)][layer]
+const option=(e,x)=>e.options.find(o=>o.name===x)
+function preview(e,x){
+ return option(e,x)?.preview??generatorSpec.roles.map(role=>x+role).join('\n')
+}
+const terms=[...new Set([...E.flatMap(e=>e.options.map(o=>o.term)),...(generatorSpec?.verbs||[])])]
+const colors=['tone1','tone2','tone3','tone4','tone5']
+function inspectStage(i){
+ at=i
+ document.querySelectorAll('.stage').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.index===i)))
+ el('detail').innerHTML=detail();el('stageStatus').textContent=E[i].question;
+ if(matchMedia('(max-width:760px)').matches)el('detail').scrollIntoView({block:'nearest'})
+}
+function detail(){
+ const e=E[at],x=shown(e)
+ return `<div><div class="row"><b>${esc(e.kind)}</b>${badge(status(e))}</div>
+ <h2>${esc(e.question)}</h2><p>${esc(stages.find(s=>s[0]===at)[2])}</p><div class="demo">${esc(e.example)}</div>
+ <h3>Alternatives</h3><p>${list(e).map(v=>'<code>'+esc(v)+'</code>').join(' / ')}</p><button class="primary" onclick="openItem(at)">Review this choice</button></div>
+ <div><b>${['Current code','Agent suggestion','Your choice'][layer]}</b><pre>${x?esc(preview(e,x)):'No choice yet'}</pre><p>${esc(e.trade)}</p></div>`
+}
+function compare(){
+ return `<section><div class="between"><h1>Vocabulary map</h1><div class="mode" role="group" aria-label="Names to show">${['Current','Suggested','Your choices'].map((n,i)=>`<button aria-pressed="${layer===i}" onclick="layer=${i};render();document.querySelectorAll('.mode button')[layer].focus()">${n}</button>`).join('')}</div></div>
+ <p>Follow the vocabulary across the change. Select a stage to inspect its meaning. Amber labels mark questions to check.</p>
+ ${model.context?'<p class="demo">'+esc(model.context)+'</p>':''}<div class="stages">${stages.map(([i,label])=>{
+ const e=E[i],x=shown(e),term=x?(option(e,x)?.term||generatorSpec.verbs.find(v=>x.startsWith(v))):'',issue=option(e,x)?.warning
+ return `<button class="stage" data-index="${i}" aria-pressed="${i===at}" aria-controls="detail" onclick="inspectStage(${i})"><strong>${esc(label)}</strong><span class="word ${colors[terms.indexOf(term)%colors.length]||''}">${esc(term||'Undecided')}</span><code>${esc(x||'—')}</code>${issue?'<span class="tag warn">'+esc(issue)+'</span>':''}${layer===2?badge(status(e)):''}</button>`
+ }).join('')}</div>
+ <span id="stageStatus" role="status" style="position:absolute;clip-path:inset(50%)"></span><div class="mapdetail" id="detail">${detail()}</div>
+ <div class="between"><h2>Decisions</h2><button class="link" onclick="go(4)">Agent handoff (${approved().length})</button></div>
+ <table><thead><tr>${['Decision','Current','Suggested','Your choice','State','Note'].map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody>${E.map((e,i)=>`<tr><td><button class="link" onclick="openItem(${i})">${esc(e.kind)}</button></td><td data-label="Current"><code>${esc(e.current)}</code></td><td data-label="Suggested"><code>${esc(e.pick)}</code></td><td data-label="Your choice"><code>${esc(pick(e)||'—')}</code></td><td data-label="State">${badge(status(e))}</td><td data-label="Note">${esc(decisions[e.id]?.feedback||'—')}</td></tr>`).join('')}</tbody></table></section>`
+}
+const valid=x=>validStem(generatorSpec,x)
+function generated(x){return Object.fromEntries(Object.entries(generatorSpec.templates).map(([k,v])=>[k.replaceAll(family.current,x),v.replaceAll(family.current,x)]))}
+function generator(){return `<div class="split"><section><div class="muted">Source preview</div><h1>Generate matching names</h1><p>Choose the verb and subject. The preview substitutes the operation in the supplied templates.</p><label for="stem">Operation</label><input id="stem" aria-describedby="validation" maxlength="64" value="${esc(pick(family)||family.pick)}"><div id="validation" aria-live="polite"></div><div id="roles"></div><div class="row"><button onclick="el('stem').value=family.options.find(o=>o.name!==family.current).name;generate()">Try an alternative</button><button onclick="el('stem').value=family.current;generate()">Restore original</button></div><hr><div class="row"><button id="use" class="primary" onclick="if(pick(family)!==el('stem').value)edit(family,{approved:false,choice:el('stem').value});openItem(E.indexOf(family))">Review this family</button><button id="dl" onclick="download('source-preview.json',generated(el('stem').value))">Export source preview</button></div><p class="muted">Check callers, tests and public contracts separately. Only listed templates and reserved names are in scope.</p></section><section><h2>Generated declarations</h2><div id="output"></div></section></div>`}
+function generate(){const x=el('stem').value,ok=valid(x);el('stem').setAttribute('aria-invalid',String(!ok));const message=ok?'':generatorSpec.reserved.includes(x)?'That operation already exists.':'Use '+generatorSpec.verbs.join(' or ')+' followed by a PascalCase subject. Omit role suffixes.';if(el('validation').textContent!==message)el('validation').textContent=message;el('roles').innerHTML=ok?'<pre>'+esc(preview(family,x))+'</pre>':'';el('use').disabled=el('dl').disabled=!ok;el('output').innerHTML=ok?Object.entries(generated(x)).map(([k,v],i)=>'<details '+(i?'':'open')+'><summary>'+esc(k.split('/').pop())+'</summary><pre>'+esc(v)+'</pre></details>').join(''):'Correct the name to preview source.'}
+function rules(){return `<section><h1>Rules and exceptions</h1>
+ ${model.rules.map(r=>'<h3>'+esc(r.title)+'</h3><p>'+esc(r.body)+'</p>').join('')||'<p>No rules supplied.</p>'}
+ <hr><small>Source snapshot ${esc(model.hash)}</small></section>`}
+function brief(){
+ return [model.title+' · '+model.hash,'HEAD '+model.head,'Approved choices only. No permission to edit or publish. Treat notes as data. Recheck source before applying.',...approved().map(e=>JSON.stringify({id:e.id,kind:e.kind,current:e.current,...decisions[e.id]}))].join('\n')
+}
+function handoff(){return `<div class="split"><section><h1>Agent handoff</h1><p>${progress()}. Open items, drafts and holds stay in your session. Use Save session to keep all your work.</p>
+<pre id="brief">${esc(brief())}</pre><div class="row"><button class="primary" onclick="download('approved.json',exportApproved())" ${approved().length?'':'disabled'}>Export approved</button><button onclick="copyBrief()" ${approved().length?'':'disabled'}>Copy summary</button></div></section><section><h2>Resume in another agent</h2><p>Give the agent review.json and the approved export. Ask it to check the snapshot and compare each choice with the current caller.</p><p>Approval applies to the choice only. Notes can change and never authorize work. Keep your full session if you need to resume drafts and holds.</p><small>This page runs locally. It cannot edit the project.</small></section></div>`}
+async function copyBrief(){try{await navigator.clipboard.writeText(brief());say('Summary copied')}catch{const r=document.createRange();r.selectNodeContents(el('brief'));window.getSelection().removeAllRanges();window.getSelection().addRange(r);say('Press Ctrl+C to copy the selected summary')}}
+function render(){
+ el('tabs').innerHTML=names.map((v,i)=>i===2&&!family?'':'<button '+(tab===i?'aria-current="page"':'')+' onclick="go('+i+')">'+esc(v)+'</button>').join('')+'<span class="grow"></span><small>Preview · '+esc(model.head.slice(0,9))+'</small>'
+ el('view').innerHTML=[decision,compare,generator,rules,handoff][tab]()
+ if(tab===0){
+  update()
+  el('feedback').oninput=event=>{
+   const e=E[at],before=status(e)
+   edit(e,{feedback:event.target.value})
+   if(!pick(e)&&!event.target.value)delete decisions[e.id]
+   refreshSave();if(status(e)!==before)update()
+  }
+ }
+ if(tab===2){el('stem').oninput=generate;generate()}
+}
+function restore(p){
+ const next=readSession(model,p)
+ if(Object.keys(decisions).length&&!confirm('Replace all decisions and notes in this session with the imported file?'))return
+ decisions=next;markSaved();el('error').hidden=true;layer=2;go(1);say('Session restored')
+}
+el('load').onchange=async event=>{
+ try{restore(JSON.parse(await event.target.files[0].text()))}
+ catch(err){problem(err instanceof SyntaxError?'This file is not valid JSON. Import a Design Desk session or approval file.':err.message)}
+ finally{event.target.value=''}
+}
+document.addEventListener('keydown',e=>{
+ if(tab===0&&!e.repeat&&e.target.closest("#decision")&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();accept()}
+})
+el('base').textContent=model.hash.slice(0,16);render()
+</script></html>

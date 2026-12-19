@@ -18,6 +18,8 @@ Apply `pstack:poteto-mode`, with these preferences taking precedence. Follow pro
 - Use [ask-the-wise](../ask-the-wise/SKILL.md) for author advice and follow its [consultation rule](../ask-the-wise/references/when-to-consult.md). Use `ask-the-gang` only on explicit invocation.
 - On request, use `draw-it-clear` for guides, `vibe-it-fast` for sketches and `see-it-first` for screen previews. Run a requested `stub-it-fast` after design checks and before implementation.
 
+When linked public names, types or patterns need a human choice, use [Design Desk](../design-desk/SKILL.md) before the first dependent edit. Keep a single clear choice inline. Follow the owner’s request for a canvas or a question at a time. Reuse the same decisions in planning and review. Do not add an approval round for routine matches.
+
 ## Decisions and execution
 
 Use subagents when requested or when the selected skill requires them. Honor reviewer models and effort. Report unavailable reviewers. Use specialized tools when requested, required, or needed to settle an open question.
@@ -38,7 +40,7 @@ Use a principle where it changes a decision. Reuse answers while their assumptio
 
 ## Evidence and writing
 
-Use `principle-evidence`. Separate correctness from maintainability. When you give a score, state what it covers and excludes. Where would a user, caller, maintainer or reviewer have to guess? Make that clear in the work itself. Lead with the smallest evidence they can check and say what remains uncertain.
+Use `principle-evidence`. Separate correctness from maintainability. When you give a score, state what it covers and excludes. Where would a user, caller, maintainer or reviewer have to guess? Make that clear in the work itself. Lead with the smallest evidence they can check and say what remains uncertain. Apply [audience awareness](../principle-audience-awareness/SKILL.md) and [domain language](../principle-domain-language/SKILL.md) whenever communicating with another person or agent. Check outgoing drafts, including delegate briefs, with the fresh-reader procedure.
 
 Use `pstack:technical-writing`, then one final `pstack:unslop` pass. Preserve templates and historical records. Write plain professional English without slogans, metaphors, jargon or manufactured contrasts. Give a self-contained result with evidence, tradeoffs and the next action. Explain unfamiliar identifiers.
 

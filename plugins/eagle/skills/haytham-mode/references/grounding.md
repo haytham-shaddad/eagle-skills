@@ -57,3 +57,7 @@ The owner's request to review the complete body of work extends the trigger to [
 The owner kept KISS and the bounded lookup separate after a standalone review found that the proposed move hid the preference for clarity and loaded the full survey for a single question. Seven other principles moved into this mode, planning and scope decisions. The [shared cases](../evals/principles.md) still describe the intended choices.
 
 Astra and Opus each answered four fresh scenarios with each draft. A blind reader rated six of eight decisions strong for each draft. Both preserved dispatch history without speculative machinery and gave the controller ownership of restart order. Checks for hidden export dependencies and verification after local cleanup varied. The consolidated replies were shorter in both pairs, but this mode alone grew from 704 to 772 words. The runs did not establish lower everyday reading effort.
+
+## Design Desk, 2026-12-19
+
+The owner requested linked choices before edits and a comparison against actual code during review. See the [decision and verification record](../../design-desk/references/grounding.md).

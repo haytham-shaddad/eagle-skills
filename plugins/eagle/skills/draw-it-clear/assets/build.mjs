@@ -270,7 +270,7 @@ function page(data, template, artifact) {
     .replace(/<title>[^<]*<\/title>/, () => `<title>${htmlEsc(data.title)}</title>`)
     .replace(DATA_MARK, () => json);
   if (artifact) return fragment;
-  const cut = fragment.indexOf('</style>') + '</style>'.length;
+  const cut = fragment.lastIndexOf('</style>') + '</style>'.length;
   return `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n${fragment.slice(0, cut)}\n</head>\n<body>\n${fragment.slice(cut)}\n</body>\n</html>\n`;
 }
 
@@ -287,7 +287,8 @@ function main() {
     return 1;
   }
   const here = dirname(fileURLToPath(import.meta.url));
-  const template = readFileSync(join(here, 'page.html'), 'utf8');
+  const template = readFileSync(join(here, 'page.html'), 'utf8')
+    .replace('<!--THEME-->', () => readFileSync(join(here, '../../../shared/theme.html'), 'utf8'));
   if (!template.includes(DATA_MARK)) { console.error(`page.html has no ${DATA_MARK} placeholder.`); return 1; }
   const prepared = prepare(data);
   const html = page(prepared, template, args.artifact);

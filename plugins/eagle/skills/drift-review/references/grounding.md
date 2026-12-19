@@ -21,3 +21,7 @@ Fresh readers simulated checkpoint cases 1–27, all 18 final-review cases, and 
 A fresh reader then checked cases 2, 8, 18, 19, 28 and 29, final-review cases 1, 3, 14 and 15, and owner workflow case 5. It kept both explicitly named Claude models, used an agreed chat example as the checkpoint spec, and stopped before launching a reviewer missing the uncommitted fix.
 
 The owner approved retaining an explicit reviewer choice across checkpoints in the same task. Astra and Opus 5.5 independently simulated cases 30 to 33. Both retained a task-wide choice, let a one-checkpoint limit expire, honored a new selection, and retried the configured panel after a dropout.
+
+## Design Desk, 2026-12-19
+
+The owner requested linked choices before edits and a comparison against actual code during review. See the [decision and verification record](../../design-desk/references/grounding.md).

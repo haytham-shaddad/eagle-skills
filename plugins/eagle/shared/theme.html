@@ -1,0 +1,104 @@
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f4f6fa;
+  --surface: #ffffff;
+  --ink: #17253d;
+  --muted: #53647b;
+  --rule: #d9e0eb;
+  --accent: #244bd4;
+  --accent-soft: #eff4ff;
+  --on-accent: #ffffff;
+  --accent-hover: #17359d;
+  --focus: #be4d08;
+  --control: #bcc8da;
+  --neutral: #edf1f6;
+  --neutral-ink: #475770;
+  --st-new: #08654b;
+  --st-new-bg: #dcf7ec;
+  --st-changed: #854500;
+  --st-changed-bg: #fff1d6;
+  --st-removed: #892c22;
+  --st-removed-bg: #ffe8e3;
+  --info: #2447b9;
+  --info-bg: #e4eaff;
+  --example: #f2f5fa;
+  --code-bg: #15243f;
+  --purple: #59328d;
+  --purple-bg: #eae2ff;
+  --pink: #843558;
+  --pink-bg: #fbe3f2;
+  --cyan: #155175;
+  --cyan-bg: #d2effb;
+  --node: #ffffff;
+  --node-line: #5d6a77;
+  --st-existing: #3e4954;
+  --st-existing-bg: #edf0f2;
+  --st-deferred: #5a6470;
+  --st-deferred-bg: #e6e9ec;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0e1420;
+  --surface: #182130;
+  --ink: #e8eefb;
+  --muted: #b3c1d8;
+  --rule: #34435c;
+  --accent: #99baff;
+  --accent-soft: #23395d;
+  --on-accent: #0b1c39;
+  --accent-hover: #b9cfff;
+  --focus: #ffbd73;
+  --control: #637795;
+  --neutral: #29374d;
+  --neutral-ink: #c1cfe6;
+  --st-new: #82e6bd;
+  --st-new-bg: #123f36;
+  --st-changed: #ffd28c;
+  --st-changed-bg: #48341b;
+  --st-removed: #ffb5ac;
+  --st-removed-bg: #492731;
+  --info: #b5caff;
+  --info-bg: #283f70;
+  --example: #202d41;
+  --code-bg: #0b1220;
+  --purple: #d6bcff;
+  --purple-bg: #39295b;
+  --pink: #ffbbd8;
+  --pink-bg: #50263e;
+  --cyan: #9ce5ff;
+  --cyan-bg: #143c50;
+  --node: #1d262e;
+  --node-line: #8794a0;
+  --st-existing: #c3cbd2;
+  --st-existing-bg: #232b33;
+  --st-deferred: #a5aeb7;
+  --st-deferred-bg: #262d34;
+}
+</style>
+<script>
+{
+ const root=document.documentElement
+ const system=matchMedia('(prefers-color-scheme: dark)')
+ let preference='system'
+ const key='eagle.appearance'
+ function apply(mode){
+  preference=mode==='light'||mode==='dark'?mode:'system'
+  root.dataset.theme=preference==='system'?(system.matches?'dark':'light'):preference
+ }
+ try{apply(localStorage.getItem(key))}catch{apply('system')}
+ system.addEventListener('change',()=>{if(preference==='system')apply('system')})
+ document.addEventListener('DOMContentLoaded',()=>{
+  const picker=document.querySelector('[data-theme-picker]')
+  if(!picker)return
+  picker.value=preference
+  picker.onchange=()=>{
+   apply(picker.value)
+   try{
+    if(preference!=='system')localStorage.setItem(key,picker.value)
+    else localStorage.removeItem(key)
+   }catch{}
+  }
+ })
+}
+</script>

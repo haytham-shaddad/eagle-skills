@@ -31,10 +31,14 @@ For a single question about a library, abstraction, convention, or example, [loo
 | [`stub-it-fast`](plugins/eagle/skills/stub-it-fast/SKILL.md) | What is the skeleton of this change, in code that compiles? | When you ask for a skeleton or stubs before implementation. It writes the tests that `find-its-tests` keeps and the types and calls that make them compile, with bodies that throw a not-implemented error. The build passes, the new tests fail, and nothing is committed. You can implement the stubs yourself, and it then checks your work against the tests and the skeleton. |
 | [`see-it-first`](plugins/eagle/skills/see-it-first/SKILL.md) | What will this screen look like, before it is built? | When you ask for a mockup, a UI prototype, or look-and-feel options. The options go on a Design canvas and load the app's own compiled styles. No app file changes. |
 | [`pace-it-safe`](plugins/eagle/skills/pace-it-safe/SKILL.md) | How far may the agent go on this go-ahead? | When you approve work or leave a run unattended. It sets run limits and applies the decision rules below. |
-| [`draw-it-clear`](plugins/eagle/skills/draw-it-clear/SKILL.md) | Which view lets the reader decide from the screen? | When you ask for a diagram, a C4 model, a state machine, a call tree, a file tree, a big picture, or a feature, architecture, slice, and review guide for a branch. A guide or a large view is one interactive page, built from a data file. |
+| [`design-desk`](plugins/eagle/skills/design-desk/SKILL.md) | Which names and design choices should we keep? | For linked alternatives or a requested canvas. Review a caller, compare vocabulary and hand approved choices to another agent. |
+| [`draw-it-clear`](plugins/eagle/skills/draw-it-clear/SKILL.md) | Which view lets the reader decide from the screen? | When you ask for a diagram, a C4 model, a state machine, a call tree, a file tree, a big picture, or a feature, architecture, slice, and reading-order guide for a branch. A guide or a large view is one interactive page, built from a data file. It also renders `review-desk` pages. |
+| [`review-desk`](plugins/eagle/skills/review-desk/SKILL.md) | Which claims in this change should I challenge, and how? | When you ask for a guided or structured PR review. Each check opens with a question worth debating, then gives hints and an assessment alongside the evidence and a concrete way to test it. The review record separates proposed checks from observed results. It recommends what to check next and explains what would change the recommendation. It grants no approval. |
 | [`earn-its-hold`](plugins/eagle/skills/earn-its-hold/SKILL.md) | Does this review finding block the merge? | After a review, to sort findings into blockers, suggestions, follow-ups, and accepted tradeoffs. |
 | [`full-review`](plugins/eagle/skills/full-review/SKILL.md) | Does the change meet repository rules and requirements? Can it be simpler? What failures can reviewers reproduce? | Review a PR, branch, or commit range and verify acceptance criteria against the pinned head. By default, each app reviews correctness, standards, and requirements and applies both structural skills in one read-only call. `pstack:interrogate` runs separately. If no adversary completes, the verdict is incomplete. Claude security review is opt-in. |
 | [`haytham-mode`](plugins/eagle/skills/haytham-mode/SKILL.md) | How does Haytham want the agent to work? | On every turn, loaded by his personal standing instructions. It runs beside `pstack:poteto-mode` and says when each skill here runs in a pstack workflow. |
+
+`design-desk`, `review-desk` and `draw-it-clear` are separate entry points. They share one theme and the [presentation guidance](plugins/eagle/shared/presentation.md), which routes each request by what the reader wants.
 
 ## Shared principles
 
@@ -52,6 +56,9 @@ Eagle follows pstack's convention for principles. Workflows read the relevant ru
 | Rule | Decision |
 |---|---|
 | [Decision ownership](plugins/eagle/skills/principle-decision-ownership/SKILL.md) | What can the agent do within approval, and which choices go to the owner? |
+| [Audience awareness](plugins/eagle/skills/principle-audience-awareness/SKILL.md) | What does this reader need to know, what might they infer and what may they see? |
+| [Domain language](plugins/eagle/skills/principle-domain-language/SKILL.md) | Which words describe the outcome precisely for this reader? |
+| [Guided discussion](plugins/eagle/skills/principle-guided-discussion/SKILL.md) | What would distinguish the alternatives, and which evidence supports the recommendation? |
 | [Evidence](plugins/eagle/skills/principle-evidence/SKILL.md) | What does the evidence establish, and when can it be reused? |
 | [Follow precedent](plugins/eagle/skills/principle-follow-precedent/SKILL.md) | Which example should guide a name or implementation when peers disagree? |
 | [Precedent risk](plugins/eagle/skills/principle-precedent-risk/SKILL.md) | Could a defect become a harmful example? What should a fence say? |

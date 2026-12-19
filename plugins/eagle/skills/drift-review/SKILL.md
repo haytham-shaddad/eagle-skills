@@ -23,6 +23,8 @@ By default, run [shared static reviews](references/static-reviews.md) in paralle
 
 Flag deferred work only if the current change already violates a requirement or prevents that work. Recheck missing or stale coverage, or exclude it explicitly.
 
+When a [Design Desk](../design-desk/SKILL.md) review exists, validate its snapshot and compare approved choices with actual names, patterns and behavior in this slice. Check supplied observations against the actual diff. Report choice, observation and current evidence, including new names, stale premises and exceptions used outside their scope. Keep holds and drafts out of approvals. Reopen only affected choices. A missing canvas alone is no finding.
+
 ## 3. Decide what needs attention now
 
 Triage once with `earn-its-hold`. Merge duplicates and keep their sources. Omit merge-only steps and verdicts. Lead with the first outcome that applies.

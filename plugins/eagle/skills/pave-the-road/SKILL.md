@@ -23,6 +23,8 @@ Once the pattern is clear, [consult once](../ask-the-wise/references/when-to-con
 
 For design choices, finish any `pstack:architect` work, run `earn-its-place`, then run `pstack:interrogate` on the plan. Resolve verified findings before code or stubs. Skip both for straightforward fixes with no design choices.
 
+Before the affected edit, show the caller and trade-off for material design choices. For linked alternatives or a requested canvas, use [Design Desk](../design-desk/SKILL.md). Reuse the same evidence and record across slices. Group conventional names and show any exception with its scope and check. Skip the canvas for an obvious local fix.
+
 ## 3. Start the first useful slice
 
 Proceed once the change, its proof and the decisions it depends on are clear. A small fix can fit in a sentence. Link existing evidence in the plan and record only consequential gaps. For a planning request, stop here.

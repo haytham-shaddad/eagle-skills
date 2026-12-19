@@ -3,34 +3,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<!--THEME-->
 <style>
 :root {
-  --paper: #eef1f3; --surface: #ffffff; --ink: #18212b; --muted: #55626e; --rule: #d3d9df;
-  --accent: #24579b; --accent-soft: #e1e9f5; --node: #ffffff; --node-line: #5d6a77;
-  --st-existing: #3e4954; --st-existing-bg: #edf0f2; --st-changed: #865600; --st-changed-bg: #fbeed2;
-  --st-new: #1c7347; --st-new-bg: #dff1e6; --st-removed: #a13434; --st-removed-bg: #f8e0df;
-  --st-deferred: #5a6470; --st-deferred-bg: #e6e9ec;
   --font-display: "IBM Plex Sans Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
   --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Consolas, "Cascadia Mono", monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #11161b; --surface: #182027; --ink: #e2e7eb; --muted: #9aa6b1; --rule: #2c3741;
-    --accent: #86abe4; --accent-soft: #1d2d44; --node: #1d262e; --node-line: #8794a0;
-    --st-existing: #c3cbd2; --st-existing-bg: #232b33; --st-changed: #e9bf66; --st-changed-bg: #3a2d13;
-    --st-new: #7fd2a4; --st-new-bg: #163428; --st-removed: #f09b96; --st-removed-bg: #3d1f1f;
-    --st-deferred: #a5aeb7; --st-deferred-bg: #262d34;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #11161b; --surface: #182027; --ink: #e2e7eb; --muted: #9aa6b1; --rule: #2c3741;
-  --accent: #86abe4; --accent-soft: #1d2d44; --node: #1d262e; --node-line: #8794a0;
-  --st-existing: #c3cbd2; --st-existing-bg: #232b33; --st-changed: #e9bf66; --st-changed-bg: #3a2d13;
-  --st-new: #7fd2a4; --st-new-bg: #163428; --st-removed: #f09b96; --st-removed-bg: #3d1f1f;
-  --st-deferred: #a5aeb7; --st-deferred-bg: #262d34;
-  color-scheme: dark;
 }
 [hidden] { display: none !important; }
 * { box-sizing: border-box; }
@@ -54,6 +32,7 @@ code, pre, .mono { font-family: var(--font-mono); font-size: 0.86em; }
 
 .titleblock { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: end; border: 1.5px solid var(--ink); background: var(--surface); padding: 16px 18px; }
 .titleblock .scope { color: var(--muted); grid-column: 1 / -1; }
+[data-theme-picker] { margin-top: 6px; border: 1px solid var(--node-line); background: var(--surface); color: var(--ink); padding: 4px; border-radius: 5px; }
 .sheetcount { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); text-align: right; }
 .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1.5px solid var(--ink); }
 .tabs [role="tab"] { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--muted); background: var(--paper); border: 1px solid var(--rule); border-bottom: 0; border-radius: 3px 3px 0 0; padding: 6px 14px; margin-bottom: -1.5px; }
@@ -129,6 +108,9 @@ th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; colo
 td.num, th.num { font-variant-numeric: tabular-nums; width: 1%; white-space: nowrap; }
 td .mono { overflow-wrap: anywhere; }
 button.src { font: inherit; overflow-wrap: anywhere; text-decoration-style: dotted; }
+.source-ref { overflow-wrap: anywhere; }
+.source-ref button.src { vertical-align: middle; margin-left: .25em; min-width: 24px; min-height: 24px; }
+.source-ref button.src:empty::before { content: ""; display: inline-block; width: 16px; height: 16px; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='8' y='8' width='13' height='13' rx='2'/%3E%3Cpath d='M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1'/%3E%3C/svg%3E") center/contain no-repeat; }
 button.src:hover { text-decoration-style: solid; }
 tr.is-current td { background: var(--accent-soft); }
 tr.is-current td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
@@ -177,7 +159,9 @@ legend { font-weight: 600; padding: 0 4px; }
 <div class="page">
   <header class="titleblock">
     <div><div class="eyebrow">View guide</div><h1 id="page-title"></h1></div>
-    <div class="sheetcount" id="page-count"></div>
+    <div class="sheetcount"><div id="page-count"></div>
+      <select aria-label="Color theme" data-theme-picker><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    </div>
     <p class="scope" id="page-scope" hidden></p>
   </header>
   <main id="page-views" class="views"></main>
@@ -201,7 +185,7 @@ legend { font-weight: 600; padding: 0 4px; }
       else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
       else el.setAttribute(k, v === true ? '' : String(v));
     }
-    for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid);
+    for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) el.append(kid);
     return el;
   }
   const num = (x) => `(${x.n})`;
@@ -209,12 +193,26 @@ legend { font-weight: 600; padding: 0 4px; }
   const mark = (state) => h('span', { class: 'mark', 'data-state': state, text: state });
   const sourceText = (s, cls = 'mono') => (s ? h('span', { class: cls, text: s }) : h('span', { class: 'hint', text: 'No source' }));
 
-  // A file reference anywhere in the page's text shows its file name and line, and a click copies "path:line" for
-  // VS Code's Quick Open (Ctrl+P) or Rider's Go to File (Ctrl+Shift+N). A link to an editor does not open from inside
-  // an IDE's built-in preview. Only known extensions count, so "e.g." and "Sedco.BotPlatform.Tests" stay text. A lone
-  // ":398" after a space, "(", or "," is a line of the last file named before it in the same text.
   const FILE_REF = /(?<![\w./\\:-])((?:[\w.-]+[/\\])*[\w-][\w.-]*\.(?:cs|csx|razor|cshtml|vb|fs|fsx|ts|tsx|js|jsx|mjs|cjs|vue|svelte|json|jsonc|md|mdx|yml|yaml|xml|xaml|axaml|csproj|fsproj|vbproj|props|targets|sln|slnx|config|resx|html|htm|css|scss|less|sql|py|go|rs|java|kt|kts|swift|c|h|cpp|hpp|rb|php|sh|ps1|psm1|bat|cmd|toml|ini|txt|proto|graphql|tf|bicep))(?::(\d+(?:-\d+)?))?(?![\w-])|(?<=^|[\s(,]):(\d+(?:-\d+)?)(?![\w-])/g;
-  const NO_REFS = 'svg, pre, code, button, script, style, textarea, select, option, label, h1, h2, h3, .diagram, .eyebrow, .tabs, .pager';
+  const ITEM_REF = /(?:(?<![\w/#])#|(?<=\b(?:PBI|Feature|Item|Task|Bug|Story|Epic)\s))([1-9]\d*)\b/i;
+  const REFERENCES = new RegExp(FILE_REF.source + '|' + ITEM_REF.source, 'gi');
+  const NO_REFS = 'a, .source-ref, svg, pre, code, button, script, style, textarea, select, option, label, .diagram, .eyebrow, .tabs, .pager';
+  function webLink(label, href) {
+    if (typeof href !== 'string' || !/^https:\/\//i.test(href)) return null;
+    try {
+      const url = new URL(href);
+      if (url.username || url.password) return null;
+      return h('a', { text: label, href: url.href, target: '_blank', rel: 'noopener noreferrer' });
+    } catch { return null; }
+  }
+  function fileRef(path, lines, label, href) {
+    const key = lines ? path + ':' + lines.split('-')[0] : path;
+    const link = webLink(label, href ?? data.fileLinks?.[key]);
+    const copy = refButton(path, lines, '');
+    copy.title = 'Copy ' + key;
+    copy.setAttribute('aria-label', copy.title);
+    return h('span', { class: 'source-ref' }, link || label, copy);
+  }
   function refButton(path, lines, label) {
     const copy = lines ? `${path}:${lines.split('-')[0]}` : path;
     const btn = h('button', { type: 'button', class: 'link src', text: label, title: `${path}${lines ? `:${lines}` : ''}\nClick to copy ${copy}` });
@@ -222,7 +220,19 @@ legend { font-weight: 600; padding: 0 4px; }
     const show = (text) => { btn.textContent = text; clearTimeout(timer); timer = setTimeout(() => { btn.textContent = label; }, 1800); };
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const fallback = () => { btn.textContent = copy; selectText(btn); };
+      const fallback = () => {
+        const field = h('textarea', { 'aria-label': 'Copy source location' });
+        field.value = copy;
+        field.style.cssText = 'position:fixed;top:0;opacity:0';
+        (btn.closest('dialog') || document.body).append(field);
+        field.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch {}
+        field.remove();
+        btn.focus({ preventScroll: true });
+        if (copied) show('Copied');
+        else { clearTimeout(timer); btn.textContent = copy; selectText(btn); }
+      };
       try { navigator.clipboard.writeText(copy).then(() => show('Copied'), fallback); } catch { fallback(); }
     });
     return btn;
@@ -232,16 +242,22 @@ legend { font-weight: 600; padding: 0 4px; }
     const out = [];
     let at = 0;
     let last = null;
-    for (const m of text.matchAll(FILE_REF)) {
-      const [whole, path, lines, lone] = m;
-      if (lone && !last) continue;
-      out.push(text.slice(at, m.index));
-      if (lone) out.push(refButton(last, lone, `:${lone}`));
-      else {
+    for (const m of text.matchAll(REFERENCES)) {
+      const [whole, path, lines, lone, item] = m;
+      let ref;
+      if (item) {
+        if (/\b(?:PR|pull request)\s*$/i.test(text.slice(0, m.index))) continue;
+        ref = webLink(whole, data.workItems?.[item]);
+        if (!ref) continue;
+      } else if (lone) {
+        if (!last) continue;
+        ref = fileRef(last, lone, ':' + lone);
+      } else {
         const name = path.split(/[/\\]/).pop();
-        out.push(refButton(path, lines, lines ? `${name}:${lines}` : name));
+        ref = fileRef(path, lines, lines ? name + ':' + lines : name);
         last = path;
       }
+      out.push(text.slice(at, m.index), ref);
       at = m.index + whole.length;
     }
     if (!out.length) return;
@@ -717,7 +733,9 @@ legend { font-weight: 600; padding: 0 4px; }
     document.getElementById('page-count').textContent = `${data.sections.length} ${data.sections.length === 1 ? 'section' : 'sections'} · ${total} ${total === 1 ? 'view' : 'views'}`;
     const main = document.getElementById('page-views');
     // Panels and step lists are rebuilt as the reader moves, so references are found in each node as it is added.
-    new MutationObserver((records) => records.forEach((r) => r.addedNodes.forEach(linkRefs))).observe(main, { childList: true, subtree: true });
+    const pageRoot = main.parentElement;
+    new MutationObserver((records) => records.forEach((r) => r.addedNodes.forEach(linkRefs))).observe(pageRoot, { childList: true, subtree: true });
+    linkRefs(pageRoot);
     const items = [];
     let index = 0;
     data.sections.forEach((s, si) => {
@@ -755,7 +773,6 @@ legend { font-weight: 600; padding: 0 4px; }
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && maximized) setMax(maximized, false); });
     addEventListener('resize', () => { if (shown?.drawn) refit(shown); });
     const rerender = () => { items.forEach((it) => { it.drawn = false; }); renderDiagrams([shown]).catch(() => {}); };
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rerender);
     new MutationObserver(rerender).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
 

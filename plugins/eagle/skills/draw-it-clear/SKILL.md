@@ -1,11 +1,11 @@
 ---
 name: draw-it-clear
-description: "Use for a diagram, C4 model, big picture, feature map, call or file tree, state machine, decision tree, naming matrix, interactive dashboard, or branch and PR review guide."
+description: "Use for a diagram, C4 model, big picture, feature map, call or file tree, state machine, decision tree, naming matrix, interactive dashboard, or a branch guide with a reading order for the PR. Also renders review-desk pages. To work through a PR review with evidence, use review-desk. To choose between designs, use design-desk."
 ---
 
 # Draw it clear
 
-State the one question each view answers. Start with the overview. Pick the smallest view that answers it. Leave code unchanged. Publish outside the session only on request. For proposed code, use `vibe-it-fast`.
+State the one question each view answers. Start with the overview. Pick the smallest view that answers it. Leave code unchanged. Publish outside the session only on request. For proposed code, use `vibe-it-fast`. Route reviews, decisions and verdicts by what the reader wants, as described in [shared presentation](../../shared/presentation.md).
 
 ## Choose the view
 
@@ -31,6 +31,8 @@ Cite behavior from code, diffs, or documents as `path:line` in the text or at th
 
 ## Render
 
+For every PR, follow the [shared reference rules](../../shared/presentation.md#pr-references). For other pages, include [reference maps](references/page-data.md#reference-links) when the project supplies tracker and source URLs.
+
 Include the Mermaid source. Where the host can't render it, use the native visual tool, including inline visuals on Claude Code desktop. If that host has no visual tool, supply a temporary HTML or SVG file. Inspect the rendering when you can and say whether you did. Text and tables need no rendering check.
 
 Use an interactive page for more than nine boxes overall, a branch guide, or an explicit request. Write only [the data](references/page-data.md). Put output in the repository's temporary agent directory.
@@ -39,7 +41,7 @@ Use an interactive page for more than nine boxes overall, a branch guide, or an 
 node "<skill dir>/assets/build.mjs" DATA.json --out DIR
 ```
 
-Fix validation errors in the data. Never edit generated files. Open every tab and view if you can. Diagrams render on first display and fall back to source and tables if Mermaid can't load. Report what you checked and link `index.html` and `guide.md`. For a requested Claude Code desktop link, build with `--artifact` and publish privately.
+Fix validation errors in the data. Never edit generated files. The builder embeds the [shared theme](../../shared/theme.html). Keep the plugin directory intact and check a diagram in both themes. Open every tab and view if you can. Diagrams render on first display and fall back to source and tables if Mermaid can't load. Report what you checked and link `index.html` and `guide.md`. For a requested Claude Code desktop link, build with `--artifact` and publish privately.
 
 Without Node, report the limitation and supply one Markdown file with Mermaid and matching text. Never handwrite the interactive page.
 
@@ -56,5 +58,17 @@ State the target branch and head commit. In a stack, cover only the named PR. Wo
 7. **Open items.** List GA gates, accepted risks, follow-ups, and unverified facts.
 
 Account for every changed file exactly once across slices and skips. In the reply, render the architecture diagrams next to the guide links, scope, and verification gaps.
+
+The Review guide section gives the reading order. It does not set up checks. For a challenge-led review, use `review-desk`.
+
+## Review desk
+
+Render a `review-desk` page as a separate page, built with the same builder from one data file. Keep these sections in this order.
+
+1. **Checks.** One `table` view per check, titled with its question. Use the columns Step and Content. Follow [the check format](../review-desk/SKILL.md#discuss-each-check) for row order. Keep all hints, the assessment and the supporting rows visible together. Open with the recommended action and its reason when a risk remains unresolved. An optional `decisions` view for a judgment call comes last, with a `leavesOut` that says a pick is not evidence or approval.
+2. **Review record.** One `table` view with the columns Claim, Implementation, Evidence, Expected, Observed and Status, and Status as the `stateColumn`. Give the item-qualified example ID in Claim and the revision and environment in Evidence. Status text carries the meaning without color. When `full-review` covers the head, scope and current requirements, link its ledger and add rows only for claims it lacks.
+3. **Next step.** One `list` view with each open check and its source.
+
+Link reference views in the handoff. Do not add branch-guide sections to a review desk page.
 
 [Read before changing a rule](references/grounding.md).

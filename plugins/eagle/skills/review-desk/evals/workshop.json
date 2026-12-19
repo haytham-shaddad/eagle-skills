@@ -1,0 +1,298 @@
+{
+  "title": "Export review desk",
+  "workItems": {
+    "31": "https://dev.azure.com/example/Shop/_workitems/edit/31"
+  },
+  "fileLinks": {
+    "src/Export/ExportQuery.cs:42": "https://dev.azure.com/example/Shop/_git/Shop?path=%2Fsrc%2FExport%2FExportQuery.cs&version=GCabc1234&line=42"
+  },
+  "scope": "Hypothetical replay. PR 412 targets main at head abc1234. Item 31: the export omits deleted rows. full-review has not run.",
+  "sections": [
+    {
+      "title": "Checks",
+      "text": "Check deletion during export first. The passing run covers deletion before export, so it cannot rule out a missing row between pages. If a run at abc1234 already covers that timing with a control row, inspect the removed fixture next.",
+      "views": [
+        {
+          "id": "check-in-flight",
+          "kind": "table",
+          "question": "Order 7 disappears between pages. Which version of the order list did the customer ask for?",
+          "columns": [
+            "Step",
+            "Content"
+          ],
+          "rows": [
+            [
+              "Consider",
+              "Would a second successful export started after deletion settle what belongs in the first file?"
+            ],
+            [
+              "Hint 1",
+              "Mark the instant the first export starts. Does order 7 still exist then?"
+            ],
+            [
+              "Hint 2",
+              "Place order 7 on page two. What would change if it were on page one?"
+            ],
+            [
+              "Hint 3",
+              "Look at src/Export/ExportQuery.cs:42. When does the query evaluate the deletion filter?"
+            ],
+            [
+              "Hint 4",
+              "Keep order 8 on page two. What could a missing page look like without it?"
+            ],
+            [
+              "My assessment",
+              "I’d expect order 7 in the first file because R1-E2 fixes membership at the start. The passing run starts too late to settle that question. I’d keep R1-E2 open until a run spans the deletion and shows both orders on page two."
+            ],
+            [
+              "Claim",
+              "Item 31 R1-E2: an export that starts before order 7 is deleted still contains order 7."
+            ],
+            [
+              "Risk",
+              "If the filter at src/Export/ExportQuery.cs:42 runs once per page, a long export would drop order 7 midway, and the tenant would see a file that matches neither point in time."
+            ],
+            [
+              "Evidence",
+              "None. No test or run at abc1234 covers an export in progress during a deletion."
+            ],
+            [
+              "Challenge",
+              "Use a stable order with orders 7 and 8 on page two. Confirm both appear in an unchanged export. Pause a second export after page one, delete order 7, then resume. Check both orders in the file."
+            ],
+            [
+              "If it holds",
+              "Both rows remain. This verifies R1-E2 for the tested case. The result alone cannot establish how the export preserves rows."
+            ],
+            [
+              "If it breaks",
+              "Only order 8 remains. R1-E2 fails. Inspect when the query applies the deletion filter. If the control is missing, investigate the setup first."
+            ],
+            [
+              "Observed",
+              "Not run."
+            ]
+          ],
+          "notVerified": [
+            "R1-E2 has no run at abc1234."
+          ]
+        },
+        {
+          "id": "check-omit",
+          "kind": "table",
+          "question": "Order 7 is gone from the new export. What rules out a completely empty file?",
+          "columns": [
+            "Step",
+            "Content"
+          ],
+          "rows": [
+            [
+              "Hint 1",
+              "Look for an order that should survive the deletion."
+            ],
+            [
+              "My assessment",
+              "I’d mark R1-E1 Verified. The run shows order 7 before deletion and only order 8 afterward. That surviving row rules out an empty export for this case."
+            ],
+            [
+              "Claim",
+              "Item 31 R1-E1: an export after order 7 is deleted omits order 7."
+            ],
+            [
+              "Risk",
+              "A query that returns no rows also omits order 7, so absence alone proves nothing."
+            ],
+            [
+              "Evidence",
+              "Recorded run at abc1234 on SQL Server 2022. Item 31 uses the filter at src/Export/ExportQuery.cs:42."
+            ],
+            [
+              "Challenge",
+              "Seed orders 7 and 8, export, delete 7, export again. Observe 7 and 8 in the first file and only 8 in the second. Control: order 8."
+            ],
+            [
+              "If it holds",
+              "Order 7 is absent and order 8 present after deletion. R1-E1 is Verified."
+            ],
+            [
+              "If it breaks",
+              "Order 7 remains after deletion. R1-E1 fails. If order 8 also disappears, investigate the missing control before crediting the filter."
+            ],
+            [
+              "Observed",
+              "Run at abc1234 on SQL Server 2022: order 7 before deletion, only order 8 after."
+            ]
+          ]
+        },
+        {
+          "id": "check-fixture",
+          "kind": "table",
+          "question": "The fixture name has no matches. How could removing it still make the suite pass for the wrong reason?",
+          "columns": [
+            "Step",
+            "Content"
+          ],
+          "rows": [
+            [
+              "Consider",
+              "What if a test case disappears before any assertion runs?"
+            ],
+            [
+              "Hint 1",
+              "Check how the runner discovers files in the fixture directory."
+            ],
+            [
+              "Hint 2",
+              "Compare the inputs behind the test names with and without the file."
+            ],
+            [
+              "Hint 3",
+              "Trace a known fixture read. What would a silent trace prove if it missed that read too?"
+            ],
+            [
+              "My assessment",
+              "I’d leave the removal Unverified. Inline data explains one test, but a pattern could still discover other cases. I’d accept the removal if a working trace and matching inputs show the suite exercises the same cases without the file."
+            ],
+            [
+              "Claim",
+              "Removed tests/Export/Fixtures/deleted-row.json has no remaining reader."
+            ],
+            [
+              "Risk",
+              "A test that loads fixtures by pattern would now pass on an empty set or fail at run time."
+            ],
+            [
+              "Evidence",
+              "At abc1234 no file names deleted-row.json, and tests/Export/ExportQueryTests.cs:18 now seeds its rows inline. A search misses loading by pattern."
+            ],
+            [
+              "Challenge",
+              "Compare the export test cases and loaded inputs with and without the fixture at abc1234. Trace file reads during discovery and execution. Confirm the trace captures reads of a known fixture."
+            ],
+            [
+              "If it holds",
+              "No read of the removed fixture, identical inputs and passing cases with a working trace verify the removal for this suite."
+            ],
+            [
+              "If it breaks",
+              "A test loads the fixture or depends on its presence for discovery. The claim fails. A count change alone warrants investigation."
+            ],
+            [
+              "Observed",
+              "Not run."
+            ]
+          ],
+          "notVerified": [
+            "The fixture check has not run at abc1234."
+          ]
+        },
+        {
+          "id": "call-r1e2",
+          "kind": "decisions",
+          "question": "What do you require for R1-E2 before merge?",
+          "choices": [
+            {
+              "n": 1,
+              "question": "R1-E2 has no evidence at abc1234. What do you ask for?",
+              "options": [
+                {
+                  "key": "a",
+                  "text": "Ask the author for a test of an export in progress during a deletion",
+                  "follows": "R1-E2 stays Unverified until a run at the head is observed. The fixture test run fits in the same request."
+                },
+                {
+                  "key": "b",
+                  "text": "Run the R1-E2 challenge yourself",
+                  "follows": "The status changes only on the observed result. You own the setup and its environment."
+                },
+                {
+                  "key": "c",
+                  "text": "Comment that R1-E2 is untested and leave the merge call to the approver",
+                  "follows": "R1-E2 stays Unverified in the record. The desk accepts no risk on anyone's behalf."
+                }
+              ],
+              "pick": "a"
+            }
+          ],
+          "leavesOut": "Your pick records your call. It is not evidence, changes no status and grants no approval.",
+          "notVerified": [
+            "The choice cannot establish R1-E2."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Review record",
+      "views": [
+        {
+          "id": "record",
+          "kind": "table",
+          "question": "Which claims does the evidence support at abc1234?",
+          "columns": [
+            "Claim",
+            "Implementation",
+            "Evidence",
+            "Expected",
+            "Observed",
+            "Status"
+          ],
+          "stateColumn": 5,
+          "rows": [
+            [
+              "Item 31 R1-E1: the export omits a deleted row",
+              "src/Export/ExportQuery.cs:42",
+              "Recorded run at abc1234, SQL Server 2022",
+              "Order 7 absent, order 8 present",
+              "Order 7 absent, order 8 present",
+              "Verified"
+            ],
+            [
+              "Item 31 R1-E2: an export that starts before the deletion still contains the row",
+              "src/Export/ExportQuery.cs:42",
+              "None",
+              "Order 7 present",
+              "Not run",
+              "Unverified"
+            ],
+            [
+              "Removed tests/Export/Fixtures/deleted-row.json",
+              "tests/Export/ExportQueryTests.cs:18",
+              "Diff and search at abc1234",
+              "No remaining reader",
+              "No reference found. Test run not observed.",
+              "Unverified"
+            ]
+          ],
+          "leavesOut": [
+            "The full-review ledger, because full-review has not run.",
+            "Deployment readiness."
+          ],
+          "notVerified": [
+            "Item 31 R1-E2 has no evidence. The passing run for R1-E1 does not clear it.",
+            "That the export tests pass at abc1234 without the fixture."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Next step",
+      "views": [
+        {
+          "id": "next",
+          "kind": "list",
+          "question": "What closes the open claims?",
+          "ordered": true,
+          "items": [
+            "Run the R1-E2 challenge at abc1234 and record the result in the R1-E2 row. Source: item 31 acceptance examples.",
+            "Run the export tests at abc1234 and record the result in the fixture row.",
+            "This desk grants no approval. Ask for full-review for a merge verdict."
+          ],
+          "notVerified": [
+            "The export during deletion and the fixture removal still need checks."
+          ]
+        }
+      ]
+    }
+  ]
+}

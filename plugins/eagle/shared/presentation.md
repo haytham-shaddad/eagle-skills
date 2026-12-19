@@ -1,0 +1,47 @@
+# Shared presentation
+
+Read this before building a view for `design-desk`, `review-desk` or `draw-it-clear`. Each skill is a separate entry point. They share this guidance and [the theme](theme.html), and the review desk uses the `draw-it-clear` builder. Design Desk keeps its own session format and controls.
+
+## Route by what the reader wants
+
+| The reader wants to | Entry point | It owns |
+|---|---|---|
+| Choose between consequential names or designs and hand approved choices to another agent | [design-desk](../skills/design-desk/SKILL.md) | Options, recommendation, saved sessions, approval and handoff |
+| Work through a PR review: the claims to challenge, their evidence and what each check result means | [review-desk](../skills/review-desk/SKILL.md) | Checks, the review record and the next open check |
+| See how a system or change fits together, or read a branch in order | [draw-it-clear](../skills/draw-it-clear/SKILL.md) | Reference views, branch guides and rendering for review desks |
+| Get a merge verdict | [full-review](../skills/full-review/SKILL.md) | Findings, verdict and the evidence ledger |
+
+Route on the request, not on its keywords. If a request combines purposes, serve the main one and link to the other skill's output. Do not combine the outputs into one page. Never create an umbrella page, a combined schema or a merged ledger.
+
+## One purpose per view
+
+- Title each view with the one question it answers.
+- Put a decision, a check and a reference diagram in separate views. A check may link to a reference view. It does not embed one.
+- Keep the tab order of the entry point that owns the page:
+  - A branch guide uses the seven sections of `draw-it-clear`.
+  - A review desk uses Checks, Review record and Next step.
+  - Design Desk uses its review order.
+  Do not mix sections from different entry points on one page.
+- For multi-view guides, link the reading order in the handoff using `index.html#v-<id>`. For Design Desk, name the entry and link the page.
+
+## PR references
+
+For every PR page, populate the [reference maps](../skills/draw-it-clear/references/page-data.md#reference-links) from the tracker and repository. Map every cited work item ID to its verified HTTPS page. Keep PR numbers distinct. Give each source as a repository-relative path and line. Link to the reviewed commit, or the base for removed lines. Leave unknown destinations plain and report missing tracker links.
+
+Use the shared page template for links and icon-only copy buttons. Verify a repeated work item link and copy a location from the built page. The clipboard must contain the full relative path and first line, even if only the filename is displayed or the source URL is unavailable.
+
+## Show evidence
+
+- Cite `path:line`, a revision or a named document for each claim. Mark `(no line)` and `(not stated)` as `draw-it-clear` defines them.
+- Keep the outcome of a check separate from a proposal. A proposed check names its setup, the result to observe and a control. An observed result names its revision and environment.
+- Use the statuses Verified, Failed, Question and Unverified for review claims, with the meanings defined in `review-desk`. Design Desk keeps its own states: draft, held and approved. A pick in a review desk `decisions` view is the reviewer's call, not evidence or approval.
+- Show what is in scope but untouched as Unverified. A check on one claim never clears another or a group.
+- When the `full-review` evidence matches the head, scope and current requirements, link to its ledger and use its verdict, gaps and triage. Add a row only for a claim the ledger lacks, and say why it is missing. Do not copy the ledger.
+
+## Write for the reader
+
+Use `pstack:technical-writing` when available. Choose the purpose of each view first. Give steps an observable result, keep reference facts separate from recommendations and use the same name for each concept. Apply `pstack:unslop` once to final prose when available.
+
+## Fall back
+
+If a page cannot be built, give the same views as Markdown in the same order and state the limitation. Never handwrite generated HTML.

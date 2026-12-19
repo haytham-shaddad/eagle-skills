@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "title": "Dispatch notifications",
+  "head": "example-v1",
+  "context": "A request may suppress every notification.",
+  "entries": [
+    {
+      "id": "callback",
+      "kind": "Event",
+      "stage": "Submit",
+      "question": "A muted recipient gets zero deliveries. Should the callback still say sent?",
+      "current": "onSent",
+      "pick": "onSubmitted",
+      "reason": "I recommend onSubmitted. The caller holds a receipt before any delivery, and the muted test carries the most weight. A transport that confirms delivery before the callback would change my mind.",
+      "example": "Check when client.ts fires the callback. Then compare the muted case in client.test.ts. A muted recipient still gets a receipt, with zero deliveries.",
+      "trade": "Submitted is accurate but changes the public callback.",
+      "refs": [
+        "client.ts:1",
+        "client.test.ts:1"
+      ],
+      "flow": [
+        "Client",
+        "Receipt"
+      ],
+      "options": [
+        {
+          "name": "onSent",
+          "term": "Send",
+          "preview": "onSent(receipt)",
+          "warning": "Delivery may never occur"
+        },
+        {
+          "name": "onSubmitted",
+          "term": "Submit",
+          "preview": "onSubmitted(receipt)"
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "kind": "Durable message",
+      "stage": "Deliver",
+      "question": "Can old workers read the new name?",
+      "current": "SendNotice",
+      "pick": "SendNotice",
+      "reason": "I recommend keeping SendNotice. The transport stores the original type, so queued messages keep the old name. A reader that accepts both forms would change my mind.",
+      "example": "Check how worker.ts resolves the stored type. Then picture a message queued before the deploy. Yesterday’s queue still contains SendNotice.",
+      "trade": "A shorter name needs a migration.",
+      "hold": "Demonstrate backwards compatibility first.",
+      "refs": [
+        "worker.ts:1"
+      ],
+      "flow": [
+        "Outbox",
+        "Worker"
+      ],
+      "options": [
+        {
+          "name": "SendNotice",
+          "term": "Send",
+          "preview": "publish(new SendNotice())"
+        },
+        {
+          "name": "Notify",
+          "term": "Notify",
+          "preview": "publish(new Notify())",
+          "warning": "Check old messages"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "title": "Exception",
+      "body": "Keep the persisted name until the reader accepts both forms."
+    }
+  ]
+}
