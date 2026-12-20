@@ -41,9 +41,9 @@ Use an interactive page for more than nine boxes overall, a branch guide, or an 
 node "<skill dir>/assets/build.mjs" DATA.json --out DIR
 ```
 
-Fix validation errors in the data. Never edit generated files. The builder embeds the [shared theme](../../shared/theme.html). Keep the plugin directory intact and check a diagram in both themes. Open every sidebar entry if you can, at desktop and phone widths.
+Fix validation errors in the data. Never edit generated files. The builder embeds the [shared theme](../../shared/theme.html). Keep the plugin directory intact and check a diagram in both themes. Open every sidebar entry if you can. Check desktop widths for review desks and both desktop and phone widths for other pages.
 
-Every page has the same navigation: a permanent sidebar with one entry per view, grouped by section, Previous and Next in sidebar order, a search across all views, filters built from each table's `stateColumn` and each view's `facets`, tracker links and copy icons. The page remembers only the last view shown, in one browser storage key. It stores no notes or progress. Diagrams render on first display and fall back to source and tables if Mermaid can't load. Report what you checked and link `index.html` and `guide.md`. For a requested Claude Code desktop link, build with `--artifact` and publish privately.
+Outside the review desk, pages share this navigation: a permanent sidebar with one entry per view, grouped by section, Previous and Next in sidebar order, a search across all views, filters built from each table's `stateColumn` and each view's `facets`, tracker links and copy icons. The page remembers only the last view shown, in one browser storage key. It stores no notes or progress. Diagrams render on first display and fall back to source and tables if Mermaid can't load. Report what you checked and link `index.html` and `guide.md`. For a requested Claude Code desktop link, build with `--artifact` and publish privately.
 
 Without Node, report the limitation and supply one Markdown file with Mermaid and matching text. Never handwrite the interactive page.
 
@@ -65,16 +65,16 @@ The Review guide section gives the reading order. It does not set up checks. For
 
 ## Review desk
 
-Render a `review-desk` page as a separate page, built with the same builder from one data file. Keep the sections that [review-desk](../review-desk/SKILL.md#build-the-walkthrough) defines, in its order: Overview, Requirements, one walk section per requirement or group, Tests, Release, Recommendation and Record.
+Set `layout` to `review-desk` and provide `domainTerms` in the [page data](references/page-data.md). Give each view a short `title` and a declarative `summary`. The desktop sidebar and pager use the title. The article opens with that heading and the summary. Keep IDs in the evidence. The desk omits search, row filters and the phone layout.
 
-- **Overview.** A `table` view with the columns Aspect and Content: Scenario, Before, After, Success criteria, Scope and Evidence, in that order. Then a `structure` view that maps requirements to code areas and tests.
-- **Checks.** One `table` view per check, titled with its question, with the columns Step and Content. Follow [the check format](../review-desk/SKILL.md#discuss-each-check) for row order. Keep all hints, the assessment and the supporting rows visible together. Requirement challenges and design examinations use the same columns.
+- **Big picture.** Identify the owning Epic or Features and the related work items. Connect the user’s situation to the vertical slices and components that deliver them. Map requirements to code and tests visually. Keep each requirement beside its use case, example and acceptance check in the following walks.
+- **Checks.** State the requirement in the summary above a two-column discussion table. Use Step and Content. For work items use Item question and Review question, each with its own hints and assessment. A focused check starts with Question. Follow the [check format](../review-desk/SKILL.md#discuss-each-check) for hints, assessment and evidence.
 - **Walk diagrams.** A `sequence` or `structure` view for the execution flow, beside the checks it explains.
 - **Tests.** A `table` view of tests with a judgment column as the `stateColumn`.
 - **Release.** One `table` view with the columns Stage, Owner, Deployment, Failure, Monitoring, Recovery and Rollback, and one row each for merge, Preview and general availability.
 - **Recommendation.** A `table` view with the columns Category, Item, Evidence and What changes it, and Category as the `stateColumn`. Then a `list` view with the next check and its source.
 - **Record.** A `table` view with the columns Claim, Group, Depth, Implementation, Evidence, Expected, Observed and Status, and Status as the `stateColumn`. Then a `table` view of changed paths with the columns Path, Change, Role and Covered in, and Change as the `stateColumn`.
 
-Give each view `facets` for its requirement and, where it has one, its depth. Status and category text carry their meaning without color. Use no `decisions` view: the tracker records the reviewer's decisions. Link reference views in the handoff. Do not add branch-guide sections to a review desk page.
+Set `keepTogether` on each discussion table. Place the work item lineage in `context` and connect the views and evidence rows with `follow` links. Keep status and category readable without color. Use the tracker for decisions and link the reference views in the handoff.
 
 [Read before changing a rule](references/grounding.md).

@@ -29,20 +29,39 @@ The command writes `DIR/index.html` and `DIR/guide.md`. With `--artifact`, `inde
 - `scope` is optional. A branch guide gives the target branch and the head commit.
 - A single view is one section with one view.
 
+## Review desk layout
+
+Set `"layout": "review-desk"` on the page. Add `domainTerms` as a list of literal phrases from the project vocabulary, including the forms that appear in the discussion. The page emphasizes terms in context. The desktop sidebar and pager use the short view titles. The page omits search and row filters. Other layouts retain their existing controls.
+
+Supply `title` and `summary` for every review view. The summary states the requirement or purpose in prose above the table. Use a domain title such as “Export membership”. A focused discussion has `keepTogether: true` and rows beginning with `["Question", "Which orders belong in the file when one disappears between pages?"]`, followed by Hint 1, any further numbered hints and My assessment. Omit the top-level view field `question` for this layout. See the [worked example](../../review-desk/evals/workshop.json).
+
+For a work item, use `context` for the parent and the linked item, for example “Feature #30 / PBI #31 · r4”. An item discussion begins with Item question, Hint 1, any further numbered hints and My assessment. Repeat that sequence with Review question, restarting the hints at 1. Put further evidence or an alternative reading after both assessments.
+
+Use `follow` to connect a review view to the code walk, a diagram or a particular example. Each link names another view by ID and has a readable label. The optional `row` is the zero-based position in the target table. Verify the example identity after sorting. Give links a purpose the reader can recognize.
+
+```json
+"follow": [
+  { "view": "walk-31-flow", "label": "Follow order 7" },
+  { "view": "record", "row": 1, "label": "Check the in-flight example" }
+]
+```
+
 ## Fields of every view
 
 | Field | Required | Meaning |
 |---|---|---|
+| `title` | Review desks | Short domain title for navigation. |
 | `id` | Yes | Letters, digits, and hyphens. Unique in the file. The view's address in the page is `#v-` and this id. |
 | `kind` | Yes | `structure`, `sequence`, `states`, `table`, `decisions`, or `list`. |
-| `question` | Yes | The one question the view answers. |
+| `summary` | Review desks | Statement of the requirement or purpose below the heading. |
+| `question` | Other layouts | The one question the view answers. |
 | `leavesOut` | No | What the view leaves out: one string or a list of strings. |
 | `notVerified` | No | Facts the view shows that no source states. The command adds each link, step, and transition that has `"stated": false` or no `source`. |
 | `facets` | No | Filter values for the whole view, such as `{ "Requirement": "Item 31", "Depth": "Deep" }`. Each name becomes a filter in the page, and `guide.md` prints the values under the view's heading. |
 
 ## Search and filters
 
-The search box searches the title, scope, section introductions, view questions, text and table rows for all terms, and lists matching views and rows. A leading `#` is ignored, so `#31` finds `Item 31`. The page adds one filter for each `facets` name, and one for each distinct column name used as a `stateColumn`, such as Status. A state filter selects table rows. A facet filter selects table rows when the table has a column of that name, and whole views otherwise. Give a record table a column such as Depth when its rows differ. Filters combine, so Status Verified with Depth Brief lists only rows that match both. Reset clears the search and the filters.
+On pages with search, the search box searches the title, scope, section introductions, view questions, text and table rows for all terms, and lists matching views and rows. A leading `#` is ignored, so `#31` finds `Item 31`. The page adds one filter for each `facets` name, and one for each distinct column name used as a `stateColumn`, such as Status. A state filter selects table rows. A facet filter selects table rows when the table has a column of that name, and whole views otherwise. Give a record table a column such as Depth when its rows differ. Filters combine, so Status Verified with Depth Brief lists only rows that match both. Reset clears the search and the filters.
 
 A `source` is `path:line`, a path, or the name of a document. Give one for each link, step, and transition. Leave it out when you have none, and the command lists the item as not verified.
 

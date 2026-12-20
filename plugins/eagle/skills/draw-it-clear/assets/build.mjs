@@ -39,12 +39,20 @@ function check(data) {
 
   if (!data || typeof data !== 'object' || Array.isArray(data)) return { errors: ['The file must hold one JSON object.'], warnings };
   need(data, 'file', [['title', isStr, 'a string'], ['sections', (v) => Array.isArray(v) && v.length > 0, 'a non-empty list']]);
+  const desk = data.layout === 'review-desk';
+  if (desk && data.domainTerms != null && (!Array.isArray(data.domainTerms) || !data.domainTerms.every(isStr))) {
+    fail('file', '"domainTerms" must be a list of nonempty strings.');
+  }
   if (isStr(data.title) && !/^\S+(\s+\S+){1,3}$/.test(data.title.trim())) warnings.push(`file: "title" should be two to four words; it is "${data.title}".`);
   if (!Array.isArray(data.sections)) return { errors, warnings };
 
+  function checkTitle(at, title) {
+    if (/[?？]|#\d+|\b(?:item|feature|pbi|bug|task)\s+\d+\b/i.test(title)) fail(at, 'Keep questions and tracker IDs out of the title.');
+  }
   const views = new Map();
   data.sections.forEach((s, si) => {
     need(s, `sections[${si}]`, [['title', isStr, 'a string'], ['views', Array.isArray, 'a list']]);
+    if (desk) checkTitle(`sections[${si}]`, s?.title);
     asList(s?.views).forEach((v, vi) => {
       const where = `sections[${si}].views[${vi}]`;
       if (!isStr(v?.id) || !/^[A-Za-z0-9-]+$/.test(v.id)) fail(where, '"id" is required and may hold only letters, digits, and hyphens.');
@@ -56,7 +64,37 @@ function check(data) {
   for (const [id, v] of views) {
     const at = `view "${id}"`;
     if (!KINDS.includes(v.kind)) { fail(at, `"kind" is "${v.kind}"; use one of ${KINDS.join(', ')}.`); continue; }
-    need(v, at, [['question', isStr, 'a string']]);
+    if (!desk) need(v, at, [['question', isStr, 'a string']]);
+    if (desk) {
+      need(v, at, [['title', isStr, 'a short domain title'], ['summary', isStr, 'a statement of the outcome or purpose']]);
+      checkTitle(at, v.title);
+      if (v.context != null && !isStr(v.context)) fail(at, 'Use plain text identifying the work item and its parent.');
+      if (v.follow != null && !Array.isArray(v.follow)) fail(at, 'Use a list of reading links.');
+      for (const link of asList(v.follow)) {
+        const target = views.get(link?.view);
+        if (!target || target === v || !isStr(link.label)) fail(at, 'Each reading link needs a label and a different view in this guide.');
+        if (link?.row != null && (!isInt(link.row) || target?.kind !== 'table' || !target.rows?.[link.row])) fail(at, 'Reading link points to a missing table row.');
+      }
+      if (v.keepTogether && Array.isArray(v.rows)) {
+        const steps = v.rows.map((r) => r?.[0]);
+        let i = 0;
+        const discussion = (label) => {
+          if (steps[i] !== label || !isStr(v.rows[i]?.[1])) return false;
+          i++;
+          let n = 1;
+          while (steps[i] === 'Hint ' + n && isStr(v.rows[i]?.[1])) { i++; n++; }
+          if (n === 1 || steps[i] !== 'My assessment' || !isStr(v.rows[i]?.[1])) return false;
+          i++;
+          return true;
+        };
+        const valid = steps[0] === 'Item question'
+          ? discussion('Item question') && discussion('Review question')
+          : discussion('Question');
+        if (!valid || steps.slice(i).some((step) => /^(Question|Item question|Review question|My assessment|Counterexample|Hint \d+)$/.test(step))) {
+          fail(at, 'Each question needs numbered hints from Hint 1 and its own My assessment. Pair Item question with Review question.');
+        }
+      }
+    }
     textList(v.leavesOut, at, 'leavesOut');
     textList(v.notVerified, at, 'notVerified');
     if (v.facets != null && (typeof v.facets !== 'object' || Array.isArray(v.facets) || !Object.keys(v.facets).every((k) => k.trim() !== '') || !Object.values(v.facets).every(isStr))) fail(at, '"facets" must map each filter name to one string value.');
@@ -224,10 +262,12 @@ function prepare(data) {
 const cell = (s) => String(s ?? '').replace(/\s+/g, ' ').replace(/\|/g, '\\|');
 const mdTable = (head, rows) => [`| ${head.map(cell).join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...rows.map((r) => `| ${r.map(cell).join(' | ')} |`)].join('\n');
 
-function guideView(v) {
-  const md = [`### ${cell(v.question)}`, ''];
+function guideView(v, desk) {
+  const md = desk ? [`### ${cell(v.title)}`, '', cell(v.summary), ''] : [`### ${cell(v.question)}`, ''];
+  if (desk && v.context) md.splice(2, 0, cell(v.context), '');
+  if (desk && v.follow?.length) md.push(v.follow.map((link) => '[' + cell(link.label) + '](index.html#v-' + link.view + (link.row == null ? '' : '/row-' + link.row) + ')').join(' · '), '');
   const facets = Object.entries(v.facets || {});
-  if (facets.length) md.push(facets.map(([k, x]) => `${k}: ${x}`).join(' · '), '');
+  if (!desk && facets.length) md.push(facets.map(([k, x]) => `${k}: ${x}`).join(' · '), '');
   if (v.mermaid) md.push('```mermaid', v.mermaidSource || v.mermaid, '```', '', `Legend: ${v.legend}`, '');
   const byId = (items, id) => items.find((x) => x.id === id);
   if (v.kind === 'structure') {
@@ -251,7 +291,9 @@ function guideView(v) {
     v.items.forEach((it, i) => md.push(`${v.ordered ? `${i + 1}.` : '-'} ${it}`));
   }
   const bullets = (items, none) => (items.length ? items.map((x) => `- ${x}`) : [none]);
-  md.push('', '**Leaves out**', '', ...bullets(v.leavesOut, 'Not stated.'), '', '**Not verified**', '', ...bullets(v.notVerified, 'None.'), '');
+  if (!desk || v.leavesOut.length) md.push('', '**Leaves out**', '', ...bullets(v.leavesOut, 'Not stated.'));
+  if (!desk || v.notVerified.length) md.push('', '**Not verified**', '', ...bullets(v.notVerified, 'None.'));
+  md.push('');
   return md.join('\n');
 }
 
@@ -261,7 +303,7 @@ function guide(data) {
   for (const s of data.sections) {
     md.push(`## ${s.title}`, '');
     if (s.text) md.push(s.text, '');
-    for (const v of s.views) md.push(guideView(v));
+    for (const v of s.views) md.push(guideView(v, data.layout === 'review-desk'));
   }
   return md.join('\n');
 }

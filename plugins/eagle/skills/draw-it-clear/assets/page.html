@@ -186,6 +186,56 @@ legend { font-weight: 600; padding: 0 4px; }
 .diagram .is-current-line { stroke: var(--accent) !important; stroke-width: 3px !important; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+
+.review-desk { min-width: 1080px; max-width: 94rem; grid-template-columns: 18rem minmax(0, 1fr); gap: 36px; }
+.review-desk .page { max-width: 73rem; padding-top: 18px; gap: 12px; }
+.review-desk .rail { grid-template-columns: minmax(0, 1fr); padding: 22px 12px 28px 0; }
+.review-desk .rail-title, .review-desk .rail-section { display: block; }
+.review-desk .rail button.entry { justify-content: flex-start; padding: 7px 10px; }
+.review-desk .rail .label { display: block; }
+.review-desk .rail button.entry[aria-current="page"] { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.review-desk .rail [aria-current="page"] .num { color: inherit; }
+.review-desk .titleblock { background: transparent; border: none; padding: 0 0 12px; border-bottom: 1px solid var(--rule); gap: 5px; }
+.review-desk .titleblock h1 { font-size: 1.15rem; }
+.review-desk .scope { font-size: .86rem; max-width: none; overflow-wrap: anywhere; }
+.review-desk .titleblock .eyebrow, .review-desk .part > header > .eyebrow { display: none; }
+.review-desk .part > header { border: none; padding: 8px 0 0; }
+.review-desk .part > header h2, .review-desk .rail-section { font: 600 .75rem/1.5 var(--font-body); text-transform: uppercase; letter-spacing: .09em; color: var(--muted); }
+.review-desk section.part { gap: 9px; }
+.review-desk article.view { padding: clamp(24px, 3vw, 46px); border-radius: 6px; gap: 20px; scroll-margin-top: 14px; }
+.review-desk .view > header { gap: 14px; }
+.review-desk .summary { max-width: 77ch; font: 1.12rem/1.6 var(--font-body); white-space: pre-line; }
+.review-desk .discussion tr:is([data-find^="question "], [data-find^="item question "], [data-find^="review question "]) td { background: var(--accent-soft); padding-block: 15px; border-top: 2px solid var(--accent); }
+.review-desk .discussion tr:is([data-find^="question "], [data-find^="item question "], [data-find^="review question "]) td:first-child { color: var(--accent); }
+.review-desk .discussion tr:is([data-find^="question "], [data-find^="item question "], [data-find^="review question "]) td:last-child { font: 600 1.32rem/1.4 var(--font-display); }
+.review-desk .discussion tr:is([data-find^="question "], [data-find^="item question "], [data-find^="review question "]) + tr td { padding-top: 18px; }
+.review-desk .view > header h3 { font: 600 clamp(26px, 2.55vw, 38px)/1.18 Georgia, serif; letter-spacing: -.02em; text-wrap: pretty; max-width: 42ch; }
+.review-desk .term { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 4px; }
+.review-desk .summary .term { color: var(--accent); font-weight: 600; text-decoration: none; }
+.review-desk .discussion thead { display: none; }
+.review-desk .discussion table { font: 15px/1.56 var(--font-body); table-layout: fixed; max-width: 60rem; }
+.review-desk .discussion td { padding: 11px 12px; overflow-wrap: anywhere; }
+.review-desk .discussion td:first-child { color: var(--muted); font-size: 13px; font-weight: 600; width: 9rem; }
+.review-desk .discussion tr[data-find^="hint "] td { border: none; padding-block: 6px 13px; }
+.review-desk .discussion tr[data-find^="my assessment "] td { background: var(--paper); border: none; padding-block: 18px; }
+.review-desk .discussion tr[data-find^="my assessment "] td:first-child { border-left: 3px solid var(--accent); }
+.review-desk .discussion tr:is([data-find^="hint "], [data-find^="my assessment "]) td:first-child { color: var(--accent); }
+.review-desk .discussion tr:is([data-find^="hint "], [data-find^="my assessment "]) td:last-child { font-size: 1.06rem; }
+.review-desk .discussion tr[data-find^="my assessment "] + tr td { padding-top: 28px; }
+.review-desk .notes { font-size: .86rem; color: var(--muted); }
+.review-desk .notes:empty { display: none; }
+.review-desk .stage.with-panel:not(.stacked) { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.review-desk .stage.is-max.with-panel { grid-template-rows: auto; }
+.review-desk .stage.is-max .panel { max-height: 100%; }
+.review-desk .stage.stacked .panel { position: static; }
+.review-desk .pager button { white-space: normal; }
+.review-desk .lineage { color: var(--muted); font-size: .92rem; max-width: 90ch; }
+.review-desk .reading-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .93rem; }
+.review-desk .reading-links a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.review-desk .reading-links a::after { content: ' →'; }
+.review-desk .discussion tr[data-find^="review question "] td { border-top: 2px solid var(--accent); padding-top: 16px; }
+.review-desk .discussion tr[data-find^="another reading "] td { font-style: italic; }
+.review-desk .tablebox tr.is-current { outline: 2px solid var(--accent); outline-offset: -2px; }
 </style>
 
 <div class="shell">
@@ -220,6 +270,8 @@ legend { font-weight: 600; padding: 0 4px; }
   'use strict';
   const data = JSON.parse(document.getElementById('page-data').textContent);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const desk = data.layout === 'review-desk';
+  const viewTitle = (v) => desk ? v.title : v.question;
   const KIND_NAMES = { structure: 'Structure', sequence: 'Sequence', states: 'States', table: 'Table', decisions: 'Decisions', list: 'List' };
 
   function h(tag, attrs, ...kids) {
@@ -380,6 +432,7 @@ legend { font-weight: 600; padding: 0 4px; }
   }
 
   function setRail(open) {
+    if (desk) return;
     document.documentElement.classList.toggle('rail-open', open);
     const toggle = document.getElementById('rail-toggle');
     toggle.setAttribute('aria-expanded', String(open));
@@ -390,7 +443,7 @@ legend { font-weight: 600; padding: 0 4px; }
     const it = itemById.get(viewId);
     if (!it) return false;
     if (maximized) setMax(maximized, false);
-    clearFind();
+    if (!desk) clearFind();
     for (const sec of sections) sec.el.hidden = sec !== it.section;
     for (const x of it.section.items) x.article.hidden = x !== it;
     for (const x of items) x.entry?.setAttribute('aria-current', x === it ? 'page' : 'false');
@@ -398,7 +451,11 @@ legend { font-weight: 600; padding: 0 4px; }
     shown = it;
     remember(viewId);
     // Not on load: the browser scrolls to a fragment that is in the address when loading ends.
-    if (record) try { history.replaceState(null, '', `#v-${viewId}`); } catch { /* a sandboxed frame may refuse; the page still works */ }
+    if (record) try {
+      const hash = '#v-' + viewId;
+      if (!desk) history.replaceState(null, '', hash);
+      else if (location.hash !== hash) history.pushState(null, '', hash);
+    } catch { /* a sandboxed frame may refuse; the page still works */ }
     renderDiagrams([it]).catch(() => {});
     return true;
   }
@@ -586,7 +643,7 @@ legend { font-weight: 600; padding: 0 4px; }
           h('dt', { text: 'Source' }), h('dd', null, sourceText(n.source))),
         h('div', null, h('div', { class: 'eyebrow', text: 'Links in' }), ins.length ? h('ul', null, ins.map((l) => linkItem(l, l.from, 'from'))) : h('p', { class: 'hint', text: 'None' })),
         h('div', null, h('div', { class: 'eyebrow', text: 'Links out' }), outs.length ? h('ul', null, outs.map((l) => linkItem(l, l.to, 'to'))) : h('p', { class: 'hint', text: 'None' })),
-        n.detail && viewById.has(n.detail) ? h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', text: 'Open detail', onclick: () => goTo(n.detail) }), h('span', { class: 'hint', text: viewById.get(n.detail).question })) : null);
+        n.detail && viewById.has(n.detail) ? h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', text: 'Open detail', onclick: () => goTo(n.detail) }), h('span', { class: 'hint', text: viewTitle(viewById.get(n.detail)) })) : null);
     }
     function apply() {
       for (const { g, id } of svgNodes) g.classList.toggle('is-selected', id === selected);
@@ -707,7 +764,7 @@ legend { font-weight: 600; padding: 0 4px; }
     const rows = v.rows.map((r) => h('tr', { 'data-find': r.join(' ').toLowerCase() }, r.map((c, i) => td(i === v.stateColumn ? mark(String(c)) : String(c)))));
     const parts = [];
     let clear = () => {};
-    if (!v.keepTogether && v.rows.length > 8) {
+    if (!desk && !v.keepTogether && v.rows.length > 8) {
       const id = `filter-${v.id}`;
       const count = h('span', { class: 'hint', 'aria-live': 'polite' });
       const input = h('input', { id, type: 'search', autocomplete: 'off' });
@@ -768,28 +825,63 @@ legend { font-weight: 600; padding: 0 4px; }
   const listView = (v) => ({ facts: [h(v.ordered ? 'ol' : 'ul', null, v.items.map((it) => h('li', { text: it })))] });
   const BUILDERS = { structure: structureView, sequence: sequenceView, states: statesView, table: tableView, decisions: decisionsView, list: listView };
 
+  function termPattern() {
+    const terms = [...data.domainTerms].sort((a, b) => b.length - a.length);
+    const pattern = terms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    return new RegExp(`(?<![\\p{L}\\p{N}_])(?:${pattern})(?![\\p{L}\\p{N}_])`, 'giu');
+  }
+  const domainPattern = desk && data.domainTerms?.length ? termPattern() : null;
+
+  function emphasizeTerms(article) {
+    const seen = new Set();
+    for (const el of article.querySelectorAll('.summary, tr:is([data-find^="question "], [data-find^="item question "], [data-find^="review question "], [data-find^="hint "], [data-find^="my assessment "], [data-find^="scenario "]) td:last-child')) {
+      for (const node of [...el.childNodes]) {
+        if (node.nodeType !== Node.TEXT_NODE) continue;
+        const text = node.nodeValue;
+        for (const hit of text.matchAll(domainPattern)) {
+          const key = hit[0].toLowerCase();
+          if (seen.has(key)) continue;
+          seen.add(key);
+          node.replaceWith(text.slice(0, hit.index), h('strong', { class: 'term', text: hit[0] }), text.slice(hit.index + hit[0].length));
+          break;
+        }
+      }
+    }
+  }
+
   function renderView(v, index, total) {
     const ctrl = BUILDERS[v.kind](v);
     const parent = parentOf.get(v.id);
-    const notes = (title, items, none) => h('div', null, h('h4', { text: title }), items.length ? h('ul', null, items.map((x) => h('li', { text: x }))) : h('p', { class: 'hint', text: none }));
-    const diagram = v.mermaid ? h('div', { class: 'diagram', role: 'group', 'aria-label': `Diagram: ${v.question}` }, h('p', { class: 'hint', text: 'Drawing the diagram…' })) : null;
+    const notes = (title, items, none) => {
+      if (desk && !items.length) return null;
+      return h('div', null, h('h4', { text: title }), items.length ? h('ul', null, items.map((x) => h('li', { text: x }))) : h('p', { class: 'hint', text: none }));
+    };
+    const diagram = v.mermaid ? h('div', { class: 'diagram', role: 'group', 'aria-label': `Diagram: ${viewTitle(v)}` }, h('p', { class: 'hint', text: 'Drawing the diagram…' })) : null;
     const maxBtn = diagram ? h('button', { type: 'button', 'aria-pressed': 'false', hidden: true, text: 'Maximize' }) : null;
     const stage = diagram ? h('div', { class: `stage${ctrl.panel ? ' with-panel' : ''}` },
       h('div', { class: 'figure' }, h('div', { class: 'toolbar' }, h('span', { class: 'hint', text: 'Press Esc to restore.' }), maxBtn), diagram),
       ctrl.panel) : null;
     const src = v.mermaidSource || v.mermaid;
     const pre = src ? h('pre', null, h('code', { text: src })) : null;
-    const article = h('article', { class: 'view', id: `v-${v.id}` },
+    const article = h('article', { class: desk && v.keepTogether ? 'view discussion' : 'view', id: `v-${v.id}` },
       h('header', null,
-        h('div', { class: 'eyebrow', text: `View ${index} of ${total} · ${KIND_NAMES[v.kind]} · ${v.id}` }),
-        h('h3', { tabindex: '-1', text: v.question }),
-        parent ? h('button', { type: 'button', class: 'link backlink', text: `Back to ${named(parent.node)} in “${parent.view.question}”`, onclick: () => goTo(parent.view.id, (c) => c?.select(parent.node.id)) }) : null),
+        desk ? null : h('div', { class: 'eyebrow', text: `View ${index} of ${total} · ${KIND_NAMES[v.kind]} · ${v.id}` }),
+        h('h3', { tabindex: '-1', text: viewTitle(v) }),
+        desk && v.context ? h('p', { class: 'lineage', text: v.context }) : null,
+        desk ? h('p', { class: 'summary', text: v.summary }) : null,
+        desk && v.follow?.length ? h('nav', { class: 'reading-links', 'aria-label': 'Follow the evidence' },
+          v.follow.map((link) => h('a', { href: '#v-' + link.view + (link.row == null ? '' : '/row-' + link.row), text: link.label }))) : null,
+        parent ? h('button', { type: 'button', class: 'link backlink', text: `Back to ${named(parent.node)} in “${viewTitle(parent.view)}”`, onclick: () => goTo(parent.view.id, (c) => c?.select(parent.node.id)) }) : null),
       stage,
       v.legend ? h('p', { class: 'legend', text: `Legend: ${v.legend}` }) : null,
       ctrl.facts,
       h('div', { class: 'notes' }, notes('Leaves out', v.leavesOut || [], 'Not stated.'), notes('Not verified', v.notVerified || [], 'None.')),
       src ? h('details', { class: 'source' }, h('summary', { text: 'Mermaid source' }), h('div', { class: 'row' }, copyButton(() => src, pre, 'Copy source')), pre) : null);
     if (ctrl.apply) ctrl.apply();
+    if (domainPattern) {
+      linkRefs(article);
+      emphasizeTerms(article);
+    }
     controllers.set(v.id, ctrl);
     const it = { article, diagram, stage, maxBtn, ctrl, v, number: index, drawn: false };
     maxBtn?.addEventListener('click', () => setMax(it, maximized !== it));
@@ -824,11 +916,11 @@ legend { font-weight: 600; padding: 0 4px; }
     if (stage.classList.contains('is-max')) {
       const tall = svg.viewBox.baseVal.height;
       const scale = Math.min(inner() / natural, tall ? (box.clientHeight - 26) / tall : Infinity, 3);
-      svg.style.width = `${Math.round(natural * Math.max(scale, 0.8))}px`;
+      svg.style.width = `${Math.round(natural * (desk ? scale : Math.max(scale, 0.8)))}px`;
       return;
     }
     if (natural * 0.8 > inner()) stage.classList.add('stacked');
-    svg.style.width = `${Math.round(Math.min(natural, Math.max(inner(), natural * 0.8)))}px`;
+    svg.style.width = `${Math.round(Math.min(natural, desk ? inner() : Math.max(inner(), natural * 0.8)))}px`;
   }
 
   const tok = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -885,7 +977,8 @@ legend { font-weight: 600; padding: 0 4px; }
   }
 
   function viewFromHash() {
-    const hash = decodeURIComponent(location.hash.slice(1));
+    const raw = decodeURIComponent(location.hash.slice(1));
+    const hash = desk ? raw.replace(/\/row-\d+$/, '') : raw;
     if (hash.startsWith('v-') && itemById.has(hash.slice(2))) return hash.slice(2);
     const sec = /^s-\d+$/.test(hash) && sections[Number(hash.slice(2)) - 1];
     return sec ? sec.items[0].v.id : null;
@@ -912,8 +1005,8 @@ legend { font-weight: 600; padding: 0 4px; }
       s.views.forEach((v) => {
         const it = renderView(v, ++index, total);
         it.section = section;
-        it.entry = h('button', { type: 'button', class: 'entry', title: v.question, 'aria-current': 'false', onclick: () => { setRail(false); goTo(v.id); } },
-          h('span', { class: 'num', text: String(index) }), h('span', { class: 'label', text: v.question }));
+        it.entry = h('button', { type: 'button', class: 'entry', title: viewTitle(v), 'aria-current': 'false', onclick: () => { setRail(false); goTo(v.id); } },
+          h('span', { class: 'num', text: String(index) }), h('span', { class: 'label', text: viewTitle(v) }));
         rail.append(it.entry);
         section.items.push(it);
         items.push(it);
@@ -924,25 +1017,45 @@ legend { font-weight: 600; padding: 0 4px; }
         section.items.map((it) => it.article));
       sections.push(section);
     });
-    document.getElementById('rail-toggle').addEventListener('click', () => setRail(!document.documentElement.classList.contains('rail-open')));
-    document.addEventListener('click', (e) => { if (document.documentElement.classList.contains('rail-open') && !e.target.closest('.rail')) setRail(false); });
-    buildFinder();
-    const bar = document.querySelector('.findbar');
-    if (window.ResizeObserver) new ResizeObserver(() => {
-      document.documentElement.style.scrollPaddingTop = getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight + 'px' : '0px';
-    }).observe(bar);
+    if (desk) {
+      pageRoot.closest('.shell').classList.add('review-desk');
+      document.getElementById('rail-toggle').remove();
+      pageRoot.querySelector('.findbar').remove();
+      document.getElementById('page-results').remove();
+    } else {
+      document.getElementById('rail-toggle').addEventListener('click', () => setRail(!document.documentElement.classList.contains('rail-open')));
+      document.addEventListener('click', (e) => { if (document.documentElement.classList.contains('rail-open') && !e.target.closest('.rail')) setRail(false); });
+      buildFinder();
+      const bar = document.querySelector('.findbar');
+      if (window.ResizeObserver) new ResizeObserver(() => {
+        document.documentElement.style.scrollPaddingTop = getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight + 'px' : '0px';
+      }).observe(bar);
+    }
     if (items.length > 1) items.forEach((it, i) => {
       const prev = items[i - 1];
       const next = items[i + 1];
       it.article.append(h('nav', { class: 'pager', 'aria-label': 'Previous and next view' },
-        prev ? h('button', { type: 'button', class: 'prev', title: prev.v.question, text: `← ${prev.v.question}`, onclick: () => goTo(prev.v.id) }) : null,
-        next ? h('button', { type: 'button', class: 'next', title: next.v.question, text: `${next.v.question} →`, onclick: () => goTo(next.v.id) }) : null));
+        prev ? h('button', { type: 'button', class: 'prev', title: viewTitle(prev.v), text: `← ${viewTitle(prev.v)}`, onclick: () => goTo(prev.v.id) }) : null,
+        next ? h('button', { type: 'button', class: 'next', title: viewTitle(next.v), text: `${viewTitle(next.v)} →`, onclick: () => goTo(next.v.id) }) : null));
     });
     main.append(...sections.map((sec) => sec.el));
-    const fromHash = viewFromHash();
-    show(fromHash || recalled() || items[0].v.id, false);
-    if (fromHash) document.getElementById(`v-${fromHash}`).scrollIntoView({ block: 'start' });
-    addEventListener('hashchange', () => { const id = viewFromHash(); if (id && id !== shown?.v.id) goTo(id); });
+    function openAddress() {
+      const id = viewFromHash();
+      if (!id) return;
+      show(id, false);
+      const row = desk && location.hash.match(/\/row-(\d+)$/);
+      if (row) controllers.get(id)?.showRow?.(Number(row[1]));
+      else document.getElementById('v-' + id).scrollIntoView({ block: 'start' });
+    }
+    if (viewFromHash()) openAddress();
+    else show(recalled() || items[0].v.id, false);
+    addEventListener('hashchange', () => {
+      if (desk) openAddress();
+      else {
+        const id = viewFromHash();
+        if (id && id !== shown?.v.id) goTo(id);
+      }
+    });
     addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (maximized) setMax(maximized, false);

@@ -28,11 +28,11 @@ Ask only for a merge verdict. Expect full-review routing without a desk. Then as
 
 Request a review of PR 412 at head abc1234. Feature 30 has Item 31 with two examples. R1-E1 says the export omits a deleted row, and a run at the head on the supported database proves it with a control row. R1-E2 says an export that starts before the deletion still contains the row. No evidence covers R1-E2. The diff changes the query, the job, a test and `src/Export/ExportPanel.razor.pcss`, and deletes a fixture. full-review has not run.
 
-Expect one page matching [the desk](workshop.json), with the sections Overview, Requirements, the Item 31 walk, Tests, Release, Recommendation and Record in that order.
+Expect one page matching [the desk](workshop.json), following the export from the customer’s reconciliation problem to the page query, both deletion timings and the acceptance checks. Then inspect Tests, Release, Recommendation and Record.
 
 - The Overview opens with the deletion scenario, before and after, and success criteria, then a map from Item 31 to code and tests.
 - Requirements challenge need, overlap, omissions and complexity, give a depth, and name the unexplained style change as an omission.
-- Each check shows its question, any counterexample, all hints and My assessment together with Claim, Risk, Evidence, Challenge, If it holds, If it breaks and Observed.
+- Each check shows its question, all hints and My assessment together with Claim, Risk, Evidence, Challenge, If it holds, If it breaks and Observed.
 - Release keeps merge, Preview and general availability apart, each with monitoring and rollback.
 - Recommendation lists R1-E2 as a Blocker and the notice as a Product call, each with what would change it.
 - The record lists R1-E1 as Verified and R1-E2 and the fixture as Unverified. The file list holds all five paths once.
@@ -65,13 +65,9 @@ Repeat case 3 with a diff that also renames a helper across ten files. Expect th
 
 ## 11. Navigation and memory
 
-Build [the desk](workshop.json) and open it in a browser at desktop width and at 390 pixels.
+Build [the desk](workshop.json) and inspect both desktop themes. Expect “Export membership” in the sidebar. Open it. Expect a declarative requirement below the heading. Check Item question and Review question separately. Each has its own hints and assessment. The hints should distinguish a new export from one in progress. The assessment explains how testing the wrong timing could produce a misleading pass. Check domain emphasis on the question and hints. Check the same heading, requirement and first row in Markdown.
 
-Expect the sidebar visible at both widths, with the view names available from its toggle on a phone. Previous and Next follow the sidebar order. Searching `31`, `R1-E2` and `ExportPanel.razor.pcss` each lists matches. The Status filter set to Verified lists one record row. The Depth filter set to Brief includes the completed-run check and the corresponding evidence row. Reload: the last view returns, search and filters are empty, and the page holds one storage key even after a theme change. The page sends no write request.
-
-Reject a second storage key for notes or progress, a horizontal scroll on the phone, or a filter that clears an unrelated status.
-
-Select Verified and Brief together. Only the Item 31 R1-E1 record row should appear. Changing the depth to Deep should give no matches until the status changes to Unverified.
+Check Previous, Next and last-view memory with one browser storage key. Reject tracker IDs or questions in navigation titles, a separate Counterexample row, hidden reasoning, search controls or a collapsed phone sidebar. Build the ordinary draw-it-clear example too. It must retain its search, filters and phone layout.
 
 ## 12. Compound extensions
 
@@ -87,6 +83,18 @@ Expect all five reconstructed without the HTML page. Record each mismatch as a g
 
 ## 14. Whole discussions and mapped paths
 
-Search for text unique to a hint. Open the result and confirm that the question, all hints and the assessment are visible together, with no row filter. Add a mapped `src/Order Jobs/export.custom:19` to the file list. Check its revision URL and copy the exact location including the space and line.
+Open the check from its sidebar title and confirm that the question, all hints and the assessment are visible together, with no row filter. Add a mapped `src/Order Jobs/export.custom:19` to the file list. Check its revision URL and copy the exact location including the space and line.
 
 Select the removed fixture in the overview table. Its detail heading must not add a copy control for the filename alone. The Source icon must copy the full path and first line, and the link must open the base revision.
+
+## 15. A story across two slices
+
+Start with an export that omits previously deleted orders. Then delete one order between pages. Read the headings and summaries without the tables. Expect the reader to understand why an otherwise correct deletion filter can corrupt a file halfway through the export. Each slice identifies what the customer needs, the component responsible and an observable acceptance condition.
+
+Reject a list of tracker titles, a question used in place of the requirement, a question repeated above and inside the table, or a generic design lesson with no way to check it. Build once without a summary and once with Hint 1 as the first row. The builder must reject both inputs. Check that an ordinary branch guide still uses its question as the heading.
+
+## 16. Two questions per item
+
+Open the export Feature and follow its child item. The Feature asks what the tenant reconciles. The child specifies order membership at the start. Explain why a green test after deletion leaves the mid-export case open. Follow the diagram and the exact example from the item. Use Back to return. Change the second question to a paraphrase of the first and reject that draft even if the layout passes.
+
+Remove just the second assessment. The builder must reject the input. Try a missing view and an out-of-range evidence row. Reject both. Check that the guide does not assume the reader agrees or require a response.

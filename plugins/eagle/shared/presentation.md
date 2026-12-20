@@ -15,18 +15,18 @@ Route on the request, not on its keywords. If a request combines purposes, serve
 
 ## One purpose per view
 
-- Title each view with the one question it answers.
+- Give each view one purpose. Review desks use a short domain title and a statement of the requirement. The question opens the discussion table. Other guides use the question as their title.
 - Put a decision, a check and a diagram in separate views. A check may link to a diagram view. It does not embed one.
 - Keep the section order of the entry point that owns the page:
   - A branch guide uses the seven sections of `draw-it-clear`.
-  - A review desk uses Overview, Requirements, its walks, Tests, Release, Recommendation and Record.
+  - A review desk starts with the owning Epic or Features, traces their child items and connects them to slices and components. Each walk connects a requirement to its use case and acceptance examples. Tests, Release, Recommendation and Record follow.
   - Design Desk uses its review order.
   Do not mix sections from different entry points on one page.
 - For multi-view guides, link the reading order in the handoff using `index.html#v-<id>`. For Design Desk, name the entry and link the page.
 
 ## Shared navigation
 
-The `draw-it-clear` page template owns navigation for every page it builds, including review desks: the permanent sidebar, Previous and Next, search across views, filters, tracker links, copy icons and the phone layout. It remembers only the last view shown, in one browser storage key. Skills supply data, such as `facets` and `stateColumn`, and never fork the template. Review-specific traceability, statuses and release rules stay in `review-desk`. The tracker owns comments, decisions and approvals.
+The `draw-it-clear` template owns navigation, tracker links, copy icons and the last view in one browser storage key. Review desks use a permanent desktop sidebar and short titles for Previous and Next. Other guides keep search, filters and the phone layout. Skills supply data through the shared builder. The tracker owns comments, decisions and approvals.
 
 ## PR references
 
