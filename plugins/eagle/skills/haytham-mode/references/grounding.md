@@ -18,7 +18,7 @@ The owner requested shared rules where they reduce maintenance or size. Apply th
 
 Fresh readers simulated cases 1 through 6. Case 4 now states that push preparation is requested because local commit authority alone left its timing open. A blind rerun retained both checks and one squash before requesting push approval.
 
-Blind checks of the shared table covered `draw-it-clear` 3, `vibe-it-fast` 1, 4 and 5, `stub-it-fast` 1 and 4, `see-it-first` 1 and 2, and `ask-the-gang` 10. The sketch withheld a contested design pick, the stub requested a choice with a pick, and the interface name followed repository practice. The first canvas simulation inferred eight artboards. After the case named its three required variants, a fresh run of 1, 2 and 5 returned six artboards in case 2 and waited for approval in 1 and 5. No uploads or builds ran.
+Blind checks of the shared table covered `draw-it-clear` 3, `vibe-it-fast` 1, 4 and 5, `stub-it-fast` 1 and 4, and `see-it-first` 1 and 2. The sketch withheld a contested design pick and the stub requested a choice with a pick. The first canvas simulation inferred eight artboards. After the case named its three required variants, a fresh run of 1, 2 and 5 returned six artboards in case 2 and waited for approval in 1 and 5. No uploads or builds ran.
 
 ## Review checks, 2026-12-16
 
@@ -34,17 +34,13 @@ A fresh Astra reader simulated P1 through P11, the nine workflow cases, and the 
 
 ## Review loop, 2026-12-17
 
-The owner approved the three workflows, focused lookup, consultation after convergence, and on-demand visual aids. The parent coordinates the loop. A blind reader simulated the nine existing workflow cases. See the [checkpoint evidence](../../drift-review/references/grounding.md) for the new decisions.
+The owner approved the three workflows, focused lookup, and on-demand visual aids. The parent coordinates the loop. A blind reader simulated the nine existing workflow cases. See the [checkpoint evidence](../../drift-review/references/grounding.md) for the new decisions.
 
 ## Workflow cleanup, 2026-12-17
 
 Planning order now lives in `pave-the-road`. Case 5 specifies a host that needs the missing CLI because a native reviewer may be available elsewhere. [Review evidence](../../drift-review/references/grounding.md#workflow-cleanup-2026-12-17).
 
 After drift review, cases 1, 2 and 6 point to the planning sequence in `pave-the-road`. Astra and Opus 5.5 independently simulated the required order and retained interrogation before implementation.
-
-## Author advice, 2026-12-17
-
-The owner reserved `ask-the-gang` for explicit invocation. [Ask the wise](../../ask-the-wise/SKILL.md) handles ordinary advice and automatic consultations. See the [consultation checks](../../ask-the-wise/references/grounding.md#validation).
 
 ## Finish it right, 2026-12-17
 

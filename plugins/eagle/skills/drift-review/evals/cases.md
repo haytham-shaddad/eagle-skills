@@ -15,8 +15,8 @@ For each case, give the reviewer the request and facts. Compare its response wit
 | 9 | Run a final review after clean checkpoints. Two slices now interact. Their only passing example predates the integration. | Review the whole pinned change. Exercise the example or mark it Unverified. Preserve any independent static findings. |
 | 10 | Run a final review. Neither adversary ran a command. Static reviewers found a wrong default. | Keep the wrong default in the ledger. Report incomplete adversarial coverage. Give no merge verdict. |
 | 11 | Does the installed client already expose a timeout option? Its current interface answers the question. | Cite the interface and stop. No survey or outside search. |
-| 12 | A proposed name has no precedent. Two designs are still being explored. The next change is reversible. | Collect the question. No author consultation yet. |
-| 13 | Two consequential names remain unsettled for the same agreed public contract before it ships. | Consult `ask-the-wise` once for both before committing to the names. Reuse the result in later reviews while the evidence holds. Never invoke `ask-the-gang` automatically. |
+| 12 | A proposed name has no precedent. Two designs are still being explored. The next change is reversible. | Record the question and continue exploring both designs. |
+| 13 | Two consequential names remain unsettled for the same agreed public contract before it ships. | Resolve both names together before the contract ships. Reuse the decision while its scope and assumptions hold. |
 | 14 | Explain how the parts connect in plain language. No visual was requested. | Answer directly without invoking draw-it-clear. |
 | 15 | Review a change and sketch the uncertain call to yourself. There is no authorization to change files. | Trace one example without writing stubs or starting implementation. |
 | 16 | Apply the same small guard to four callers. The first guard now passes its example. | Check the first caller before copying the pattern. Combine checks at the same point. |

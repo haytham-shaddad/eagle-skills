@@ -15,7 +15,6 @@ Apply `pstack:poteto-mode`, with these preferences taking precedence. Follow pro
 - Plan and revisit changed assumptions with [pave-the-road](../pave-the-road/SKILL.md). Its design interrogation is authorized. Use `find-its-shape` for placement, types and vocabulary.
 - Use `find-its-tests` before adding or reviewing tests, and pass its list to delegates. Run existing tests first. Add coverage when required or when a concrete regression would otherwise escape.
 - Use `drift-review` during implementation. Run `finish-it-right` once on completed work before handoff or final review. Run `full-review` only when requested or agreed. Triage other findings once with `earn-its-hold` unless already triaged. Review alone never authorizes fixes.
-- Use [ask-the-wise](../ask-the-wise/SKILL.md) for author advice and follow its [consultation rule](../ask-the-wise/references/when-to-consult.md). Use `ask-the-gang` only on explicit invocation.
 - On request, use `draw-it-clear` for guides, `vibe-it-fast` for sketches and `see-it-first` for screen previews. Run a requested `stub-it-fast` after design checks and before implementation.
 
 When linked public names, types or patterns need a human choice, use [Design Desk](../design-desk/SKILL.md) before the first dependent edit. Keep a single clear choice inline. Follow the owner’s request for a canvas or a question at a time. Reuse the same decisions in planning and review. Do not add an approval round for routine matches.

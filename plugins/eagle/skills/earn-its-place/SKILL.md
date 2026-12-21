@@ -45,7 +45,7 @@ For a skeleton, favor visible progress with little code to maintain. For hardeni
 
 ## 7. Recommend
 
-Apply the [consultation rule](../ask-the-wise/references/when-to-consult.md) once before deciding. Reuse prior answers.
+Check open design questions that could change the recommendation. Reuse earlier answers while their scope and assumptions hold.
 
 1. If the outcome is only a quality label like "scalable", **Ask** for the scenario.
 2. **Check** decisive unknown gate facts read-only. Propose a bounded probe under existing permissions if needed.

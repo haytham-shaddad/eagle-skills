@@ -13,7 +13,7 @@ Without a live change, report current harm, whether the prior decision still app
 
 Group duplicates by mechanism and keep their sources. Split independent failures. Send unsupported claims back to the finder. Carry a sourced conditional failure into step 2.
 
-Check repository instructions, requirements, and [relevant records](references/lookup.md), including resolved items. Report the search scope and gaps. After consolidation, apply the [consultation rule](../ask-the-wise/references/when-to-consult.md) once to unsettled type, function, or naming questions. Advice alone establishes neither harm nor a precedent.
+Check repository instructions, requirements, and [relevant records](references/lookup.md), including resolved items. Report the search scope and gaps. After grouping findings, check open questions about types, functions, and names against documented conventions and precedents. Advice alone establishes neither harm nor a precedent. Wait until triage before choosing a remedy.
 
 - Drop a claim when current evidence shows it resolved, refuted, or no longer applicable, and propose updating the record. Closure alone proves nothing.
 - **Recorded** preserves an authorized Accept or Follow up for the same instance. Cite the decision, the scope it covers, its harm and evidence class, and current proof that its assumption holds. Skip repeat triage. A ticket or proposed decision alone is not enough.

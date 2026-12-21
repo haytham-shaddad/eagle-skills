@@ -100,8 +100,4 @@ The review asked for the earlier inputs and a planning lookup independent of mer
 
 ## Review loop, 2026-12-17
 
-The owner requested consultation after convergence. The design review identified step 7 as the last point to apply the [consultation rule](../../ask-the-wise/references/when-to-consult.md) before the affected recommendations.
-
-## Author advice, 2026-12-17
-
-The [consultation rule](../../ask-the-wise/references/when-to-consult.md) now sends open questions to `ask-the-wise`. Step 7 still owns the outcomes. See the [consultation checks](../../ask-the-wise/references/grounding.md#validation).
+The design review identified step 7 as the last point to check open design questions before making a recommendation.
