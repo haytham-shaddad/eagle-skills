@@ -70,3 +70,9 @@ Separate Opus 5.6 and Astra 6.3 audits used Anthropic's prompt audit guide and O
 - Replies include tradeoffs and a next action only when they matter.
 
 Opus 5.6 and Astra 6.3, both at medium effort, answered the listed cases without the expected outcomes. All matched. [Cases](../evals/cases.md) 3, 4, 7 and 10 to 15, and [principles](../evals/principles.md) P12 and P14 to P18. Both readers noted that "a new change" could include a typo. It now reads "a change the tests could detect". A fresh Opus 5.6 reader matched case 15 on the final wording. It also chose to rerun the suite after a code change the suite covers.
+
+## Cleanup before a push, 2026-12-22
+
+The owner decided that `pstack:deslop` and `pstack:no-comments` edits need no separate commit approval or drift review when they keep behavior. A review before commit had found that the rules covered only the squash and the formatter's changes.
+
+A fresh Opus 5.6 reader matched [cases](../evals/cases.md) 10, 16 and 17 without the expected outcomes. It found one gap: no rule says what to do when push preparation finds committed work with no review on record. That stays open.

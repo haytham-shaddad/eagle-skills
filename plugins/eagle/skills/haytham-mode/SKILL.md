@@ -49,7 +49,7 @@ Keep one agreed resume point across sessions. Link evidence. Record scope, decis
 
 Draft, commit, push and post each need separate authority. A review report may include draft comments and follow-up records. Posting them or creating work items needs a separate request. Preserve restrictions across handoffs. Draft standing instructions and settings for review unless the exact change is authorized.
 
-With commit approval, use `fixup!` for corrections to earlier unpushed commits, and stop there for local approval. When preparing to push, run `pstack:deslop` and `pstack:no-comments` on the branch diff unless waived, squash fixups once, then get push approval. A request to prepare a push or open a PR covers that squash and a commit of the formatter's changes, for unpushed commits only. Rewriting pushed commits needs separate approval.
+With commit approval, use `fixup!` for corrections to earlier unpushed commits, and stop there for local approval. When preparing to push, run `pstack:deslop` and `pstack:no-comments` on the branch diff unless waived, squash fixups once, then get push approval. A request to prepare a push or open a PR covers that squash and commits of the formatter's changes and of `pstack:deslop` and `pstack:no-comments` edits that keep behavior, for unpushed commits only. Rewriting pushed commits needs separate approval.
 
 ## Enforce repeated corrections
 

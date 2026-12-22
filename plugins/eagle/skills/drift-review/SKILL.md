@@ -9,7 +9,7 @@ description: "Review work in progress across configured providers against featur
 
 Review only. Apply [eyes on the prize](../principle-eyes-on-the-prize/SKILL.md) to the work so far. Before refining the next increment, look for work the feature no longer needs.
 
-Skip this review for a commit that only applies formatting, squashes reviewed commits, or fixes review findings without changing the design. Check those fixes yourself.
+Skip this review for a commit that only applies formatting, applies `pstack:deslop` or `pstack:no-comments` edits that keep behavior, squashes reviewed commits, or fixes review findings without changing the design. Check those fixes yourself.
 
 ## 1. Identify the checkpoint
 
