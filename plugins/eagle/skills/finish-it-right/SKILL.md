@@ -23,7 +23,7 @@ Before deleting dead work, check indirect callers, registration and public contr
 
 ## 4. Verify the result
 
-Apply each authorized improvement you can verify, and recheck after each one. On a regression, undo only your simplification, rerun and report. Inspect the final diff for scope.
+Apply each authorized improvement you can verify, and recheck it with the narrowest check that covers it. Run the full required checks once, after the last improvement. On a regression, undo only the simplification that caused it, rerun and report. Inspect the final diff for scope.
 
 Report meaningful changes and evidence, or say why nothing changed. Separate bugs, behavior changes and broader redesigns, each with its cost. Leave final review, commits and publication to the caller.
 

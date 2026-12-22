@@ -25,3 +25,11 @@ The owner approved retaining an explicit reviewer choice across checkpoints in t
 ## Design Desk, 2026-12-19
 
 The owner requested linked choices before edits and a comparison against actual code during review. See the [decision and verification record](../../design-desk/references/grounding.md).
+
+## Review timing, 2026-12-22
+
+The owner set two triggers, before committing and before reusing uncommitted design or code. They replace the review after each meaningful increment and before every copy. The owner also approved skipping formatting, squashes of reviewed commits, and review fixes that keep the design.
+
+The owner decided that an unavailable reviewer holds only the review and dependent work. Reports stay outside every worktree until all reviewers finish, then move to the repository's folder.
+
+Opus 5.6 and Astra 6.3, both at medium effort, answered the listed cases without the expected outcomes. All matched. Cases 6, 16, 18, 19, 23 to 25 and 34 to 40. Case 18 now states that the commit is next. The description was then limited to fixes that change the design, and a fresh Opus 5.6 reader matched cases 35 and 36 on the final wording.

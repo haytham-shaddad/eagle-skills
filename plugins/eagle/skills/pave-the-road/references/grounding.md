@@ -15,3 +15,7 @@ This skill now owns the planning sequence, including the design checks previousl
 ## Design Desk, 2026-12-19
 
 The owner requested linked choices before edits and a comparison against actual code during review. See the [decision and verification record](../../design-desk/references/grounding.md).
+
+## Review timing, 2026-12-22
+
+The owner's [two review triggers](../../drift-review/references/grounding.md#review-timing-2026-12-22) replace the earlier rule to review the first instance before copying even a small change. A first instance that is not committed still gets a review before reuse.

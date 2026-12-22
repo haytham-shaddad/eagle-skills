@@ -41,3 +41,7 @@ A fresh Astra reader at medium effort simulated [cases A–J](../evals/cases.md)
 The owner asked Opus to correct gaps between the opening prompt and the steps. Opus 5.5 proposed reviewing the whole solution before local cleanup, covering all task deliverables and addressing shortcuts even without a local precedent. The pass can remove a whole mechanism or bring a split responsibility together. It preserves the existing scope and review limits. Tests tied only to discarded implementation details can go while coverage of required behavior stays.
 
 A fresh Astra reader at medium effort simulated [cases A–P](../evals/cases.md) without expected answers. The decisions matched across the 16 scenarios, including removing a whole mechanism, protecting error coverage, restoring a disabled check and consolidating one rule across different implementations. The reader proposed removing the obsolete README section and checking the documentation in M, without explicitly mentioning replacement text. These checks exercise instruction interpretation only.
+
+## One full run, 2026-12-22
+
+The prompt audit found that a full recheck after each simplification repeats work. The owner approved a narrow recheck for each one and the full required checks once. Opus 5.6 and Astra 6.3, both at medium effort, answered the listed cases without the expected outcomes. All matched. Cases A, E, K, P and Q.

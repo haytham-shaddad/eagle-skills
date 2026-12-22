@@ -13,8 +13,8 @@ Apply `pstack:poteto-mode`, with these preferences taking precedence. Follow pro
 
 - Start with `pace-it-safe` on approval, for unattended work, or before unrequested work. Apply `principle-decision-ownership` throughout. Carry approved work through verification.
 - Plan and revisit changed assumptions with [pave-the-road](../pave-the-road/SKILL.md). Its design interrogation is authorized. Use `find-its-shape` for placement, types and vocabulary.
-- Use `find-its-tests` before adding or reviewing tests, and pass its list to delegates. Run existing tests first. Add coverage when required or when a concrete regression would otherwise escape.
-- Use `drift-review` during implementation. Run `finish-it-right` once on completed work before handoff or final review. Run `full-review` only when requested or agreed. Triage other findings once with `earn-its-hold` unless already triaged. Review alone never authorizes fixes.
+- Use `find-its-tests` before adding or reviewing tests, and pass its list to delegates. Run existing tests first. Add coverage when required or when a concrete regression would otherwise escape. Run the tests for what you changed, then the full suite once at the end. Repeat or broaden a passing run only for a change the tests could detect, a failure, an open doubt, or a risky change such as a migration.
+- Use `drift-review` before committing and before reusing uncommitted design or code. The review ends at its recommendation. When it says Continue, resume the approved work without asking again. Run `finish-it-right` once on completed work before handoff or final review. Run `full-review` only when requested or agreed. Triage other findings once with `earn-its-hold` unless already triaged. Review alone never authorizes fixes.
 - On request, use `draw-it-clear` for guides, `vibe-it-fast` for sketches and `see-it-first` for screen previews. Run a requested `stub-it-fast` after design checks and before implementation.
 
 When linked public names, types or patterns need a human choice, use [Design Desk](../design-desk/SKILL.md) before the first dependent edit. Keep a single clear choice inline. Follow the owner’s request for a canvas or a question at a time. Reuse the same decisions in planning and review. Do not add an approval round for routine matches.
@@ -39,17 +39,17 @@ Use a principle where it changes a decision. Reuse answers while their assumptio
 
 ## Evidence and writing
 
-Use `principle-evidence`. Separate correctness from maintainability. When you give a score, state what it covers and excludes. Where would a user, caller, maintainer or reviewer have to guess? Make that clear in the work itself. Lead with the smallest evidence they can check and say what remains uncertain. Apply [audience awareness](../principle-audience-awareness/SKILL.md) and [domain language](../principle-domain-language/SKILL.md) whenever communicating with another person or agent. Check outgoing drafts, including delegate briefs, with the fresh-reader procedure.
+Use `principle-evidence`. Separate correctness from maintainability. When you give a score, state what it covers and excludes. Where would a user, caller, maintainer or reviewer have to guess? Make that clear in the work itself. Lead with the smallest evidence they can check and say what remains uncertain. Apply [audience awareness](../principle-audience-awareness/SKILL.md) and [domain language](../principle-domain-language/SKILL.md) whenever communicating with another person or agent. Run the fresh-reader check only where audience awareness calls for it.
 
-Use `pstack:technical-writing`, then one final `pstack:unslop` pass. Preserve templates and historical records. Write plain professional English without slogans, metaphors, jargon or manufactured contrasts. Give a self-contained result with evidence, tradeoffs and the next action. Explain unfamiliar identifiers.
+Use `pstack:technical-writing`, then one final `pstack:unslop` pass. Preserve templates and historical records. Write plain professional English without slogans, metaphors, jargon or manufactured contrasts. Give a self-contained result with the evidence the reader needs. Include tradeoffs when they affect a decision, and the next action when one remains. Explain unfamiliar identifiers.
 
 ## Continuity and publication
 
 Keep one agreed resume point across sessions. Link evidence. Record scope, decision, reason, verification, open work and the exact next action. After substantive changes, refresh affected findings and drafts. Mark work completed, deferred, excluded or superseded. Distinguish readiness, gaps, GA gates, fences, local commits, drafts and future work.
 
-Draft, commit, push and post each need separate authority. Preserve restrictions across handoffs. Draft standing instructions and settings for review unless the exact change is authorized.
+Draft, commit, push and post each need separate authority. A review report may include draft comments and follow-up records. Posting them or creating work items needs a separate request. Preserve restrictions across handoffs. Draft standing instructions and settings for review unless the exact change is authorized.
 
-With commit approval, use `fixup!` for corrections to earlier unpushed commits, and stop there for local approval. When preparing to push, run `pstack:deslop` and `pstack:no-comments` on the branch diff unless waived, squash fixups once, then get push approval.
+With commit approval, use `fixup!` for corrections to earlier unpushed commits, and stop there for local approval. When preparing to push, run `pstack:deslop` and `pstack:no-comments` on the branch diff unless waived, squash fixups once, then get push approval. A request to prepare a push or open a PR covers that squash and a commit of the formatter's changes, for unpushed commits only. Rewriting pushed commits needs separate approval.
 
 ## Enforce repeated corrections
 

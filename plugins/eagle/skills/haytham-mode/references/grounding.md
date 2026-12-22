@@ -57,3 +57,16 @@ Astra and Opus each answered four fresh scenarios with each draft. A blind reade
 ## Design Desk, 2026-12-19
 
 The owner requested linked choices before edits and a comparison against actual code during review. See the [decision and verification record](../../design-desk/references/grounding.md).
+
+## Prompt audit, 2026-12-22
+
+Separate Opus 5.6 and Astra 6.3 audits used Anthropic's prompt audit guide and OpenAI's GPT-6.3 guide. The owner approved these changes:
+
+- The fresh-reader check covers finished deliverables and handoffs that carry limits on authority. It stops after a pass or two rounds. It no longer covers routine delegate briefs or tests shorter versions.
+- Tests run for the change, then the full suite once. A passing run repeats only for a stated reason.
+- A request to prepare a push or open a PR covers the squash and the formatting commit, for unpushed commits only.
+- A review report may include draft comments and follow-up records. Posting still needs a request.
+- Work resumes after a drift review returns Continue.
+- Replies include tradeoffs and a next action only when they matter.
+
+Opus 5.6 and Astra 6.3, both at medium effort, answered the listed cases without the expected outcomes. All matched. [Cases](../evals/cases.md) 3, 4, 7 and 10 to 15, and [principles](../evals/principles.md) P12 and P14 to P18. Both readers noted that "a new change" could include a typo. It now reads "a change the tests could detect". A fresh Opus 5.6 reader matched case 15 on the final wording. It also chose to rerun the suite after a code change the suite covers.

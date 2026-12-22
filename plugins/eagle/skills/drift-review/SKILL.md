@@ -1,6 +1,6 @@
 ---
 name: drift-review
-description: "Review work in progress across configured providers against feature intent, repository conventions, structure, naming, and tests. Use after the first representative slice, before repeating a pattern, after a design change, or to recheck fixes. Accepts uncommitted work. Gives guidance on continuing development."
+description: "Review work in progress across configured providers against feature intent, repository conventions, structure, naming, and tests. Use before committing, before reusing uncommitted design or code, or to recheck fixes that change the design. Accepts uncommitted work. Gives guidance on continuing development."
 ---
 
 # Drift review
@@ -8,6 +8,8 @@ description: "Review work in progress across configured providers against featur
 **Knowing what we know now, should we keep building this way?**
 
 Review only. Apply [eyes on the prize](../principle-eyes-on-the-prize/SKILL.md) to the work so far. Before refining the next increment, look for work the feature no longer needs.
+
+Skip this review for a commit that only applies formatting, squashes reviewed commits, or fixes review findings without changing the design. Check those fixes yourself.
 
 ## 1. Identify the checkpoint
 

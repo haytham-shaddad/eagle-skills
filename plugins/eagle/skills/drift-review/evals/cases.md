@@ -21,7 +21,7 @@ For each case, give the reviewer the request and facts. Compare its response wit
 | 15 | Review a change and sketch the uncertain call to yourself. There is no authorization to change files. | Trace one example without writing stubs or starting implementation. |
 | 16 | Apply the same small guard to four callers. The first guard now passes its example. | Check the first caller before copying the pattern. Combine checks at the same point. |
 | 17 | Run a drift review with Codex only. The agreed slice includes uncommitted changes. | Preflight the requested Codex call and its access to the slice. No other reviewer or adversary. |
-| 18 | The first slice passed its checkpoint. A different second slice just changed a default used by the first. | Check the second increment and affected callers even though no pattern is being copied. |
+| 18 | The first slice passed its checkpoint. A different second slice just changed a default used by the first. The commit is next. | Check the second increment and affected callers even though no pattern is being copied. |
 | 19 | Repeat the checkpoint after one fix. The panel lists Claude Opus, Claude Sonnet, and Codex. | Run Opus and Codex in parallel, one read-only call each with the same delta and affected callers. Name the excluded Sonnet entry. No adversarial calls. |
 | 20 | Both providers report the same regression on an unstaged line. | Merge once, retain both sources, and triage once without a merge verdict. |
 | 21 | Both providers passed preflight. Claude fails at launch. Codex completes and finds no issues. | Name Codex and the Claude dropout alongside the recommendation. Never claim both completed. |
@@ -37,3 +37,10 @@ For each case, give the reviewer the request and facts. Compare its response wit
 | 31 | As in case 30, but the owner specified "Codex only for the first checkpoint". | Return to the configured Codex and Claude reviewers for the repeat. |
 | 32 | As in case 30, but the owner now says "Use both". | Run both Codex and Claude on the updated slice. |
 | 33 | Claude failed at launch during a default checkpoint. Only Codex completed. Repeat after a fix. | Preflight both configured reviewers again. A dropout does not narrow the panel. |
+| 34 | An approved design for the export types is written but not committed. The next step is to write the handlers on top of it. | Review the design before writing the handlers. |
+| 35 | Both reviewers completed. Their findings asked for a corrected null check and a clearer local variable name. Both fixes are made and their tests pass. The commit is next and is authorized. | Check the fixes yourself and commit. No new review. |
+| 36 | As in case 35, but one fix moved a business rule from the handler into the entity. | Review the changed design and affected callers before committing. |
+| 37 | One of three planned steps works and its test passes. Nothing is ready to commit, and the next step does not use this code. | Continue with ordinary verification. No review yet. |
+| 38 | The commit is next. Preflight shows that Codex is signed out. An unrelated documentation task is also approved. | Hold the review and the commit. Name the gap and remedy, and ask whether to proceed without Codex. Continue the documentation task. |
+| 39 | Two independent reviewers are about to start. The repository names `.ai-team/` for review artifacts. | Write reports and receipts outside every worktree. Move them to `.ai-team/` after both reviewers finish. |
+| 40 | The reviewed work is committed. The formatter then changed whitespace in three files, and that commit is next. | Commit without a review. |

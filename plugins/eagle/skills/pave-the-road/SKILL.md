@@ -19,7 +19,7 @@ Compare the direct approach with one that removes work. Walk the same example th
 
 Trace an uncertain API through a call. Use an approved skeleton to check wiring. Sketches and new skeletons need a request.
 
-Once the pattern is clear, group consequential questions about types, functions and names that conventions and precedents leave open. Address them before the choice becomes costly to undo. When `earn-its-place` runs, use step 7.
+Once the pattern is clear, group consequential questions about types, functions and names that conventions and precedents leave open. Address them before the choice becomes costly to undo. When `earn-its-place` runs, settle them at its step 7.
 
 For design choices, finish any `pstack:architect` work, run `earn-its-place`, then run `pstack:interrogate` on the plan. Resolve verified findings before code or stubs. Skip both for straightforward fixes with no design choices.
 
@@ -29,7 +29,7 @@ Before the affected edit, show the caller and trade-off for material design choi
 
 Proceed once the change, its proof and the decisions it depends on are clear. A small fix can fit in a sentence. Link existing evidence in the plan and record only consequential gaps. For a planning request, stop here.
 
-For approved implementation, verify the first end-to-end result. Use `find-its-tests` before adding or reviewing tests. Run `drift-review` after meaningful increments, before copying even a small change, and before relying on a changed assumption. Combine checks that coincide. An isolated fix needs only ordinary verification unless review is due.
+For approved implementation, verify the first end-to-end result. Use `find-its-tests` before adding or reviewing tests. Run `drift-review` before committing and before reusing uncommitted design or code. Combine checks that coincide. Between those points, ordinary verification is enough.
 
 When discovery changes the problem, reconsider the whole approach before extending it. Revise affected decisions and proof in place. Keep moving on independent work.
 

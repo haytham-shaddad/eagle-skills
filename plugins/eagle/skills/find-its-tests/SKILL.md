@@ -33,7 +33,7 @@ Choose the lowest public boundary that exposes the break. Use integration tests 
 
 ## Writing the tests
 
-Follow EXACT. Run the existing tests first. Work down the list one test at a time, red, green, refactor. Confirm each fails the way you expect. For existing behavior, introduce the break temporarily and revert it. Send discoveries back to step 2. Stop and ask about unexpected failures or unclear rules.
+Run the existing tests first. Work down the list one test at a time, red, green, refactor. Confirm each fails the way you expect. For existing behavior, introduce the break temporarily and revert it. Send discoveries back to step 2. Stop and ask about unexpected failures or unclear rules.
 
 ## Review mode
 
