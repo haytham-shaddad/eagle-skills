@@ -14,7 +14,7 @@ Start at the requested step. Use [Eyes on the prize](plugins/eagle/skills/princi
 
 These questions belong in the work already underway. A review stays read-only. Use `full-review` for an agreed final assessment.
 
-For a single question about a library, abstraction, convention, or example, [look for an existing solution](plugins/eagle/skills/principle-dont-reinvent-the-wheel/SKILL.md). Save the full survey for feature discovery and prior art.
+For a single question about a library, abstraction, convention, or example, use the [bounded lookup](plugins/eagle/skills/find-the-wheel/SKILL.md#bounded-lookup) in `find-the-wheel`. Save the full survey for feature discovery and prior art.
 
 | Skill | Question it answers | Run it |
 |---|---|---|
@@ -28,13 +28,13 @@ For a single question about a library, abstraction, convention, or example, [loo
 | [`vibe-it-fast`](plugins/eagle/skills/vibe-it-fast/SKILL.md) | What will this code look like, before it is written? | When you ask for a sketch, a call site, signatures, or pseudo-code. One agent, no file changes. |
 | [`stub-it-fast`](plugins/eagle/skills/stub-it-fast/SKILL.md) | What is the skeleton of this change, in code that compiles? | When you ask for a skeleton or stubs before implementation. It writes the tests that `find-its-tests` keeps and the types and calls that make them compile, with bodies that throw a not-implemented error. The build passes, the new tests fail, and nothing is committed. You can implement the stubs yourself, and it then checks your work against the tests and the skeleton. |
 | [`see-it-first`](plugins/eagle/skills/see-it-first/SKILL.md) | What will this screen look like, before it is built? | When you ask for a mockup, a UI prototype, or look-and-feel options. The options go on a Design canvas and load the app's own compiled styles. No app file changes. |
-| [`pace-it-safe`](plugins/eagle/skills/pace-it-safe/SKILL.md) | How far may the agent go on this go-ahead? | When you approve work or leave a run unattended. It sets run limits and applies the decision rules below. |
+| [`pace-it-safe`](plugins/eagle/skills/pace-it-safe/SKILL.md) | How far may the agent go on this go-ahead? | For any delivery work: when you approve work, before unrequested work, or when you leave a run unattended. It sets run limits and applies the decision rules below. |
 | [`design-desk`](plugins/eagle/skills/design-desk/SKILL.md) | Which names and design choices should we keep? | For linked alternatives or a requested canvas. Review a caller, compare vocabulary and hand approved choices to another agent. |
 | [`draw-it-clear`](plugins/eagle/skills/draw-it-clear/SKILL.md) | Which view lets the reader decide from the screen? | When you ask for a diagram, a C4 model, a state machine, a call tree, a file tree, a big picture, or a feature, architecture, slice, and reading-order guide for a branch. A guide or a large view is one interactive page, built from a data file. It also renders `review-desk` pages. |
 | [`review-desk`](plugins/eagle/skills/review-desk/SKILL.md) | Which claims in this change should I challenge, and how? | When you ask for a guided or structured PR review. Each check opens with a question worth debating, then gives hints and an assessment alongside the evidence and a concrete way to test it. The review record separates proposed checks from observed results. It recommends what to check next and explains what would change the recommendation. It grants no approval. |
 | [`earn-its-hold`](plugins/eagle/skills/earn-its-hold/SKILL.md) | Does this review finding block the merge? | After a review, to sort findings into blockers, suggestions, follow-ups, and accepted tradeoffs. |
 | [`full-review`](plugins/eagle/skills/full-review/SKILL.md) | Does the change meet repository rules and requirements? Can it be simpler? What failures can reviewers reproduce? | Review a PR, branch, or commit range and verify acceptance criteria against the pinned head. By default, each app reviews correctness, standards, and requirements and applies both structural skills in one read-only call. `pstack:interrogate` runs separately. If no adversary completes, the verdict is incomplete. Claude security review is opt-in. |
-| [`haytham-mode`](plugins/eagle/skills/haytham-mode/SKILL.md) | How does Haytham want the agent to work? | On every turn, loaded by his personal standing instructions. It runs beside `pstack:poteto-mode` and says when each skill here runs in a pstack workflow. |
+| [`workshop-mode`](plugins/eagle/skills/workshop-mode/SKILL.md) | How does the agent carry work through the delivery cycle as the developer's assistant? | On every turn, loaded by standing instructions. It covers work items, analysis and design, code, review and acceptance testing for one item or a group. It loads `pstack:poteto-mode` and `pace-it-safe`, routes each stage to the skills here, and stops only for the owner's decisions. |
 
 `design-desk`, `review-desk` and `draw-it-clear` are separate entry points. They share one theme and the [presentation guidance](plugins/eagle/shared/presentation.md), which routes each request by what the reader wants.
 
@@ -44,8 +44,6 @@ Eagle follows pstack's convention for principles. Workflows read the relevant ru
 
 | Principle | Decision |
 |---|---|
-| [Don't reinvent the wheel](plugins/eagle/skills/principle-dont-reinvent-the-wheel/SKILL.md) | What already exists that we can reuse? |
-| [KISS](plugins/eagle/skills/principle-kiss/SKILL.md) | Which option is easiest to understand, use, change, and verify? |
 | [One place for each thing, one thing in each place](plugins/eagle/skills/principle-one-home/SKILL.md) | Does this responsibility or fact belong here, even when its peers do the same? |
 | [Eyes on the prize](plugins/eagle/skills/principle-eyes-on-the-prize/SKILL.md) | What will the user see when this succeeds, and how will we prove it? |
 
@@ -53,10 +51,8 @@ Eagle follows pstack's convention for principles. Workflows read the relevant ru
 
 | Rule | Decision |
 |---|---|
-| [Decision ownership](plugins/eagle/skills/principle-decision-ownership/SKILL.md) | What can the agent do within approval, and which choices go to the owner? |
-| [Audience awareness](plugins/eagle/skills/principle-audience-awareness/SKILL.md) | What does this reader need to know, what might they infer and what may they see? |
-| [Domain language](plugins/eagle/skills/principle-domain-language/SKILL.md) | Which words describe the outcome precisely for this reader? |
-| [Guided discussion](plugins/eagle/skills/principle-guided-discussion/SKILL.md) | What would distinguish the alternatives, and which evidence supports the recommendation? |
+| [Decision ownership](plugins/eagle/skills/principle-decision-ownership/SKILL.md) | Which decisions stay with the owner, and what does the agent act on and report? |
+| [Audience awareness](plugins/eagle/skills/principle-audience-awareness/SKILL.md) | What does this reader need to know, in which words, what might they infer and what may they see? |
 | [Evidence](plugins/eagle/skills/principle-evidence/SKILL.md) | What does the evidence establish, and when can it be reused? |
 | [Follow precedent](plugins/eagle/skills/principle-follow-precedent/SKILL.md) | Which example should guide a name or implementation when peers disagree? |
 | [Precedent risk](plugins/eagle/skills/principle-precedent-risk/SKILL.md) | Could a defect become a harmful example? What should a fence say? |
@@ -89,11 +85,11 @@ codex plugin add eagle@eagle-skills
 
 Claude Code names each skill with the plugin's prefix, for example `eagle:earn-its-place`.
 
-`haytham-mode` holds Haytham's own preferences, and no host applies it by default. To apply it on every turn, name it in your global instructions file, and change the preferences that differ from yours:
+No host applies `workshop-mode` by default. To apply it on every turn, name it in your global instructions file:
 
 ```markdown
-Apply the `eagle:haytham-mode` skill from session start, and its relevant
-preferences on every turn.
+Apply the `eagle:workshop-mode` and `eagle:pace-it-safe` skills from session
+start, and their relevant rules on every turn.
 ```
 
 ## Change a rule
