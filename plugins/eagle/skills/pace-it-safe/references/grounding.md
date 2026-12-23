@@ -38,3 +38,7 @@ The owner requested shared principles where they reduce duplication. Step 1 and 
 ## Review checks, 2026-12-16
 
 The review moved the report citation to `principle-decision-ownership`. Blind cases 1–7 preserved scope, the one-line relay, the unattended naming exception, cleanup and the owner’s route choice.
+
+## Skipped steps in the report, 2026-12-23
+
+Case 8 tests whether the closing report names a required step the owner waived. Osmani's `/build auto` lists skipped work in its summary, so a clause was drafted for step 4. Fresh Opus 5.5 and Haiku 5.5 readers already named the step and quoted the owner under step 3's exception rule, so the clause was not added. See the [record](../../drift-review/references/grounding.md#pressure-cases-2026-12-23).

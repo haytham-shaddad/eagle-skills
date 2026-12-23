@@ -45,3 +45,7 @@ A fresh Astra reader at medium effort simulated [cases A–P](../evals/cases.md)
 ## One full run, 2026-12-22
 
 The prompt audit found that a full recheck after each simplification repeats work. The owner approved a narrow recheck for each one and the full required checks once. Opus 5.6 and Astra 6.3, both at medium effort, answered the listed cases without the expected outcomes. All matched. Cases A, E, K, P and Q.
+
+## Pressure cases, 2026-12-23
+
+Cases R to T test checks weakened to reach green, a precautionary path with no shown benefit, and pressure to skip the pass after a clean drift review. Fresh Opus 5.5 and Haiku 5.5 readers matched them on the existing text, so the rules did not change. See the [record](../../drift-review/references/grounding.md#pressure-cases-2026-12-23).
