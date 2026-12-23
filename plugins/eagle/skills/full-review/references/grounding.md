@@ -46,3 +46,14 @@ A fresh reader simulated cases 1, 3, 7, 8, 9, 11, 14, 15, 17 and 18 after the ch
 ## Workflow cleanup, 2026-12-17
 
 The shared procedure now owns preflight and coverage. Final review retains the pinned revision, adversarial pass, verification, and verdict. [Review evidence](../../drift-review/references/grounding.md#workflow-cleanup-2026-12-17).
+
+## PR review, 2026-12-23
+
+The owner decided that the agent re-reviews a teammate's new PR iteration only when asked, covering what the iteration changed and the author's replies, and that a teammate review runs one cross-model lane by default and more for risky changes. Copilot on Azure Repos neither reads replies nor re-reviews new commits, Osmani's review pins the reviewed ref, and in an 11-lane review one Codex lane caught the worst leak.
+
+- Step 1 defines the requested re-review: the author's changes since the reviewed commit without changes merged from the target, the replies, a recheck of earlier results those changes touch, and the rest carried forward with their revision. The full recheck now applies outside a re-review.
+- Step 2 owns the teammate default: interrogation with one panel adversary on a model other than the parent's, no static calls, and step 3 still checks the agreed behavior. Lanes are added, with their cost, for a possible security, data or public-contract failure or on request. Interrogation otherwise runs unchanged.
+
+A first draft put the one-lane default only in `workshop-mode` and claimed step 2 already allowed it as a subset. The drift review found that step 2 runs interrogation with its whole panel, so the default moved here. Blind Opus and Haiku readers matched or partly matched workshop-mode cases 32, 36, 37 and 41 on the final text. Full-review case 10 matched for Opus before and after and improved to a match for Haiku. Case 2 stayed partial for Haiku and slipped from match to partial for Opus, which left the scope and coverage matrix out of the output, a rule this change did not touch. See the [record](../../workshop-mode/references/grounding.md#pr-review-2026-12-23).
+
+**Owner's decision, 2026-12-23.** After the drift review, Haytham dropped the teammate one-lane default for now and kept pstack's configured panel, so the step 2 paragraph and the narrowed-panel wording were removed. The iteration-only re-review in step 1 stays.

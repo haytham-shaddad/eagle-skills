@@ -11,7 +11,9 @@ Assess merge readiness. Leave the user's checkout untouched. No fixes, staging, 
 
 Record the target branch, target and head SHAs, and Preview or GA per `principle-release-type`. Use the reviewed PR iteration, even after merge, or else the branch target and tip. Diff merge base to head. For `A..B`, compare the endpoints.
 
-Use a clean detached checkout at head. Recover scope and exclusions from `pave-the-road` or the original sources. Recheck the entire agreed change across slices, using checkpoints to locate risks.
+A requested re-review of a new PR iteration covers the author's changes since the reviewed commit, without changes merged from the target, and the author's replies. Recheck earlier results those changes touch, carry the rest forward with their revision, and say which results the new verdict reused.
+
+Use a clean detached checkout at head. Recover scope and exclusions from `pave-the-road` or the original sources. Outside a re-review, recheck the entire agreed change across slices, using checkpoints to locate risks.
 
 ## 2. Run independent passes
 

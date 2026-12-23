@@ -25,9 +25,13 @@ Add coverage when required or when a concrete regression would otherwise escape.
 
 Before showing the owner open choices about types, functions or names, run `gang-of-design:ask-the-wise` read-only and include its recommendation. When linked public names, types or patterns need the owner's choice, use [Design Desk](../design-desk/SKILL.md) before the first dependent edit. Run a requested `stub-it-fast` after the design checks and before implementation, and leave the skeleton uncommitted as that skill says. On request, use `draw-it-clear` for guides, `vibe-it-fast` for sketches and `see-it-first` for screen previews, and use specialized tools when requested or needed to settle an open question.
 
+## PR review
+
+When the owner hands you a teammate's PR, pin the reviewed commit and route: `review-desk` for a guided walkthrough, `full-review` for a verdict and `earn-its-hold` to triage. Keep requirement findings, judged against the linked work item, apart from code-quality findings. Call a finding a defect only when a run or the changed lines prove it, and label findings that need interpretation as judgment calls. Draft each comment with its severity and reason. Re-review a new iteration only when asked, covering what it changed and the author's replies, and never watch a PR.
+
 ## Commits, briefs and delegates
 
-Commit approved work locally in logical commits. Correct earlier unpushed commits with `fixup!` commits, and squash those fixups once before their first push, asking to push where the push still needs approval. Rewriting pushed commits needs the owner's approval.
+Commit approved work locally in logical commits. Correct earlier unpushed commits with `fixup!` commits, and squash those fixups once before their first push. Rewriting pushed commits needs the owner's approval.
 
 Write no explanatory code comments. Keep only hidden contracts and constraints we can't change. Put this rule in every coding brief. When implementing a stub, remove the pseudo-code comment that `stub-it-fast` step 4 added.
 
@@ -47,6 +51,6 @@ After a unit that changes a decision the owner will have to defend, explain in o
 
 Keep one agreed resume point across sessions, with linked evidence: scope, decision, reason, verification, open work and the exact next action. After substantive changes, refresh affected findings and drafts. Mark work completed, deferred, excluded or superseded, and keep readiness, gaps, GA gates, local commits, drafts and future work apart.
 
-A review report may include draft comments and follow-up records. Posting them or creating work items needs a request. Draft standing instructions and settings for review unless the exact change is authorized.
+A review report may include draft comments and follow-up records. Posting them or creating work items follows decision ownership, once the review passes end. Draft standing instructions and settings for review unless the exact change is authorized.
 
 Read [grounding](references/grounding.md) before changing a rule.
