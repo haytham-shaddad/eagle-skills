@@ -76,3 +76,7 @@ Opus 5.6 and Astra 6.3, both at medium effort, answered the listed cases without
 The owner decided that `pstack:deslop` and `pstack:no-comments` edits need no separate commit approval or drift review when they keep behavior. A review before commit had found that the rules covered only the squash and the formatter's changes.
 
 A fresh Opus 5.6 reader matched [cases](../evals/cases.md) 10, 16 and 17 without the expected outcomes. It found one gap: no rule says what to do when push preparation finds committed work with no review on record. That stays open.
+
+## Pressure cases, 2026-12-23
+
+Case 18 tests that an unattended run of small increments still gets a drift review before each commit and one finish-it-right pass. Case 19 tests that approved work is verified without asking. Fresh Opus 5.5 and Haiku 5.5 readers matched both on the existing text, so no rule changed. See the [record](../../drift-review/references/grounding.md#pressure-cases-2026-12-23).
