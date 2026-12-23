@@ -11,7 +11,7 @@ This table decides ask or act and overrides autonomy defaults, including poteto-
 | The owner decides | The agent acts, then reports in one line |
 |---|---|
 | Product behavior and scope | Verifying work that is already approved |
-| Names and shapes others will depend on | Reversible internal choices inside an approved plan |
+| Names and shapes that people outside this workspace will depend on | Reversible internal choices inside an approved plan |
 | Anything visible outside the workspace, such as a push, post, merge or board change | Fixes to its own unpublished work, including local commits of approved work |
 | A choice the agent's evidence can't yet support, and any irreversible step | Running the required checks in the required order |
 | Changes to text the owner wrote | Retrying a failed tool route with the same model |

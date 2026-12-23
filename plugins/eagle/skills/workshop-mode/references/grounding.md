@@ -198,3 +198,9 @@ Cases 42 and 43 (numbered 29 and 30 before the teammate PR review cases took tho
 On the old text, one reader picked the name without consulting and the other asked the owner. On the new text, the Haiku miss also asked the owner. It read "names and shapes others will depend on" as covering a class that two modules in the repository call. No reader consulted on the control. Across the wider rerun (workshop-mode, its principles, pace-it-safe, find-its-tests, find-its-shape, stub-it-fast and drift-review), Opus scored 107 match / 10 partial / 0 miss. Haiku scored 89 / 22 / 6. Its other misses (cases 7, P2, P17, stub-it-fast 1 and drift-review 19) concern no naming rule, and several missed on earlier runs too.
 
 Text alone does not keep the step in a long session. A check in the step 6 handoff gate that blocks new public identifiers without an ask-the-wise record is the structural follow-up.
+
+## Owner names scoped to outside the workspace, 2026-12-23
+
+`principle-decision-ownership` now gives the owner "Names and shapes that people outside this workspace will depend on" instead of "others". A Haiku reader and later a Sonnet reader read "others" as covering two modules in the same repository and asked the owner about an internal class in case 42. The owner chose this wording. `finish-it-right` step 3 uses the same words and reports each applied rename with the name not taken.
+
+Blind Opus 5.5 and Sonnet 5.6 readers with this skill loaded ran the workshop-mode cases, its principles and the finish-it-right cases on the new text, match / partial / miss: Opus 40/4/0, 14/4/0 and 22/1/0; Sonnet 39/5/0, 15/3/0 and 22/1/0. Cases 42 and 43 matched for both. On the old text the principles scored 15/3/0 for each reader. Opus's extra partials there, P8 and P12, involve no naming rule.

@@ -19,7 +19,7 @@ What could disappear entirely? Look at mechanisms, dependencies, configuration, 
 
 ## 3. Clean up the details
 
-Before deleting dead work, check indirect callers, registration and public contracts. Replace shortcuts with project precedent. Where none exists, name the tool's standard approach and use it. For consequential types and names the task added that conventions and precedents leave open, run `gang-of-design:ask-the-wise` read-only once per pattern, reusing an earlier answer. Apply its advice to names only this workspace uses, and bring names others will depend on to the owner with the advice. Restore weakened checks. Remove duplicate checks and checks tied only to discarded implementations. Preserve required behavior and error coverage. Update instructions and docs to match.
+Before deleting dead work, check indirect callers, registration and public contracts. Replace shortcuts with project precedent. Where none exists, name the tool's standard approach and use it. For consequential types and names the task added that conventions and precedents leave open, run `gang-of-design:ask-the-wise` read-only once per pattern, reusing an earlier answer. Apply its advice to names only this workspace uses and report each rename with the name not taken. Bring names that people outside this workspace will depend on to the owner with the advice. Restore weakened checks. Remove duplicate checks and checks tied only to discarded implementations. Preserve required behavior and error coverage. Update instructions and docs to match.
 
 ## 4. Verify the result
 
