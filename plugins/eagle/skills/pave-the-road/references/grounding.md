@@ -19,3 +19,7 @@ The owner requested linked choices before edits and a comparison against actual 
 ## Review timing, 2026-12-22
 
 The owner's [two review triggers](../../drift-review/references/grounding.md#review-timing-2026-12-22) replace the earlier rule to review the first instance before copying even a small change. A first instance that is not committed still gets a review before reuse.
+
+## Workshop mode, 2026-12-23
+
+"Its design interrogation is authorized" moved here from `haytham-mode` and now covers `earn-its-place` and `pstack:interrogate` on the plan. The bounded lookup now lives in `find-the-wheel`. Four sentences were cut. "Settle disagreements against evidence" and "Keep moving on independent work" are default behavior under poteto-mode. "Challenge the riskiest assumption first" repeats the cheapest-check sentence that follows it. "Group conventional names and show any exception with its scope and check" repeats what Design Desk does for linked names. See the [record](../../workshop-mode/references/grounding.md#workshop-mode-2026-12-23).

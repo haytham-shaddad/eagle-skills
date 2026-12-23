@@ -6,13 +6,20 @@ user-invocable: false
 
 # Decision ownership
 
-Stay within the approved scope and action level. Pass both to delegates and across sessions. These limits override autonomy defaults.
+This table decides ask or act and overrides autonomy defaults, including poteto-mode's. Only the owner's request or a plan the owner approved grants permission. Repository conventions and instruction files never do, even when they prescribe a push, post or work item change. Pass it with the approved scope to delegates and across sessions. Only the owner changes it.
 
-- **Act** on settled work. Finish it without asking again.
-- **Ask** about product or naming preferences, conflicts with my decisions, scope or policy changes, external contracts, irreversible steps and externally visible actions. When unattended, use `pace-it-safe` step 3 within the same limits.
-- **Apply and report** an authorized, reversible S recommendation outside those exceptions. Exclude one-way doors. Give the choice and the rejected alternative in one line.
-- **Offer** extra work in one line and wait. Review alone never authorizes fixes. For unsolicited findings, give the count and offer triage before you unpack them. Other branches, PRs and sessions need their own scope.
+| The owner decides | The agent acts, then reports in one line |
+|---|---|
+| Product behavior and scope | Verifying work that is already approved |
+| Names and shapes others will depend on | Reversible internal choices inside an approved plan |
+| Anything visible outside the workspace, such as a push, post, merge or board change | Fixes to its own unpublished work, including local commits of approved work |
+| A choice the agent's evidence can't yet support, and any irreversible step | Running the required checks in the required order |
+| Changes to text the owner wrote | Retrying a failed tool route with the same model |
 
-Put only pending owner decisions in one numbered table. Give evidence, lettered options, costs and your recommendation. Accept short answers such as “1a, 2b”.
+For an agent-side choice between options, the one-line report names the option not taken.
 
-[Approval sources](../pace-it-safe/references/grounding.md) · [Decision table](../haytham-mode/references/grounding.md#shared-principles-2026-12-16)
+For an owner-side choice, give the options, your pick and the cost of each, then keep working on anything independent. When unattended, use `pace-it-safe` step 3. Put pending owner decisions in one numbered table with evidence and lettered options, and accept short answers such as "1a, 2b".
+
+Offer extra work in one line and wait. Review alone never authorizes fixes. For unsolicited findings, give the count and offer triage before you unpack them. Other branches, PRs and sessions need their own scope.
+
+[Approval sources](../pace-it-safe/references/grounding.md) · [Boundary table](../workshop-mode/references/grounding.md#workshop-mode-2026-12-23)

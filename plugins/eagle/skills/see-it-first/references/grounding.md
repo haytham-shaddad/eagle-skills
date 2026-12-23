@@ -45,7 +45,7 @@ Set aside on 2026-11-22:
 - Kendo UI for jQuery as a markup source. It renders for the same themes, but it needs a license key, and the canvas loads no outside scripts. Whether the owner's license covers it is unknown.
 - Telerik's Agentic UI Generator. It builds real pages in the app, after the look is chosen. Not installed.
 
-The original author ran the trial before the rewrite. See the [blind runs after the rewrite](../../haytham-mode/references/grounding.md#shared-principles-2026-12-16).
+The original author ran the trial before the rewrite. See the [blind runs after the rewrite](../../workshop-mode/references/grounding.md#shared-principles-2026-12-16).
 
 ## Review checks, 2026-12-16
 

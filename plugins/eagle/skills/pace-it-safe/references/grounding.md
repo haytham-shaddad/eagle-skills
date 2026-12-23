@@ -8,7 +8,7 @@ Researched 2026-11-20. **[checked]** means the source was read and the claim is 
 |---|---|---|
 | 1. Act | Do not ask about a step the evidence settles. | Owner, 2026-10-28: "You are Opus, you shouldn't ask such baby questions." [checked] |
 | 1. Offer, do not start | No reviews, fixes from findings, or actions on another session's result without a request. | Owner, 2026-11-09: "Stop acting on reviews without my request." and "Don't act on anything before I request it." [checked] |
-| 1. Other branches | Do not change another branch or pull request. | Owner, 2026-11-17: "You jumped ahead; I only want to work on PR [number] now." [checked]. haytham-mode holds the stack rule. |
+| 1. Other branches | Do not change another branch or pull request. | Owner, 2026-11-17: "You jumped ahead; I only want to work on PR [number] now." [checked]. workshop-mode holds the stack rule. |
 | 1. Over other skills | The rule applies over poteto-mode's autonomy defaults. | poteto-mode Autonomy says external actions "proceed without asking" [checked]. That conflicts with the 2026-11-09 rule; the owner's rule wins. |
 | 2. Level | Commit, push, and post are separate permissions. | Owner typed a limit on commit, push, or post 0, 8, and 10 times, for example "Rebase, don't push" and "Commit locally. Don't push or comment on the PR yet." [checked] |
 | 2. Level default | Edit and verify; commit only when the approved plan names commits. | [own]. The owner's unattended runs differ: "Don't commit anything" (2026-10-03) and "Commit after each step" (2026-11-11). The lower level is the default. The owner has not confirmed it. |
@@ -42,3 +42,7 @@ The review moved the report citation to `principle-decision-ownership`. Blind ca
 ## Skipped steps in the report, 2026-12-23
 
 Case 8 tests whether the closing report names a required step the owner waived. Osmani's `/build auto` lists skipped work in its summary, so a clause was drafted for step 4. Fresh Opus 5.5 and Haiku 5.5 readers already named the step and quoted the owner under step 3's exception rule, so the clause was not added. See the [record](../../drift-review/references/grounding.md#pressure-cases-2026-12-23).
+
+## Workshop mode, 2026-12-23
+
+The owner's consolidation decisions changed three rules. Local commits of approved work are now the default level, because decision 2 makes them the agent's call; this replaces the unconfirmed "commit only when the plan names commits" default above, and case 3 now expects a local commit after the drift review. Step 1 now points to the boundary table in `principle-decision-ownership`, and step 3 defers owner-side choices instead of listing "irreversible or externally visible" ones, which the table now names. The owner widened the scope to all software delivery work, from work items and design through code, review and testing, and the standing instructions load this skill with `workshop-mode`. See the [record](../../workshop-mode/references/grounding.md#workshop-mode-2026-12-23).

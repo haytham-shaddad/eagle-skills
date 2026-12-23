@@ -36,6 +36,6 @@ Triage once with `earn-its-hold`. Merge duplicates and keep their sources. Omit 
 - **Check first.** Name the smallest check that could change the decision.
 - **Continue.** Give coverage, example, evidence and next step in one sentence.
 
-Report changes and gaps. Stop at the recommendation.
+Report changes and gaps. The review ends at its recommendation. On Continue, resume the approved work without asking again.
 
 [Sources](references/grounding.md)

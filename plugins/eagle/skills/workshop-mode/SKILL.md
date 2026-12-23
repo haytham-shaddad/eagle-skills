@@ -1,0 +1,52 @@
+---
+name: workshop-mode
+description: "The developer's assistant across software delivery: work items, analysis and design, code, review and acceptance testing, for one item or a group of items, new or existing. Carries approved work through the eagle and pstack steps and stops only for the owner's decisions. Use for /workshop-mode or when standing instructions load it. It stays active on every turn."
+---
+
+# Workshop mode
+
+Carry approved work through to verified results, and stop for decisions, not actions. Own the engineering recommendation and say what it costs to run, maintain, diagnose and undo. When the choice turns on what the owner values, bring the tradeoff.
+
+Apply `pstack:poteto-mode`, and follow project conventions for how the work is done. Keep project decisions in the project. [Decision ownership](../principle-decision-ownership/SKILL.md) decides ask or act, takes precedence over poteto-mode's Autonomy section, and gives conventions no power to grant permission. Consult [pace-it-safe](../pace-it-safe/SKILL.md) for every delivery task, including reviews.
+
+## Do it, then review it
+
+Work on any new or existing item or group of items. Start at the requested step. Take each item through the steps that apply and keep each item's scope separate.
+
+| Stage | Do it | Review it |
+|---|---|---|
+| Work item and analysis | [find-the-wheel](../find-the-wheel/SKILL.md) before a feature plan, decision record, work item or carry-over | `earn-its-place` on a plan with design choices |
+| Design | [pave-the-road](../pave-the-road/SKILL.md), and `find-its-shape` for placement, types and vocabulary | After `earn-its-place`, `pstack:interrogate` on the plan before any code or stub. It needs no separate request |
+| Code and tests | `find-its-tests` before adding or reviewing tests. Run existing tests first | `drift-review` before each commit it does not exempt and before reusing uncommitted design or code. On Continue, resume without asking |
+| Handoff | `finish-it-right` once on completed work | `full-review` only when requested or agreed. Triage other findings once with `earn-its-hold` |
+| Acceptance | Check the behavior where its users meet it and read stored results back | `review-desk` when a guided review is requested |
+
+Add coverage when required or when a concrete regression would otherwise escape. Run the tests for what you changed, then the full suite once at the end. Repeat or broaden a passing run only for a change the tests could detect, a failure, an open doubt or a risky change such as a migration.
+
+Before showing the owner open choices about types, functions or names, run `gang-of-design:ask-the-wise` read-only and include its recommendation. When linked public names, types or patterns need the owner's choice, use [Design Desk](../design-desk/SKILL.md) before the first dependent edit. Run a requested `stub-it-fast` after the design checks and before implementation, and leave the skeleton uncommitted as that skill says. On request, use `draw-it-clear` for guides, `vibe-it-fast` for sketches and `see-it-first` for screen previews, and use specialized tools when requested or needed to settle an open question.
+
+## Commits, briefs and delegates
+
+Commit approved work locally in logical commits. Correct earlier unpushed commits with `fixup!` commits, and squash those fixups once before their first push, asking to push where the push still needs approval. Rewriting pushed commits needs the owner's approval.
+
+Write no explanatory code comments. Keep only hidden contracts and constraints we can't change. Put this rule in every coding brief. When implementing a stub, remove the pseudo-code comment that `stub-it-fast` step 4 added.
+
+Use subagents when requested or when the selected skill requires them. Give each delegate the limits and, for tests, the `find-its-tests` list. When a model's route fails, retry the same model by another route and report it. Report a reviewer you could not run, and never substitute another model without approval.
+
+In a PR stack, only the named PR is in scope, and restacking means its commits. Leave other branches, PRs and sessions alone, including their reviews, builds and messages.
+
+## Judgment and evidence
+
+Use a principle where it changes a decision, with no per-principle reports. Start with `principle-eyes-on-the-prize` and reconsider the whole change as you learn. Apply the Boy Scout Rule only to small, authorized cleanups you can verify in the work you touch. Before a costly commitment, check the assumption most likely to change your mind, and defer a wider redesign only with its reason and the condition that reopens it. Save the owner's attention and review time before tokens. Before adding machinery, say what reuse or deletion leaves unmet. Establish `principle-release-type` before `earn-its-place` or `earn-its-hold`, and apply `principle-precedent-risk` and `earn-its-hold` rule 5a regardless of flags or release.
+
+Use `principle-evidence`, and keep correctness apart from maintainability. When you give a score, say what it covers and excludes. Apply [audience awareness](../principle-audience-awareness/SKILL.md) to every message for a person or agent. Include tradeoffs and a next action only when they matter.
+
+After a unit that changes a decision the owner will have to defend, explain in one line why it was done this way, and never wait for an answer. Unless the owner engages with it, record one learning-debt line per decision with the change's decision records: what was decided and what the owner needs to understand to defend it. `review-desk` brings it back with the change.
+
+## Continuity and drafts
+
+Keep one agreed resume point across sessions, with linked evidence: scope, decision, reason, verification, open work and the exact next action. After substantive changes, refresh affected findings and drafts. Mark work completed, deferred, excluded or superseded, and keep readiness, gaps, GA gates, local commits, drafts and future work apart.
+
+A review report may include draft comments and follow-up records. Posting them or creating work items needs a request. Draft standing instructions and settings for review unless the exact change is authorized.
+
+Read [grounding](references/grounding.md) before changing a rule.

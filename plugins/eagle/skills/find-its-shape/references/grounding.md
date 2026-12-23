@@ -40,4 +40,4 @@ The review removed the duplicate mechanical-edit instruction. In a blind run of 
 
 ## One home, 2026-12-17
 
-The owner chose "One place for each thing, one thing in each place" for DRY and SRP together. The placement checks remain unchanged. A fresh reader matched all five placement cases and kept the independent tax and gratuity rules separate in [P6](../../haytham-mode/evals/principles.md).
+The owner chose "One place for each thing, one thing in each place" for DRY and SRP together. The placement checks remain unchanged. A fresh reader matched all five placement cases and kept the independent tax and gratuity rules separate in [P6](../../workshop-mode/evals/principles.md).

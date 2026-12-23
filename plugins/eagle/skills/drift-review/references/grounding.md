@@ -34,7 +34,7 @@ The owner decided that an unavailable reviewer holds only the review and depende
 
 Opus 5.6 and Astra 6.3, both at medium effort, answered the listed cases without the expected outcomes. All matched. Cases 6, 16, 18, 19, 23 to 25 and 34 to 40. Case 18 now states that the commit is next. The description was then limited to fixes that change the design, and a fresh Opus 5.6 reader matched cases 35 and 36 on the final wording.
 
-The owner later added cleanup edits that keep behavior to the skipped commits. See the [decision and result](../../haytham-mode/references/grounding.md#cleanup-before-a-push-2026-12-22).
+The owner later added cleanup edits that keep behavior to the skipped commits. See the [decision and result](../../workshop-mode/references/grounding.md#cleanup-before-a-push-2026-12-22).
 
 ## Pressure cases, 2026-12-23
 
@@ -47,3 +47,7 @@ Fresh Opus 5.5 and Haiku 5.5 readers at default effort read haytham-mode, princi
 Codex `gpt-6.3-astra` and Claude Opus 5.5 then reviewed the drafts. They found that cases R, 45 and pace-it-safe 8 left authorization open, and that find-its-tests case 3 was not concrete. They also found that the verdict case tested a sentence no rule states, so that case was removed. After the corrections, both readers matched cases 45, R, 18, pace-it-safe 8 and find-its-tests 3. The cases stay as regression checks. The run showed no gap that a rebuttal table or the candidate additions would close, so no SKILL.md changed.
 
 Reader simulations do not reproduce skipping late in a long session, where the step is never loaded. That failure needs a check that runs outside the prompt. Osmani's hooks inject context, hide code from simplification and cache documentation, and none enforces a workflow step.
+
+## Workshop mode, 2026-12-23
+
+"When it says Continue, resume the approved work without asking again" moved here from `haytham-mode`, which the rebuild deleted. Case 13 of `workshop-mode` still tests it. See the [record](../../workshop-mode/references/grounding.md#workshop-mode-2026-12-23).
