@@ -27,6 +27,10 @@ Researched 2026-11-19. **[checked]** means the source was read and the claim is 
 
 On 2026-12-16 the owner's shared-principle change routed release classification to `principle-release-type` and the two edits to pstack's existing test principle. A blind discount scenario kept the existing cutoff test, added a check of the amount sent to the payment API, and cut an internal call-count assertion.
 
+## Regression cases, 2026-12-23
+
+The first [cases](../evals/cases.md) came from a review of Osmani's agent-skills. Case 1 tested a candidate rule that rollback and crash tests must run the real boundary. Fresh Opus 5.5 and Haiku 5.5 readers already kept an integration test and cut the test-double check under step 4's cut list and step 5's boundary rule, so the rule was not added. Both also cut pass-through tests in case 2 and added the threshold test in case 3. See the [record](../../drift-review/references/grounding.md#pressure-cases-2026-12-23).
+
 ## Sources
 
 - P1 Marco Emrich and Ferdinand Ade, EXACT Coding: AI-powered development that prioritizes quality over chaotic experimentation, codecentric, 2026-04-22. https://www.codecentric.de/en/knowledge-hub/blog/exact-coding-with-ai
