@@ -199,3 +199,7 @@ The review identified a conflict between case 2 and `principle-cost-of-change`. 
 ## Review loop, 2026-12-17
 
 Group related findings before assessing open questions. A blind simulation retained the five existing evidence and precedent decisions.
+
+## Workshop mode, 2026-12-23
+
+Three sentences were cut. "Editing, posting, voting, assigning work, and accepting risk each need authority" repeats the boundary table in `principle-decision-ownership`. "Never guess origin, harm, or size" repeats the Unknown rule in step 2. "One line is enough when nothing else needs explaining" is default behavior. See the [record](../../workshop-mode/references/grounding.md#workshop-mode-2026-12-23).

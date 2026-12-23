@@ -29,11 +29,9 @@ Count necessary tests, local refactoring, and build repairs as enablers. Judge d
 
 Compare building now with adding, removing, or replacing later. Use [S, M, or L](../principle-cost-of-change/SKILL.md) and name the drivers. Flag either one-way door separately, "waiting loses" or "shipping locks in". On Preview, keep the lock-in flag unless a source confirms disposal before GA.
 
-## 5. Challenge the plan
+## 5. Find omissions
 
-**Slop.** What would you skip? Contest work justified only by a template, an imagined caller, or a principle's name. Cite the duplication, speculative abstraction, or concrete cost.
-
-**Omission.** What would fail without a change? Trace the whole flow across contracts and trust boundaries. Check [who owns each responsibility and repeated fact](../principle-one-home/SKILL.md). For hardening, turn quality gaps into observable failures. When advancing toward GA, include every open GA gate.
+What would fail without a change? Trace the whole flow across contracts and trust boundaries. Check [who owns each responsibility and repeated fact](../principle-one-home/SKILL.md). For hardening, turn quality gaps into observable failures. When advancing toward GA, include every open GA gate.
 
 For every new record, what deletes it? What happens when its parent is deleted? A soft delete runs no database cascade. Give each unanswered record one row covering every store, including files, indexes, and caches.
 
@@ -72,7 +70,7 @@ For irreversible deletion or overwrite, also get a reader from a different provi
 
 ## Output
 
-Keep one row per decision in the plan with its outcome, decisive facts, sources, and relevant costs. Batch an all-Build plan with no one-way doors into one row. For long or unattended work, keep the decision trail in `show-me-your-work`. Give each Check its next test and each Ask a recommendation.
+Keep one row per decision in the plan with its outcome, decisive facts, sources, and relevant costs. Batch an all-Build plan with no one-way doors into one row. Give each Check its next test and each Ask a recommendation.
 
 For Decide and Defer, state what makes waiting safe and reopen when it stops holding. Record GA gates against the Preview facts. A deferred [Precedent](../principle-precedent-risk/SKILL.md) needs a fence and a replacement milestone. Reopen if the fence fails or someone copies the example.
 

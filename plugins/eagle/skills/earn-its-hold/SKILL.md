@@ -5,7 +5,7 @@ description: "Triage review findings into merge blockers, suggestions, follow-up
 
 # Earn its hold
 
-What would go wrong if this merged today? Judge the findings you were given and recommend a verdict. Editing, posting, voting, assigning work, and accepting risk each need authority.
+What would go wrong if this merged today? Judge the findings you were given and recommend a verdict.
 
 Without a live change, report current harm, whether the prior decision still applies, and what to do next. Skip origin, merge rules, blocking labels, and votes. At GA, list every outstanding GA gate and the check that closes it.
 
@@ -47,7 +47,7 @@ Make one focused read-only check. Earlier checks count. Keep unresolved facts as
 
 Label each independently. Block only when a cited mechanism on supported inputs connects the change to Production harm or lost user behavior and the answer could change that finding's merge effect. Unknown agreement can qualify when a named applicable source would settle a demonstrated violation. Give the Hold and Drop branches. A proposed requirement or cheap fix proves nothing.
 
-Otherwise apply the known rule or use a non-blocking Check. Never guess origin, harm, or size.
+Otherwise apply the known rule or use a non-blocking Check.
 
 ## 3. Apply the rules
 
@@ -100,6 +100,6 @@ Lead with the technical recommendation.
 - **Approve with suggestions** for remaining Fixes without blockers.
 - **Approve** otherwise.
 
-State the Preview scope beside the verdict. Group findings that share a mechanism and outcome. Include the finder, decisive facts, sources, rule, disposition, and what lifts each blocker. Show any gates, fences, milestones, drafts, and prevention decisions. Keep pending owner actions, publication, assignment, and external policy apart from technical readiness. Mark uninspected policy Unknown. One line is enough when nothing else needs explaining.
+State the Preview scope beside the verdict. Group findings that share a mechanism and outcome. Include the finder, decisive facts, sources, rule, disposition, and what lifts each blocker. Show any gates, fences, milestones, drafts, and prevention decisions. Keep pending owner actions, publication, assignment, and external policy apart from technical readiness. Mark uninspected policy Unknown.
 
 [Rule history](references/grounding.md)

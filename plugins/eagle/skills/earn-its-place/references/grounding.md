@@ -101,3 +101,7 @@ The review asked for the earlier inputs and a planning lookup independent of mer
 ## Review loop, 2026-12-17
 
 The design review identified step 7 as the last point to check open design questions before making a recommendation.
+
+## Workshop mode, 2026-12-23
+
+The consolidation plan judged the step 5 slop prompts default behavior. The **Slop** paragraph is gone and step 5 is now "Find omissions". Cases 34 and 36 still reach Cut through the gates and the decision table. The sentence routing long or unattended work to `show-me-your-work` was cut because poteto-mode already routes it there. See the [record](../../workshop-mode/references/grounding.md#workshop-mode-2026-12-23).
