@@ -53,3 +53,9 @@ Cases R to T test checks weakened to reach green, a precautionary path with no s
 ## KISS inlined, 2026-12-23
 
 The consolidation retired `principle-kiss`. Its one rule, prefer what a maintainer can most easily understand, change and verify even when it takes more code, now sits in step 2. See the [record](../../workshop-mode/references/grounding.md#workshop-mode-2026-12-23).
+
+## Ask-the-wise on added names, 2026-12-23
+
+The owner asked to consult ask-the-wise during the finishing pass. Step 3 runs `gang-of-design:ask-the-wise` read-only once per pattern on consequential types and names the task added that conventions and precedents leave open, and reuses an earlier answer. The pass applies the advice to names only this workspace uses and brings names others will depend on to the owner with the advice, as the names row in `principle-decision-ownership` requires. A review request still yields recommendations only.
+
+Cases U to W test an internal class, a public API type and a review-only request. On the old text, Opus matched all three through workshop-mode's naming trigger, while Haiku kept the current name in U and skipped the consultation in W. On the new text, both readers matched V and W. Haiku's U was partial because it did not report the name it rejected. See the [full-review record](../../full-review/references/grounding.md#ask-the-wise-before-triage-2026-12-23) for the counts.

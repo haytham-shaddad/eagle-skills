@@ -203,3 +203,9 @@ Group related findings before assessing open questions. A blind simulation retai
 ## Workshop mode, 2026-12-23
 
 Three sentences were cut. "Editing, posting, voting, assigning work, and accepting risk each need authority" repeats the boundary table in `principle-decision-ownership`. "Never guess origin, harm, or size" repeats the Unknown rule in step 2. "One line is enough when nothing else needs explaining" is default behavior. See the [record](../../workshop-mode/references/grounding.md#workshop-mode-2026-12-23).
+
+## Ask-the-wise in review, 2026-12-23
+
+The owner asked to run ask-the-wise in the review stages, then to move the consultation out of triage into `full-review` and `finish-it-right`, where the naming decision is acted on. Step 1 used to apply ask-the-wise's consultation rule after grouping findings, and that pointer was dropped in 0.10.0 when ask-the-wise moved to the gang-of-design plugin. Step 1 now cites advice its caller supplies and does not consult. Advice counts as evidence only and establishes neither harm nor a Precedent. A drift review therefore no longer consults from triage, and `review-desk` was never affected.
+
+Case 6 cites supplied advice and drops the open public name as Speculative Health under rule 6. Case 7 checks that triage does not consult when no advice is supplied. Blind Opus 5.5 and Haiku 5.5 readers matched case 7 on the new text. All four readers, on old and new text, dropped the name in case 6 under rule 6, which showed the earlier expectation ("triage as Health") was wrong, so the case now says so. See the [full-review record](../../full-review/references/grounding.md#ask-the-wise-before-triage-2026-12-23) for the run.

@@ -57,3 +57,16 @@ The owner decided that the agent re-reviews a teammate's new PR iteration only w
 A first draft put the one-lane default only in `workshop-mode` and claimed step 2 already allowed it as a subset. The drift review found that step 2 runs interrogation with its whole panel, so the default moved here. Blind Opus and Haiku readers matched or partly matched workshop-mode cases 32, 36, 37 and 41 on the final text. Full-review case 10 matched for Opus before and after and improved to a match for Haiku. Case 2 stayed partial for Haiku and slipped from match to partial for Opus, which left the scope and coverage matrix out of the output, a rule this change did not touch. See the [record](../../workshop-mode/references/grounding.md#pr-review-2026-12-23).
 
 **Owner's decision, 2026-12-23.** After the drift review, Haytham dropped the teammate one-lane default for now and kept pstack's configured panel, so the step 2 paragraph and the narrowed-panel wording were removed. The iteration-only re-review in step 1 stays.
+
+## Ask-the-wise before triage, 2026-12-23
+
+The owner asked to consult ask-the-wise in full review rather than inside `earn-its-hold`. Step 4 now collects the consequential type, function and naming questions that conventions and precedents leave open, runs `gang-of-design:ask-the-wise` read-only once per pattern, reuses an earlier answer that covers the same question, and passes the advice to triage. Triage still decides harm, so the advice never blocks on its own.
+
+Case 19 tests an open public name nobody consulted on, and case 20 tests reuse of a linked `finish-it-right` answer. Blind Opus 5.5 and Haiku 5.5 readers with `workshop-mode` loaded on pstack 1.23.0 ran the finish-it-right, full-review and earn-its-hold cases:
+
+| Reader | Old text (consult in triage) | New text |
+|---|---|---|
+| Opus 5.5 | 41 match, 8 partial, 1 miss; case 19 partial (consulted inside triage) | 44 match, 6 partial, 0 miss; cases 19 and 20 match |
+| Haiku 5.5 | 36 match, 10 partial, 4 miss; case 19 partial, finish-it-right W miss | 38 match, 9 partial, 3 miss; cases 19 and 20 match |
+
+Haiku's misses on the new text are full-review cases 1, 4 and 12, which cover launch order, Codex probes and dropouts. None of them involves this change. Cases 1 and 12 also missed on earlier runs.

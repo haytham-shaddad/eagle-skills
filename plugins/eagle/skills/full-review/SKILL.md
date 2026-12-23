@@ -38,7 +38,7 @@ Resolve gaps or conflicts with the smallest isolated authorized check, starting 
 
 ## 4. Triage and report
 
-Run `earn-its-hold` once across static findings, acceptance results, verified interrogation findings and security results. Deduplicate with attribution.
+Before triage, collect the consequential type, function and naming questions that conventions and precedents leave open. Run `gang-of-design:ask-the-wise` read-only once per pattern for evidence, reusing an earlier answer that covers the same question, and pass its advice to triage. Run `earn-its-hold` once across static findings, acceptance results, verified interrogation findings and security results. Deduplicate with attribution.
 
 Report scope, coverage counts by app and review, evidence paths, ledger, and a verdict limited to verified scope. Show unverified criteria alongside it. If no adversary completed, even by request, replace the verdict with "Incomplete: no adversarial lane ran".
 
