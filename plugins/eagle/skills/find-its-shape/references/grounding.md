@@ -45,3 +45,9 @@ The owner chose "One place for each thing, one thing in each place" for DRY and 
 ## Ask-the-wise when precedent is silent, 2026-12-23
 
 Step 4 now runs `gang-of-design:ask-the-wise` read-only once per pattern when precedent and glossary leave a consequential type shape or name open, unless the caller already did. Agents had loaded the old rule that pointed there and still never consulted it, so the call now sits at the step that names things. Cases 6 and 7 test the consultation and the reuse of an answer the caller already has. Old text: Opus and Haiku matched both. New text: Opus matched both, and two Haiku runs matched 7 and gave case 6 one match and one partial, which left out where it had looked. See the [record](../../workshop-mode/references/grounding.md#ask-the-wise-on-agent-picked-names-2026-12-23).
+
+## Ask-the-wise sentence kept, 2026-12-23
+
+A review asked whether step 4's ask-the-wise sentence earns its place, because `workshop-mode` already triggers the consultation and the earlier run showed no gain on cases 6 and 7. Blind Opus 5.5 and Sonnet 5.6 readers ran once each with and without the sentence. Given only this skill, as a delegate gets it, neither reader consulted in case 6 without the sentence, and Sonnet called case 7 open. With the sentence, both consulted once in case 6 and reused the caller's answer in case 7. With `workshop-mode` loaded, Opus consulted either way. The sentence stays for delegates that do not load the mode.
+
+On the 0.12.1 text with `workshop-mode` loaded, across the find-its-shape, workshop-mode, finish-it-right, full-review and earn-its-hold cases (101), Opus scored 91 match, 10 partial and 0 miss, and Sonnet 88, 13 and 0. Both readers reported the finish-it-right U rename without the name not taken. Without the sentence, one Sonnet run asked the owner in workshop-mode case 42, reading "names and shapes others will depend on" as covering two modules in the same repository; it matched on the full text.
