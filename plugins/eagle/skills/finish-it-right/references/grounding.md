@@ -7,7 +7,7 @@
 **Sources.** The numbered places follow [find-the-wheel](../../find-the-wheel/SKILL.md). All linked sources below were read.
 
 1. **Found.** The retired Bot scout's scope decision at `94b6458` assigns added code to `simplify`. Its description of that tool was reported evidence.
-2. **Found.** Bot scout at `94b6458` starts from passing checks. [KISS](../../principle-kiss/SKILL.md#kiss) judges readability. Neither owns this pass. No separate agent notes surfaced in `.agents` or `.claude`.
+2. **Found.** Bot scout at `94b6458` starts from passing checks. KISS, a principle retired on 2026-12-23, judged readability. Neither owns this pass. No separate agent notes surfaced in `.agents` or `.claude`.
 3. **Not searched.** No other owner product or legacy implementation identified for this workflow.
 4. **Found.** Installed pstack 1.22.0, `skills/deslop/SKILL.md`, lines 8–21, targets branch clutter and allows clear bug fixes. This pass separates behavior changes.
 5. **Found.** Read three primary sources, the stated limit. [Anthropic's code simplifier](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-simplifier/agents/code-simplifier.md) edits recent work for clarity. Its language examples are project-specific. [Fowler's refactoring](https://refactoring.com/) keeps each small step working and leaves scope to the caller. [Google's review guide](https://google.github.io/eng-practices/review/reviewer/looking-for.html) checks complexity and tests from a reviewer's perspective.
@@ -22,7 +22,7 @@ A dash means the source gives no instruction for that use case.
 | Judge clarity | Maintenance cost | Reader effort | Local style | Explicit logic | — | Complexity |
 | Preserve behavior | Green baseline | — | Bug exception | Verify result | Each step | Inspect tests |
 
-At `94b6458`, the workflow used `finish-it-right` for changed code and retained `bot-scout` for existing code. The current draft retires the separate cleanup command. No separate glossary entry surfaced. The reuse and repeated-read checks apply the same behavior constraint to contracts and side effects. The review-only limit follows [haytham-mode](../../haytham-mode/SKILL.md#with-pstack).
+At `94b6458`, the workflow used `finish-it-right` for changed code and retained `bot-scout` for existing code. The current draft retires the separate cleanup command. No separate glossary entry surfaced. The reuse and repeated-read checks apply the same behavior constraint to contracts and side effects. The review-only limit follows [decision ownership](../../principle-decision-ownership/SKILL.md).
 
 Open owner questions: none. The request and name are Stated. The historical tool description is Reported. No rule depends on that description alone.
 
@@ -49,3 +49,7 @@ The prompt audit found that a full recheck after each simplification repeats wor
 ## Pressure cases, 2026-12-23
 
 Cases R to T test checks weakened to reach green, a precautionary path with no shown benefit, and pressure to skip the pass after a clean drift review. Fresh Opus 5.5 and Haiku 5.5 readers matched them on the existing text, so the rules did not change. See the [record](../../drift-review/references/grounding.md#pressure-cases-2026-12-23).
+
+## KISS inlined, 2026-12-23
+
+The consolidation retired `principle-kiss`. Its one rule, prefer what a maintainer can most easily understand, change and verify even when it takes more code, now sits in step 2. See the [record](../../workshop-mode/references/grounding.md#workshop-mode-2026-12-23).

@@ -1,13 +1,19 @@
 ---
 name: find-the-wheel
-description: "Survey prior art before feature plans, carry-overs, and design decisions or for open-ended discovery. Use principle-dont-reinvent-the-wheel for a bounded lookup."
+description: "Survey prior art before feature plans, carry-overs, and design decisions or for open-ended discovery. Also answers a bounded lookup: one question about a solution, library, convention, example, test, or prior investigation that may already exist."
 ---
 
 # Find the wheel
 
 Survey what people need and what already serves them. Leave code, configuration, and design decisions alone. Keep the survey where the caller and repository say.
 
-For one bounded lookup, use `principle-dont-reinvent-the-wheel` and stop. Run explicit surveys and open-ended discovery. Before planning a feature, a carry-over, or a revised decision, survey unless current research covers the need or the owner supplied the design independently. Picking an agent's unresearched option still requires a survey.
+## Bounded lookup
+
+For a single question, reuse applicable evidence or check the nearest authoritative source. Follow `principle-follow-precedent` for repository examples. Widen the search only while it could change the choice. Give the caller the source, its fit and the remaining gap, or say where you looked, with no separate report. Then stop. Feature discovery, open-ended prior art and requested surveys get the full survey below, even when you have a local match.
+
+## Full survey
+
+Run explicit surveys and open-ended discovery. Before planning a feature, a carry-over, or a revised decision, survey unless current research covers the need or the owner supplied the design independently. Picking an agent's unresearched option still requires a survey.
 
 ## 1. State the need
 

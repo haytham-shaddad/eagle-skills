@@ -1,6 +1,6 @@
 ---
 name: principle-audience-awareness
-description: "Apply when writing for another person or agent, including briefs, messages, reviews, desk entries and handoffs."
+description: "Apply when writing for another person or agent, including briefs, messages, reviews, desk entries and handoffs, and when choosing the words that explain a change, check, decision or result."
 user-invocable: false
 ---
 
@@ -10,7 +10,15 @@ Before writing, model the recipient. What do they already know? What do they nee
 
 Use private context to prepare, and publish only what the recipient needs. The owner's private context, motives, constraints and deliberations stay private unless sharing them with this recipient is both necessary and authorized. A disclosure to you alone grants no permission to forward it. When a private constraint limits the recipient's options, state the consequence they need and give the reason only when it is necessary and authorized. Check that a hint, an emphasis or an omission does not reveal it by implication.
 
-Optimize clarity per character. Lead with the intended action or decision. Cut what the recipient cannot use, and keep the facts they would otherwise have to guess. Choose the words with [domain language](../principle-domain-language/SKILL.md).
+Optimize clarity per character. Lead with the intended action or decision. Cut what the recipient cannot use, and keep the facts they would otherwise have to guess.
+
+## Write in the recipient's domain
+
+Describe what a user, operator or caller would see, in the words they already use for it. Prefer the project glossary for the context the reader works in. When a word means different things in different parts of the system, use the meaning for that context and name the context if it could be mistaken. Check unfamiliar or disputed terms against a concrete example before reusing them in another context.
+
+Keep precision intact. Leave identifiers, statuses, error text, commands, quoted requirements, `path:line`, revisions, runs and observed results exactly as they are. When an exact term carries the point, give its domain meaning first and the term beside it, as in "the retry limit (`MaxAttempts`)". Keep every distinction that changes a decision. Use one name per concept across a view. If the domain word and the code term differ, say so once and use the one the reader will act on.
+
+Compare evidence statuses, picks and authority before and after editing. Keep approved snapshots intact. A revised snapshot needs its own validation.
 
 ## Check with a fresh reader
 
@@ -23,4 +31,4 @@ Run this check when a misreading would cost the recipient real time or lead to a
 
 Stop after two rounds. If the second still shows a gap, name the missing fact and report the draft as unverified. Report any skipped or untested scope with the draft. Never cut required fields, evidence, approvals or the owner's decisions. A pass shows understanding only and never authorizes sending or publication.
 
-[Haytham mode](../haytham-mode/SKILL.md) · [Domain language](../principle-domain-language/SKILL.md)
+[Workshop mode](../workshop-mode/SKILL.md) · [Find its shape](../find-its-shape/SKILL.md) · [Shared presentation](../../shared/presentation.md#write-for-the-reader)

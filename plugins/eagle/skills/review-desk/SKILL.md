@@ -43,25 +43,25 @@ Organize the desk in this reading order. Combine closely related views for a sma
 6. **Recommendation.** Sort items into Blocker, Suggestion, Follow-up and Product call. Give each its evidence and what would change it. Keep these categories separate from evidence statuses. End with the exact next check and its source.
 7. **Record.** Map every example to its claim, group, depth, implementation, evidence revision and environment, expected and observed results, and status. List every changed path once, with its change and where the desk covers it.
 
-Use the reader's [domain language](../principle-domain-language/SKILL.md). Read the project glossary and the examples before naming views. Introduce a distinction where it changes the judgment. For example, a refund request can succeed before the customer receives the money. Name the event each observation proves. Use the same terms in the question, hints, assessment and challenge. Keep exact identifiers and quoted requirements in the evidence. Apply [audience awareness](../principle-audience-awareness/SKILL.md) before sharing.
+Write in the reader's words, as [audience awareness](../principle-audience-awareness/SKILL.md#write-in-the-recipients-domain) describes, and apply it before sharing. Read the project glossary and the examples before naming views. Name the event each observation proves, and use the same terms in the question, hints, assessment and challenge.
 
 ## Follow the evidence
 
 Give each in-scope item a recognizable entry. Place its linked parent and tracker reference in `context`, separate from its title. Use `follow` links from that entry to the design choice, the relevant diagram or execution step, and the matching acceptance row. Use a linked `path:line` where the decision is made and explain which observation would challenge it. Provide a route back from detailed checks. Keep diagrams at the scale of the question. Use a container view for process boundaries and a sequence for ordering. Link a shared diagram from every item that needs it.
 
-For a disputed choice, show the strongest reasonable reading that differs from yours. Identify what each reading protects and what would make you switch. Leave space for the reader to draw a different conclusion. Never assign a belief to the reader, require an answer, score a response or store a vote. Use the tracker for decisions.
+For a disputed choice, show the strongest reasonable reading that differs from yours. Identify what each reading protects and what would make you switch. Leave space for the reader to draw a different conclusion. Never assign a belief to the reader, score a response or store a vote.
 
 ## Discuss each check
 
 Use a short domain title in the sidebar and as the heading. Below it, summarize the requirement or explain the purpose of the view. The summary must make sense before the question appears. For example, **Export membership** can open with “The customer needs a file containing the orders that existed when the export began.” Keep tracker IDs in the evidence. Keep headings, summaries and questions free of work item numbers.
 
-Apply [guided discussion](../principle-guided-discussion/SKILL.md) to every check, including a Verified one. Start with an observation that could support two explanations. Ask what would distinguish them. Preserve the exact condition, timing, source and evidence status. Use a changed condition in the question or a hint when it sharpens the distinction. Omit a separate counterexample row.
+Every check, including a Verified one, keeps its question, hints and assessment together wherever the reader meets it, including the saved page. Never require an answer to reveal your assessment. Discussion alone changes no evidence status or approval. Start with an observation that could support two explanations. Ask what would distinguish them. Preserve the exact condition, timing, source and evidence status. Use a changed condition in the question or a hint when it sharpens the distinction. Omit a separate counterexample row.
 
 Give an Epic, Feature, story, PBI or Bug two distinct questions in its discussion table. Use **Item question** for the problem the team was trying to resolve. Follow it immediately with its own numbered hints and **My assessment**. Then use **Review question** for a challenge the reviewer could raise. Restart at **Hint 1** and give that question its own **My assessment**. If another challenge deserves separate evidence, link a focused check. Do not append a list of unanswered prompts.
 
 A good question changes the judgment depending on the answer. Avoid a restatement of the requirement or a question answerable from a method name. Show a plausible way to obtain the expected result for the wrong reason. Explain which observation would discriminate. An optional **Another reading** row can expose a choice the evidence alone cannot settle.
 
-Keep the discussion visible together. A focused check uses these rows in order.
+A focused check uses these rows in order.
 
 - **Question**. Ask one concrete Socratic question in the first table row. For the export example, “Support deletes order 7 after page one. Can a query that correctly filters deleted orders still produce the wrong file?” Let the hints lead to a discriminating observation.
 

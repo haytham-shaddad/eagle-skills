@@ -75,3 +75,7 @@ The owner chose `principle-dont-reinvent-the-wheel` for focused discovery, inclu
 A single routing table distinguishes a bounded lookup, a survey, and feature planning. The existing survey cases still distinguish owner-supplied designs from unsurveyed agent proposals. [Review evidence](../../drift-review/references/grounding.md#workflow-cleanup-2026-12-17).
 
 The owner requested the read-only boundary restored after drift review. In blind case 16, Astra and Opus 5.5 both reported the installed capability and left the configuration unchanged.
+
+## Bounded lookup, 2026-12-23
+
+`principle-dont-reinvent-the-wheel` was this skill's short mode and is now its **Bounded lookup** section, with the same rules. Links that named the principle now point here. See the [record](../../workshop-mode/references/grounding.md#workshop-mode-2026-12-23).
