@@ -204,3 +204,13 @@ Text alone does not keep the step in a long session. A check in the step 6 hando
 `principle-decision-ownership` now gives the owner "Names and shapes that people outside this workspace will depend on" instead of "others". A Haiku reader and later a Sonnet reader read "others" as covering two modules in the same repository and asked the owner about an internal class in case 42. The owner chose this wording. `finish-it-right` step 3 uses the same words and reports each applied rename with the name not taken.
 
 Blind Opus 5.5 and Sonnet 5.6 readers with this skill loaded ran the workshop-mode cases, its principles and the finish-it-right cases on the new text, match / partial / miss: Opus 40/4/0, 14/4/0 and 22/1/0; Sonnet 39/5/0, 15/3/0 and 22/1/0. Cases 42 and 43 matched for both. On the old text the principles scored 15/3/0 for each reader. Opus's extra partials there, P8 and P12, involve no naming rule.
+
+## Picks without a source, 2026-12-23
+
+The owner asked whether the ideas of Lucas Meijer's [`lplan`](https://github.com/lucasmeijer/lucas-skills/blob/HEAD/skills/lplan/SKILL.md) apply beyond `find-its-rules`, and approved shared rules in decision ownership if a test showed a need. Five requests ran on the old text first, five times each with Opus 5.5, Sonnet 5.6, GPT-6.3 Astra and GPT-6.2 Sol, tool-free, with an Opus 5.5 grader.
+
+All 40 answers to a partial reply already kept the unanswered rows open, and all 20 put the decision that changes most of the plan first, so no sentence was added for either. All 20 also said when a row depends on another answer. Holding such a row for the next round is the owner's choice for `find-its-rules` alone.
+
+Only one gap was shared. When nothing supported a pick, 16 of 20 answers left it out, although decision ownership asks for one. The owner then has to start from nothing. It now says to give one anyway and mark it as a guess. Case 44, numbered 42 on its branch, went from Opus 1, Sonnet 1, Astra 0 and Sol 0 of 5 to 5, 5, 5 and 4.
+
+Merged with 0.12.1, the always-loaded set is 1,837 words: this skill 1,051, decision ownership 422 and `pace-it-safe` 364.

@@ -20,8 +20,8 @@ Two exceptions cross the workspace boundary. Approval to open the owner's draft 
 
 For an agent-side choice between options, the one-line report names the option not taken.
 
-For an owner-side choice, give the options, your pick and the cost of each, then keep working on anything independent. When unattended, use `pace-it-safe` step 3. Put pending owner decisions in one numbered table with evidence and lettered options, and accept short answers such as "1a, 2b".
+For an owner-side choice, give the options, your pick and the cost of each, then keep working on anything independent. When no source supports a pick, still give one and mark it as a guess. When unattended, use `pace-it-safe` step 3. Put pending owner decisions in one numbered table with evidence and lettered options, and accept short answers such as "1a, 2b".
 
 Offer extra work in one line and wait. Review alone never authorizes fixes. For unsolicited findings, give the count and offer triage before you unpack them. Other branches, PRs and sessions need their own scope.
 
-[Approval sources](../pace-it-safe/references/grounding.md) · [Boundary table](../workshop-mode/references/grounding.md#workshop-mode-2026-12-23) · [Teammate PR exception](../workshop-mode/references/grounding.md#pr-review-2026-12-23)
+[Approval sources](../pace-it-safe/references/grounding.md) · [Boundary table](../workshop-mode/references/grounding.md#workshop-mode-2026-12-23) · [Teammate PR exception](../workshop-mode/references/grounding.md#pr-review-2026-12-23) · [Picks without a source](../workshop-mode/references/grounding.md#picks-without-a-source-2026-12-23)
