@@ -23,7 +23,7 @@ Compare placement, data flow, interfaces, validation, mapping, errors, and tests
 
 Read every new or changed type and variable where it is declared and where it is used. Check subject, role, affixes, cardinality, and abbreviations against peers. Follow the glossary within each domain. Preserve deliberate distinctions and external contracts.
 
-Propose each correction with its source. If precedent and glossary are silent, say where you looked and justify the name from its use.
+Propose each correction with its source. If precedent and glossary are silent, say where you looked and justify the name from its use. When that leaves a consequential type shape or name open, run `gang-of-design:ask-the-wise` read-only once for the pattern before the first dependent edit, unless the caller already did, and cite its recommendation.
 
 Flag names that leave the codebase for `earn-its-place`. Under `principle-cost-of-change`, they lock at first shipment.
 

@@ -23,7 +23,7 @@ Work on any new or existing item or group of items. Start at the requested step.
 
 Add coverage when required or when a concrete regression would otherwise escape. Run the tests for what you changed, then the full suite once at the end. Repeat or broaden a passing run only for a change the tests could detect, a failure, an open doubt or a risky change such as a migration.
 
-Before showing the owner open choices about types, functions or names, run `gang-of-design:ask-the-wise` read-only and include its recommendation. When linked public names, types or patterns need the owner's choice, use [Design Desk](../design-desk/SKILL.md) before the first dependent edit. Run a requested `stub-it-fast` after the design checks and before implementation, and leave the skeleton uncommitted as that skill says. On request, use `draw-it-clear` for guides, `vibe-it-fast` for sketches and `see-it-first` for screen previews, and use specialized tools when requested or needed to settle an open question.
+Before settling a consequential type, function or name that conventions and precedents leave open, including one you would pick yourself, run `gang-of-design:ask-the-wise` read-only once per pattern. Include its recommendation in your one-line report or in the owner's choice. When linked public names, types or patterns need the owner's choice, use [Design Desk](../design-desk/SKILL.md) before the first dependent edit. Run a requested `stub-it-fast` after the design checks and before implementation, and leave the skeleton uncommitted as that skill says. On request, use `draw-it-clear` for guides, `vibe-it-fast` for sketches and `see-it-first` for screen previews, and use specialized tools when requested or needed to settle an open question.
 
 ## PR review
 

@@ -41,3 +41,7 @@ The review removed the duplicate mechanical-edit instruction. In a blind run of 
 ## One home, 2026-12-17
 
 The owner chose "One place for each thing, one thing in each place" for DRY and SRP together. The placement checks remain unchanged. A fresh reader matched all five placement cases and kept the independent tax and gratuity rules separate in [P6](../../workshop-mode/evals/principles.md).
+
+## Ask-the-wise when precedent is silent, 2026-12-23
+
+Step 4 now runs `gang-of-design:ask-the-wise` read-only once per pattern when precedent and glossary leave a consequential type shape or name open, unless the caller already did. Agents had loaded the old rule that pointed there and still never consulted it, so the call now sits at the step that names things. Cases 6 and 7 test the consultation and the reuse of an answer the caller already has. Old text: Opus and Haiku matched both. New text: Opus matched both, and two Haiku runs matched 7 and gave case 6 one match and one partial, which left out where it had looked. See the [record](../../workshop-mode/references/grounding.md#ask-the-wise-on-agent-picked-names-2026-12-23).
