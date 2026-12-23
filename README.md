@@ -24,7 +24,8 @@ For a single question about a library, abstraction, convention, or example, use 
 | [`find-the-wheel`](plugins/eagle/skills/find-the-wheel/SKILL.md) | What already exists for this need, in the problem and in the solution? | Before a decision record, design, plan, or work item for a feature, including a plan that changes a feature's decision record, and before carrying features over from another system. |
 | [`earn-its-place`](plugins/eagle/skills/earn-its-place/SKILL.md) | Is this part of the plan worth building now? | Before code is written, on a plan that has design choices. |
 | [`find-its-shape`](plugins/eagle/skills/find-its-shape/SKILL.md) | Where does this change belong, and what should it be called? | When a change places a responsibility, shapes a type, or names something. |
-| [`find-its-tests`](plugins/eagle/skills/find-its-tests/SKILL.md) | Which few tests does this change need? | Before writing tests for a story or slice, or when reviewing a change's tests. Follows the EXACT method and leaves out minor cases. |
+| [`find-its-rules`](plugins/eagle/skills/find-its-rules/SKILL.md) | What does this story mean, and which examples settle it? | Before design, when a story lacks a rule or an expected result, or when you want to work out acceptance criteria together. |
+| [`find-its-tests`](plugins/eagle/skills/find-its-tests/SKILL.md) | Which few tests does this change need? | Before writing tests for a story or slice, or when reviewing a change's tests. Leaves out minor cases, then writes the tests one at a time. Ask to check every step, and it stops after each test's first run and after each refactoring. |
 | [`vibe-it-fast`](plugins/eagle/skills/vibe-it-fast/SKILL.md) | What will this code look like, before it is written? | When you ask for a sketch, a call site, signatures, or pseudo-code. One agent, no file changes. |
 | [`stub-it-fast`](plugins/eagle/skills/stub-it-fast/SKILL.md) | What is the skeleton of this change, in code that compiles? | When you ask for a skeleton or stubs before implementation. It writes the tests that `find-its-tests` keeps and the types and calls that make them compile, with bodies that throw a not-implemented error. The build passes, the new tests fail, and nothing is committed. You can implement the stubs yourself, and it then checks your work against the tests and the skeleton. |
 | [`see-it-first`](plugins/eagle/skills/see-it-first/SKILL.md) | What will this screen look like, before it is built? | When you ask for a mockup, a UI prototype, or look-and-feel options. The options go on a Design canvas and load the app's own compiled styles. No app file changes. |
@@ -37,6 +38,8 @@ For a single question about a library, abstraction, convention, or example, use 
 | [`workshop-mode`](plugins/eagle/skills/workshop-mode/SKILL.md) | How does the agent carry work through the delivery cycle as the developer's assistant? | On every turn, loaded by standing instructions. It covers work items, analysis and design, code, review and acceptance testing for one item or a group, and helps you review a teammate's PR, posting a comment only after your yes to it and voting only with your approval. It loads `pstack:poteto-mode` and `pace-it-safe`, routes each stage to the skills here, and stops only for the owner's decisions. |
 
 `design-desk`, `review-desk` and `draw-it-clear` are separate entry points. They share one theme and the [presentation guidance](plugins/eagle/shared/presentation.md), which routes each request by what the reader wants.
+
+`find-its-rules` and `find-its-tests` adapt [EXACT Coding](https://github.com/marcoemrich/EXACT-Coding) by Marco Emrich and Ferdi Ade.
 
 ## Shared principles
 
