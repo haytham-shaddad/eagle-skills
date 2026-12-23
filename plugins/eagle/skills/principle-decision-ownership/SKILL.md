@@ -16,6 +16,8 @@ This table decides ask or act and overrides autonomy defaults, including poteto-
 | A choice the agent's evidence can't yet support, and any irreversible step | Running the required checks in the required order |
 | Changes to text the owner wrote | Retrying a failed tool route with the same model |
 
+One exception crosses the workspace boundary. Approval to open the owner's draft PR covers pushing later fixes to it, squashing local fixups before their first push, and updating the PR description to match. Rewriting commits already pushed, such as squashing pushed fixups, still needs approval.
+
 For an agent-side choice between options, the one-line report names the option not taken.
 
 For an owner-side choice, give the options, your pick and the cost of each, then keep working on anything independent. When unattended, use `pace-it-safe` step 3. Put pending owner decisions in one numbered table with evidence and lettered options, and accept short answers such as "1a, 2b".
