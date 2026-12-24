@@ -79,3 +79,7 @@ The owner requested the read-only boundary restored after drift review. In blind
 ## Bounded lookup, 2026-12-23
 
 `principle-dont-reinvent-the-wheel` was this skill's short mode and is now its **Bounded lookup** section, with the same rules. Links that named the principle now point here. See the [record](../../workshop-mode/references/grounding.md#workshop-mode-2026-12-23).
+
+## Lookup for a design choice, 2026-12-24
+
+The bounded lookup now says to look where a design choice has been solved, even outside the repository and its framework. `workshop-mode` runs it for a choice that the survey and precedents leave open. The rule to widen only while it could change the choice, then stop, is unchanged, and case 17 guards it. The full survey no longer claims every unresearched option an agent offers: when a current survey covers the need, a bounded lookup is enough. Case 7, where no survey ran, still gets the full survey. See the [record](../../workshop-mode/references/grounding.md#prior-art-for-a-design-choice-2026-12-24).

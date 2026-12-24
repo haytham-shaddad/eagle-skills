@@ -13,7 +13,7 @@ Use pragmatic DDD. Trace who owns each rule and how long it holds. When similar 
 
 ## 2. Find the shortest credible route
 
-Start from existing decisions. For a single question, use the bounded lookup in [find-the-wheel](../find-the-wheel/SKILL.md). For a feature plan, decision record, work item or carry-over, run its full survey before pstack's `how` or design work. Then settle a missing rule or expected result through [find-its-rules](../find-its-rules/SKILL.md) before designing around it. Use `find-its-shape` for placement and language.
+Start from existing decisions. For a single question, use the bounded lookup in [find-the-wheel](../find-the-wheel/SKILL.md). For a feature plan, decision record, work item or carry-over, run its full survey before pstack's `how` or design work. Then settle a missing rule or expected result through [find-its-rules](../find-its-rules/SKILL.md) before designing around it, after any lookup on that choice, so the question carries its evidence. Use `find-its-shape` for placement and language.
 
 Compare the direct approach with one that removes work. Walk the same example through both, ongoing cost included. Before a costly commitment, including a deletion, run the cheapest check that could prove you wrong, such as a caller trace or a focused probe within `pace-it-safe`. Parallelize independent investigations only when authorized and consequential, and give each a source and a decisive check.
 

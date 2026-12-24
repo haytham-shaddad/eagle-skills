@@ -9,11 +9,11 @@ Survey what people need and what already serves them. Leave code, configuration,
 
 ## Bounded lookup
 
-For a single question, reuse applicable evidence or check the nearest authoritative source. Follow `principle-follow-precedent` for repository examples. Widen the search only while it could change the choice. Give the caller the source, its fit and the remaining gap, or say where you looked, with no separate report. Then stop. Feature discovery, open-ended prior art and requested surveys get the full survey below, even when you have a local match.
+For a single question, reuse applicable evidence or check the nearest authoritative source. For a design choice, look where that kind of choice has been solved, even outside the repository and its framework. Follow `principle-follow-precedent` for repository examples. Widen the search only while it could change the choice. Give the caller the source, its fit and the remaining gap, or say where you looked, with no separate report. Then stop. Feature discovery, open-ended prior art and requested surveys get the full survey below, even when you have a local match.
 
 ## Full survey
 
-Run explicit surveys and open-ended discovery. Before planning a feature, a carry-over, or a revised decision, survey unless current research covers the need or the owner supplied the design independently. Picking an agent's unresearched option still requires a survey.
+Run explicit surveys and open-ended discovery. Before planning a feature, a carry-over, or a revised decision, survey unless current research covers the need or the owner supplied the design independently. Picking an agent's unresearched option still requires a survey, or a bounded lookup when a current survey already covers the need.
 
 ## 1. State the need
 

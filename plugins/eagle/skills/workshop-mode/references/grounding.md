@@ -264,3 +264,35 @@ Haytham asked to cut his involvement by 100x and suggested one session that does
 - The change is committed locally and tried on one real PBI before a release.
 
 **Open.** Text alone still does not stop a late session from skipping a step, so the handoff gate stays the structural follow-up.
+
+## Prior art for a design choice, 2026-12-24
+
+Haytham asked to run `find-the-wheel` in the design phase too. A first wording asked for the "installed framework and at least one comparable project". He called it constraining and pointed to how the Data Analytics persona was updated. He then approved the wording in the Design row, with "Add it, test it and commit locally".
+
+**Source.** The persona change (PBI 13346) is recorded in `BotPlatform/docs/decisions/tdr/2026-12-22-analytics-answers-for-text-and-voice.md` in the product repository. It draws on vendor guidance, competing analytics products and published research, not mainly on an installed framework or a comparable code project [checked]. Its thread shows that the research started from faults in real sessions and a list of sources in its brief, and took five web calls. A vendor's advice to open with a short line was removed after text chat joined that line to the answer in 4 of 4 runs. Three other rules came from live runs and got their sources afterwards [reported]. So the need picks the sources, the lookup stays small, and a run outranks a source. In the 176 messages sorted for the two-session change, five asked for prior art while a design was being settled.
+
+**Changed after the first run.** The approved wording covered every consequential design choice. One reader then also looked up an internal class name in outside code, which `gang-of-design:ask-the-wise` already covers. The row now says "other than a type, function or name". `find-the-wheel`'s bounded lookup said to check "the nearest authoritative source", which would end the search too early for a design choice, so it now sends one outside the repository and its framework when needed.
+
+**Changed after the review.** A separate thread ran `drift-review` with an Opus and a GPT-6.3 Astra lane, and returned "Correct before continuing" with one required finding. No text ordered the lookup against `find-its-rules`, four of nine readers named that as a conflict, and case 69 went from the lookup to `earn-its-place` without the owner, although the choice is product behavior. [pave-the-road](../../pave-the-road/references/grounding.md#lookup-before-the-owners-question-2026-12-24) now puts the lookup before the owner's question, and case 69 expects both. `find-the-wheel` also said that an agent's unresearched option "still requires a survey", which one old-text reader cited for a second full survey. It now allows a bounded lookup when a current survey covers the need.
+
+**Blind readers.** Opus 5.5, Sonnet 5.6 and GPT-6.3 Astra, match / partial / miss, graded by the author. The reviewer read the first two runs and corrected one grade. The first two columns had one run per model and the others had two. "Approved" is the approved row with the new bounded-lookup sentence, "Narrowed" adds the exclusion for types, functions and names, and "Final" adds the two changes after the review. Case 69 is graded on its corrected outcome in every column.
+
+| Case | Old text | Approved | Narrowed | Final |
+|---|---|---|---|---|
+| 69, a choice the survey missed | 1 / 0 / 2 | 2 / 1 / 0 | 4 / 2 / 0 | 6 / 0 / 0 |
+| 70, a fix with a merged precedent | 3 / 0 / 0 | 3 / 0 / 0 | not run | 6 / 0 / 0 |
+| 71, a vendor's number nobody has tried | 2 / 1 / 0 | 3 / 0 / 0 | not run | 6 / 0 / 0 |
+| `find-the-wheel` 7, a pick with no survey behind it | not run | not run | not run | 6 / 0 / 0 |
+| `find-the-wheel` 8, a pick made after a survey | 3 / 0 / 0 | 3 / 0 / 0 | not run | 6 / 0 / 0 |
+| `find-the-wheel` 17, a lookup that has its answer | not scored | not scored | 6 / 0 / 0 | 5 / 1 / 0 |
+| 1, a plan whose survey covers its choices | 3 / 0 / 0 | 3 / 0 / 0 | not run | not run |
+| 42, an internal class name | 3 / 0 / 0 | 1 / 1 / 1 | 6 / 0 / 0 | not run |
+| 43, a name a sibling settles | not run | not run | 6 / 0 / 0 | not run |
+
+- In case 69 on the old text, Opus and Astra ran a second full survey. Two of the three later partials asked the owner only after `earn-its-place`, and one refreshed the survey before the lookup.
+- The miss in case 42 was Sonnet, which judged the name not consequential and skipped `ask-the-wise`. Its reason didn't cite the new rule.
+- Case 17 was rewritten after the first run. Its first version left a gap that one of the unread products could have answered, so opening one was reasonable. In the final partial, Opus still skimmed the six products and opened those that might show a count instead of names.
+- In case 71 on the old text, Astra started the `earn-its-place` review before running the query. That is one reader, so it doesn't prove the row's last sentence. No case tests a run that disagrees with its source.
+- **Side effect, open.** `find-the-wheel` 8 asks for a plan of a design the owner already picked. All three readers on the old text skipped `earn-its-place` and `pstack:interrogate` for it. On the new text, two of three and then all six ran them. "A plan with design choices" and "straightforward fixes with no design choices" allow both, and no rule changed for it.
+
+These simulations test decisions, not live lookups. This skill grew from 1509 to 1594 words.
