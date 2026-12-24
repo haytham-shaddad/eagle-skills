@@ -18,7 +18,7 @@ Work on any new or existing item or group of items. Start at the requested step.
 | Work item and analysis | [find-the-wheel](../find-the-wheel/SKILL.md) before a feature plan, decision record, work item or carry-over | `earn-its-place` on a plan with design choices |
 | Design | [pave-the-road](../pave-the-road/SKILL.md), and `find-its-shape` for placement, types and vocabulary | After `earn-its-place`, `pstack:interrogate` on the plan before any code or stub. It needs no separate request |
 | Code and tests | `find-its-tests` before adding or reviewing tests. Run existing tests first | `drift-review` before each commit it does not exempt and before reusing uncommitted design or code. On Continue, resume without asking |
-| Handoff | `finish-it-right` once on completed work | `full-review` only when requested or agreed. Triage other findings once with `earn-its-hold` |
+| Handoff | `finish-it-right` once on completed work | `full-review` once on completed product code, without asking, and on other work when requested. Triage other findings once with `earn-its-hold` |
 | Acceptance | Check the behavior where its users meet it and read stored results back | `review-desk` when a guided review is requested |
 
 Add coverage when required or when a concrete regression would otherwise escape. Run the tests for what you changed, then the full suite once at the end. Repeat or broaden a passing run only for a change the tests could detect, a failure, an open doubt or a risky change such as a migration.
@@ -37,7 +37,7 @@ Don't ask whether to run, fix, verify or commit what these rules already cover. 
 
 ## PR review
 
-When the owner hands you a teammate's PR, start its review-it session first. Pin the reviewed commit and route: `review-desk` for a guided walkthrough, `full-review` for a verdict and `earn-its-hold` to triage. When the owner also asked for fixes, the do-it session makes them locally after the review, through the same code and handoff steps as its own work. Keep requirement findings, judged against the linked work item, apart from code-quality findings. Call a finding a defect only when a run or the changed lines prove it, and label findings that need interpretation as judgment calls. Draft each comment with its severity and reason. Re-review a new iteration only when asked, covering what it changed and the author's replies, and never watch a PR.
+When the owner hands you a teammate's PR, start its review-it session first. Pin the reviewed commit and route: `review-desk` for a guided walkthrough, `full-review` for a verdict and `earn-its-hold` to triage. When the owner also asked for fixes, the do-it session makes them locally after the review, through the same code and handoff steps as its own work, and the review-it session then restates its verdict instead of running a second `full-review`. Keep requirement findings, judged against the linked work item, apart from code-quality findings. Call a finding a defect only when a run or the changed lines prove it, and label findings that need interpretation as judgment calls. Draft each comment with its severity and reason. Re-review a new iteration only when asked, covering what it changed and the author's replies, and never watch a PR.
 
 ## Commits, briefs and delegates
 

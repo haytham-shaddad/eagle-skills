@@ -12,7 +12,7 @@ Start at the requested step. Use [Eyes on the prize](plugins/eagle/skills/princi
 - **Drift review** — What have we learned that changes the approach?
 - **Before handoff** — What can we now remove, share or finish properly?
 
-These questions belong in the work already underway. A review stays read-only. Use `full-review` for an agreed final assessment.
+These questions belong in the work already underway. A review stays read-only. Use `full-review` once on completed product code, or when you ask for one.
 
 For a single question about a library, abstraction, convention, or example, use the [bounded lookup](plugins/eagle/skills/find-the-wheel/SKILL.md#bounded-lookup) in `find-the-wheel`. Save the full survey for feature discovery and prior art.
 
