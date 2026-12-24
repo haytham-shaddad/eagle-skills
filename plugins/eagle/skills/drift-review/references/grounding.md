@@ -51,3 +51,7 @@ Reader simulations do not reproduce skipping late in a long session, where the s
 ## Workshop mode, 2026-12-23
 
 "When it says Continue, resume the approved work without asking again" moved here from `haytham-mode`, which the rebuild deleted. Case 13 of `workshop-mode` still tests it. See the [record](../../workshop-mode/references/grounding.md#workshop-mode-2026-12-23).
+
+## A provider that can't run, 2026-12-24
+
+The owner decided that a review continues with the remaining providers when one can't run, such as after an expired login, and names the gap and its remedy in the report. Before, the review and the commit were held until he answered. pstack's `interrogate` already continued with a named dropout, so the two now agree. The hold remains when a selected pass has no provider left, or when reviewers can't get the same inputs or a required worktree. The review of PR 2824, where both adversaries lost their worktrees, is still held: `full-review` case 1. Case 38 changed its expected decision, and case 46 keeps the hold when the only selected provider is down.
