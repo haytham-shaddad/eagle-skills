@@ -20,7 +20,7 @@ Follow the repository's design documents and installed design skill. Name the sc
 
 ## Show the choice
 
-Title each option by what differs. Use the same realistic data and states in every option, with real labels translated for each required direction. Give each option one artboard per variant. Import the same page and vary only theme, language, or state.
+Title each option by what differs. Use the same realistic data and states in every option, with real labels translated for each required direction. Prefer observed data cases. Label each case observed, with its source, or constructed. Give each option one artboard per variant. Import the same page and vary only theme, language, or state.
 
 Share the link. Ask the user to compare the app bar, primary button, and input against the app in every theme and direction. Include the stylesheet and markup sources, limits on behavior, data, and accessibility, and implementation costs by library component, custom CSS, and token change. Use `principle-decision-ownership` for open choices.
 

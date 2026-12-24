@@ -32,6 +32,7 @@ Three records hold the evidence:
 | 4. Capture cleanup | Remove `dir="ltr"`, ids, and event attributes. | Review finding 3: 16 `dir="ltr"` attributes in a capture kept the grid left-to-right inside a right-to-left page [run] |
 | 4. Not library markup | New parts use the app's tokens and are marked. | Trial: the transcript, the state chip, and the cards [run] |
 | 5. Three options | At most three, one difference. | `vibe-it-fast` step 2 [checked]. `impeccable/reference/visualize.md:11` [checked] |
+| 5. Data cases | Prefer observed data cases, and label each one observed, with its source, or constructed. | PBI 13346 session, 2026-12-24: see [observed data cases](#observed-data-cases-2026-12-24) [reported] |
 | 5. Variant artboards | One artboard for each option in each variant. | Trial: the dark stylesheet is linked per artboard, so a theme cannot be a switch inside one artboard [run] |
 | 5. Token options | Set changed tokens under every selector where the app sets them. | Review finding 5: a rule under `:root` alone changed the light theme and left the dark theme unchanged [run] |
 | 6. The user looks | Name what to compare; the agent may not be able to open the canvas. | Trial: the browser pane was not signed in [run]. The Design type's instructions say not to verify unless asked [checked] |
@@ -50,3 +51,9 @@ The original author ran the trial before the rewrite. See the [blind runs after 
 ## Review checks, 2026-12-16
 
 The review asked to preserve the original product note alongside the explicit variants. In blind cases 1–8 the reader waited for upload and build approval when required. It produced six planned artboards in case 2 and labeled the eight in case 8 as an assumption. A second reader also assumed eight from the original note. No build or upload ran.
+
+## Observed data cases, 2026-12-24
+
+A reflect pass at the end of the PBI 13346 session (voice analytics, PRs !2833 and !2869 in the product repository) proposed this rule, and Haytham approved sending it here. A preview compared KPI card labels across four data cases. One card built by hand was first labeled "actual", and only a recheck against the session logs caught it. Separately, a review finding that a currency or period text column could replace the measure name on the card was argued from made-up cases. Rendering the real query results showed that every observed single-row result had only name columns, which reversed the recommendation from "fix" to "keep". Both incidents are reported in the session's reflect findings, not in this repository.
+
+"Show the choice" now says to prefer observed data cases and label each case observed, with its source, or constructed. Markup already had a source label; data had none. Case 9 tests it, and case 3 is its control. Two fresh Opus 5.5 readers on the old text gave partial answers: both showed only the three logged cases and called nothing actual, but neither put a provenance label on the cases. Two readers on the new text labeled the three cases observed from the session logs and the currency case constructed. Case 3 matched for the three readers who ran it. The review half of the incident, a finding argued from made-up cases, belongs to `principle-evidence`, whose Plausible class already asks for a way to check; no text changed there.
