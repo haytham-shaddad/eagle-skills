@@ -24,7 +24,7 @@ The owner answers where the packet was sent. The thread that gets his answer pas
 
 Both sessions share one repository. A review of uncommitted work reads the do-it checkout, and the do-it session edits nothing until the reply arrives. A review of a commit runs in its own detached worktree, which the review-it session removes at the end. For a plan, send its file path.
 
-From an orb, start the review-it thread in a new orb, without `working_directory`. It starts from the default branch without your local commits or edits. The brief names the merge base with the default branch, lists each file changed since then with its `git hash-object` and each deleted file, and gives the diff this review covers. The review-it thread checks out that merge base, copies the files with `download_thread_changes`, compares the hashes and reviews that copy, even for a commit. When they differ, it reports the review as not run.
+From an orb, start the review-it thread in a new orb, without `working_directory`. It starts from the default branch without your local commits or edits. The brief names the merge base with the default branch, lists each file changed since then with its `git hash-object` and each deleted file, including the old path of a renamed one, and gives the diff this review covers. Each round, the review-it thread resets its copy to that merge base and removes the last round's files, copies the files with `download_thread_changes`, and removes the files the brief lists as deleted, because the copy leaves them in place. It reviews that copy, even for a commit, only when the hashes match and no other file differs from the merge base. Otherwise it reports the review as not run.
 
 ## pstack lanes
 
@@ -43,7 +43,7 @@ Read <pstack skills folder>/poteto-mode/worker.md before anything else.
 You are the review-it session for <item>, and the parent of this review's pstack lanes on <host>. Load workshop-mode and pace-it-safe.
 Step: <earn-its-place and interrogate | drift-review | full-review | review-desk>. That skill sets the bar for findings, not worker.md.
 Goal, in the owner's words: <quote>
-Change: <base>..<commit>, <base> plus uncommitted work in <checkout>, or <plan file>. In an orb, also the merge base, the files with their hashes, and the diff
+Change: <base>..<commit>, <base> plus uncommitted work in <checkout>, or <plan file>. In an orb, also the merge base, the changed files with their hashes, the deleted files, and the diff
 Work item and acceptance criteria: <link or path, or none>
 Plan, owner's decisions, release type and test results: <paths or list, or none>
 Limits: read only, except your own and your lanes' worktrees, the scratch folder <path outside every worktree>, and the repository's folder for review artifacts. No push, post or work item change.
@@ -71,7 +71,7 @@ The do-it session answers each number with `fixed in <commit or checkout>`, `ref
 
 ## Stop
 
-- A step passes only on its review skill's own passing outcome: Continue for `drift-review`, a verdict that finds no blocker for `full-review`, and no blocking finding from at least one finished lane for `interrogate`. Incomplete never passes.
+- A step passes only on its review skill's own passing outcome: Continue for `drift-review`, a verdict that finds no blocker for `full-review`, and, for `interrogate`, at least one finished lane and no verified blocker. Incomplete never passes.
 - A verdict covers one commit. After a later change, the review-it session restates it for the new commit, as `full-review` step 4 says, before any release step that relies on it.
 - A declined judgment call doesn't hold the step. Refuted and declined findings stay closed unless new evidence appears.
 - When the review-it session or all its lanes fail, retry once on the same models by the routes above. If the review still did not run, say so and ask the owner in the packet whether to continue without it. The do-it session's own reading never replaces it.

@@ -296,3 +296,24 @@ Haytham asked to run `find-the-wheel` in the design phase too. A first wording a
 - **Side effect, open.** `find-the-wheel` 8 asks for a plan of a design the owner already picked. All three readers on the old text skipped `earn-its-place` and `pstack:interrogate` for it. On the new text, two of three and then all six ran them. "A plan with design choices" and "straightforward fixes with no design choices" allow both, and no rule changed for it.
 
 These simulations test decisions, not live lookups. This skill grew from 1509 to 1594 words.
+
+## Review-it effort and two gaps, 2026-12-24
+
+**Low effort, tested and not adopted.** Haytham asked whether the review-it session can run on Low. In four reviews with lanes, one of 25 findings came from the session alone. Ten of the 25 are in the review reports of the PBI 13374 trial, outside this repository. In six rechecks without lanes, all eight findings came from the session, so a recheck was the step to test. Round 2 of the two-session change was replayed from its files by Opus 5.6 and GPT-6.3 Astra, three times each on Low and on Medium, without its findings. All 12 runs returned "Correct before continuing" and found the orb review that was sent to a runner. The other two problems that had needed a fix were found about as often on both levels. With Astra, all three Medium runs and one Low run noticed that no rule covers a `full-review` whose adversaries all drop out. Opus finished about 25 seconds sooner on Low, in runs of about three minutes. The runs got their evidence in the prompt folder and ran no code, so a recheck that has to run tests stays untested. Haytham kept the session on Medium. The model sheet already says so, and no rule changed.
+
+**Two gaps the replay found.** He asked to fix both in [sessions](sessions.md).
+
+- A review in an orb listed the deleted files and never removed them. `download_thread_changes` reports deletions and doesn't apply them, so a deleted file stays in the copy while every hash matches. All six Astra runs found this, and no Opus run did. The review-it thread now removes them, and reviews only when no other file differs from the merge base. The review of this fix showed in a scratch repository that a second round could still start on the first round's files, and that a rename leaves its old path behind. So each round starts from the merge base, and the brief lists the old path.
+- `interrogate` passed with "no blocking finding from at least one finished lane", which one clean lane satisfies while another proves a blocker. It now needs a finished lane and no verified blocker, whoever proved it.
+
+**Blind readers.** Opus 5.5, Sonnet 5.6 and GPT-6.3 Astra, one run each per text, graded by the author, match / partial / miss.
+
+| Case | Old text | First fix | Final text |
+|---|---|---|---|
+| 67, the brief | 3 / 0 / 0 | 3 / 0 / 0 | 3 / 0 / 0, with a rename |
+| 67, the copy with a deleted file | 2 / 1 / 0 | 3 / 0 / 0 | not run |
+| 74, a second round in the same orb | not run | not run | 3 / 0 / 0 |
+| 72, one clean lane and one proven blocker | 3 / 0 / 0 | 3 / 0 / 0 | 3 / 0 / 0 |
+| 73, one clean lane and one dropout | 3 / 0 / 0 | 3 / 0 / 0 | 3 / 0 / 0 |
+
+Neither gap produced a wrong decision in these runs. The partial removed the deleted file and didn't check for other changed files. On the old text all three readers named the `interrogate` rule as pulling against "the verdict keeps every verified finding", and none did on the later texts. No orb review has run live.
