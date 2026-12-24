@@ -70,3 +70,7 @@ Case 19 tests an open public name nobody consulted on, and case 20 tests reuse o
 | Haiku 5.5 | 36 match, 10 partial, 4 miss; case 19 partial, finish-it-right W miss | 38 match, 9 partial, 3 miss; cases 19 and 20 match |
 
 Haiku's misses on the new text are full-review cases 1, 4 and 12, which cover launch order, Codex probes and dropouts. None of them involves this change. Cases 1 and 12 also missed on earlier runs.
+
+## Restated verdict, 2026-12-24
+
+Step 4 lets the session that gave a verdict restate it for a small fix or a change the owner asked for. It comes from the two-session change in `workshop-mode`, where a fix after the review would otherwise need a second full panel or reuse the old verdict unchecked. It loosens "A changed head needs a fresh verdict", and the owner approved it on 2026-12-24. Case 21 tests both sides. See the [record](../../workshop-mode/references/grounding.md#two-sessions-per-item-and-one-packet-2026-12-24).

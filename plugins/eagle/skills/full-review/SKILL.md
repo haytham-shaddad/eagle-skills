@@ -42,7 +42,7 @@ Before triage, collect the consequential type, function and naming questions tha
 
 Report scope, coverage counts by app and review, evidence paths, ledger, and a verdict limited to verified scope. Show unverified criteria alongside it. If no adversary completed, even by request, replace the verdict with "Incomplete: no adversarial lane ran".
 
-Send the earliest failed premise to `pave-the-road` and local corrections to `drift-review`. A changed head needs a fresh verdict.
+Send the earliest failed premise to `pave-the-road` and local corrections to `drift-review`. A changed head needs a fresh verdict. After a fix or a change the owner asked for, the session that gave the verdict may restate it for the new head. It covers the change and the earlier results it touches, says which results it reused, and runs a new panel only when the change altered the design.
 
 ## 5. Clean up
 

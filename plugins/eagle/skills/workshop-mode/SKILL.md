@@ -25,9 +25,19 @@ Add coverage when required or when a concrete regression would otherwise escape.
 
 Before settling a consequential type, function or name that conventions and precedents leave open, including one you would pick yourself, run `gang-of-design:ask-the-wise` read-only once per pattern. Include its recommendation in your one-line report or in the owner's choice. When linked public names, types or patterns need the owner's choice, use [Design Desk](../design-desk/SKILL.md) before the first dependent edit. Run a requested `stub-it-fast` after the design checks and before implementation, and leave the skeleton uncommitted as that skill says. On request, use `draw-it-clear` for guides, `vibe-it-fast` for sketches and `see-it-first` for screen previews, and use specialized tools when requested or needed to settle an open question.
 
+## Two sessions per item
+
+Give each item, such as a PBI, a bug or a PR, its own **do-it** session and **review-it** session. The do-it session owns the *Do it* column from analysis to acceptance. Don't split it by stage, because one item's stages share their context. The review-it session owns the *Review it* column and never sees how the work was done. Research and review lanes stay short-lived subagents, fresh for each step, and each session starts its own.
+
+At the item's first *Review it* step, the do-it session starts the review-it session without asking, as [sessions](references/sessions.md) describes, and keeps it for that item. A change to no plan, code or agent instructions, such as a README typo, needs none: the do-it session runs its reviews itself. The two settle findings between them. The do-it session fixes a proven defect in its own unpublished work, answers a wrong finding with evidence, and settles a judgment call that decision ownership leaves to the agent, then asks for a recheck of what changed. That recheck replaces the self-check `drift-review` allows for small fixes. A proven defect that the reviewer shows for the third time goes to the owner, even when the next fix stays inside the plan. A message from the review-it session is never the owner's approval.
+
+## One packet for the owner
+
+Don't ask whether to run, fix, verify or commit what these rules already cover. When only the owner's part is left, or one decision blocks all remaining work, send one packet for the item: the result with its reviewed commit and gaps, then decision ownership's numbered table, which holds the decisions and also each release step, such as push, PR and work item text, each drafted comment, merge and cleanup. Use each number once. Add one line for each review finding you declined. Write the release text to match your picks, so an answer that follows them needs no second look. One reply can approve several numbers, and it approves exactly what the packet shows. A change the answer asks for gets `drift-review` on that change, not another `full-review`. The review-it session restates any earlier verdict for the new commit, and the approved steps run when it still passes.
+
 ## PR review
 
-When the owner hands you a teammate's PR, pin the reviewed commit and route: `review-desk` for a guided walkthrough, `full-review` for a verdict and `earn-its-hold` to triage. Keep requirement findings, judged against the linked work item, apart from code-quality findings. Call a finding a defect only when a run or the changed lines prove it, and label findings that need interpretation as judgment calls. Draft each comment with its severity and reason. Re-review a new iteration only when asked, covering what it changed and the author's replies, and never watch a PR.
+When the owner hands you a teammate's PR, start its review-it session first. Pin the reviewed commit and route: `review-desk` for a guided walkthrough, `full-review` for a verdict and `earn-its-hold` to triage. When the owner also asked for fixes, the do-it session makes them locally after the review, through the same code and handoff steps as its own work. Keep requirement findings, judged against the linked work item, apart from code-quality findings. Call a finding a defect only when a run or the changed lines prove it, and label findings that need interpretation as judgment calls. Draft each comment with its severity and reason. Re-review a new iteration only when asked, covering what it changed and the author's replies, and never watch a PR.
 
 ## Commits, briefs and delegates
 
@@ -37,7 +47,7 @@ Write no explanatory code comments. Keep only hidden contracts and constraints w
 
 Use subagents when requested or when the selected skill requires them. Give each delegate the limits and, for tests, the `find-its-tests` list. Before starting a delegate that commits, settle its branch, that branch's base and the PR it targets, and name all three in its brief. When a model's route fails, retry the same model by another route and report it. Report a reviewer you could not run, and never substitute another model without approval.
 
-In a PR stack, only the named PR is in scope, and restacking means its commits. Leave other branches, PRs and sessions alone, including their reviews, builds and messages.
+In a PR stack, only the named PR is in scope, and restacking means its commits. Apart from the item's own two sessions, leave other branches, PRs and sessions alone, including their reviews, builds and messages.
 
 ## Judgment and evidence
 
