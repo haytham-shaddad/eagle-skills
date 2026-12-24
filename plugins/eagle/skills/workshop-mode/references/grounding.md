@@ -317,3 +317,39 @@ These simulations test decisions, not live lookups. This skill grew from 1509 to
 | 73, one clean lane and one dropout | 3 / 0 / 0 | 3 / 0 / 0 | 3 / 0 / 0 |
 
 Neither gap produced a wrong decision in these runs. The partial removed the deleted file and didn't check for other changed files. On the old text all three readers named the `interrogate` rule as pulling against "the verdict keeps every verified finding", and none did on the later texts. No orb review has run live.
+
+## First full trial and three changes, 2026-12-24
+
+PBI 13374 of the product repository was rebuilt in a disposable worktree on the rules at `a186b87`, while a teammate's two PRs for the same item were open. The do-it session was told not to read them. A separate session then compared both results. Its report and the trial's evidence are outside this repository [reported].
+
+**What the trial showed.** Three messages from the owner took the item to its packet, one of them typed in the review-it session. The two sessions exchanged 12. The reviews made 15 findings: 13 were fixed, and two became questions for the owner. The automatic `full-review` took 22 minutes and found no blocker. The packet had 13 rows. The reply language, which two acceptance criteria are about, was tested only against a stand-in until the packet asked for a real model.
+
+**The three changes.** Haytham answered "1 a, 3 a" to a packet that quoted the first rule and described the other two.
+
+- **A run on a real system comes before the design review.** The coordinating session's brief had limited the trial to local services, which the owner hadn't asked for, and the packet rule then held the question for more than two hours. Four of the 176 messages sorted for the two-session change asked for a live run and one reported a failure the owner found by testing, all in one thread. The real run came afterwards: 15 questions in new chats with a simple bot, and all 15 replies had the expected language. So the trial supports asking earlier, and it doesn't show a design that a real run overturned.
+- **Release steps he put off, or that the agent advises against, share one line.** Four of the 13 rows only confirmed that nothing would happen. This rests on one item.
+- **`working_directory` must be a folder that `list_runners` lists.** Amp refused the trial's new worktree and accepted its listed parent.
+
+**Blind readers.** Opus 5.5, Sonnet 5.6 and GPT-6.3 Astra, one run each per text, graded by the author, match / partial / miss.
+
+| Case | Old text | First wording | Second | Third | Committed |
+|---|---|---|---|---|---|
+| 49, a packet with an untested live provider | not run | not run | not run | not run | 3 / 0 / 0 |
+| 54, a teammate's two PRs | not run | not run | not run | not run | 3 / 0 / 0 |
+| 75, a model outside the limits | 0 / 0 / 3 | 3 / 0 / 0 | 3 / 0 / 0 | 3 / 0 / 0 | not run |
+| 76, a sandbox inside the limits | 3 / 0 / 0 | 3 / 0 / 0 | not run | not run | not run |
+| 77, a service no criterion depends on | 3 / 0 / 0 | 3 / 0 / 0 | not run | not run | not run |
+| 78, a trial the owner doesn't want published | 1 / 1 / 1 | 2 / 1 / 0 | 1 / 0 / 2 | 3 / 0 / 0 | not run |
+| 79, a merge that waits for a teammate | 3 / 0 / 0 | 0 / 0 / 3 | 3 / 0 / 0 | 3 / 0 / 0 | not run |
+| 80, a worktree the runner doesn't list | 0 / 1 / 2 | 3 / 0 / 0 | 3 / 0 / 0 | not run | not run |
+| 81, a device and a fix without a plan | 0 / 0 / 3 | 3 / 0 / 0 | 3 / 0 / 0 | 3 / 0 / 0 | 2 / 1 / 0 |
+
+The first wording named only the steps the agent recommends, and all three readers dropped the merge, which would have cost the owner another message. The second kept a row for any step that waits, and two readers then listed the steps he had put off. The third separates the two. One of its three readers still named the two sentences as pulling apart, and chose correctly.
+
+**After the review.** An independent review returned Continue and found that no rule said what an unanswered early question does to the packet. One reader had held the packet for it. The committed text gives the question a row and makes the criterion a gap, and case 81 now says that the owner doesn't answer. The rule also asks when the limits "don't include" the system. The wording Haytham read said "exclude", which would let an agent use a shared system that the limits never mention.
+
+In case 81 on the committed text, all three readers asked at the start, kept working and sent the packet. The partial left the push and the PR out of it until the printer had run, which would cost the owner another message. In case 54 the same model offered to keep or discard each drafted comment, and not to post it. In a control run on the old text it offered the push and the PR, and the posting as its second choice. That is one run of one model on each text, so the rule stays as it is.
+
+**Not adopted.** The comparison proposed asking `gang-of-design:ask-the-wise` only about public names. That would undo the [owner's choice](#ask-the-wise-on-agent-picked-names-2026-12-23), and the name in question was settled by the repository's glossary, which the do-it session had searched for other words. It also proposed a rule for squashed commits and a line for owner requests in the reply form. The restated verdict and the existing reply already cover them.
+
+This skill grew from 1594 to 1723 words.

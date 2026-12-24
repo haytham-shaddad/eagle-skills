@@ -7,7 +7,7 @@ How the two sessions of one item start, talk and stop on each host. The rules ar
 | | Amp | Claude Code | Codex |
 |---|---|---|---|
 | Do-it session | The thread the owner wrote in, or one thread per item when he named several | The main session, one item at a time | The main session, one item at a time |
-| Review-it session | `create_thread`, listed under the do-it thread. On a runner, use the same runner with the checkout as `working_directory`. For an orb, see below | A `general-purpose` subagent, with the sheet's model and effort passed in the call. Explore and Plan can't be resumed, and a `pstack-*` agent can't start lanes | `spawn_agent` |
+| Review-it session | `create_thread`, listed under the do-it thread. On a runner, use the same runner with the checkout as `working_directory` when `list_runners` lists it. Otherwise, as with a new worktree, pass the nearest listed folder and name the checkout in the brief. For an orb, see below | A `general-purpose` subagent, with the sheet's model and effort passed in the call. Explore and Plan can't be resumed, and a `pstack-*` agent can't start lanes | `spawn_agent` |
 | Next round | `send_thread_message` to the same thread | `SendMessage` to the same agent | `followup_task` to the same agent |
 | After asking | End your turn. The reply wakes you | End your turn. The reply wakes you | Call `wait_agent` with its longest timeout, and again if it times out. A reply doesn't wake a session that ended its turn |
 | pstack lanes | Subagents on the model and effort the role names, never pstack's runner | `pstack-*` agents for Claude models, pstack's runner for the rest | `spawn_agent` for GPT models, pstack's runner for the rest |
