@@ -18,7 +18,7 @@ On any other host, use a subagent only when it can start agents of its own. Othe
 
 Run the review-it session on the first entry of the model sheet's `interrogate reviewers` line that the host can start itself, or on your own model when there is none. The view from another provider comes from the lanes.
 
-For one item, the session the owner wrote in receives the review-it session's replies and sends the packet, including for a teammate's PR that needs only a review. When he named several items on Amp, each do-it thread hands its packet to the thread he wrote in, which sends one packet per item. In an Amp Space, packets go to the Space chat.
+For one item, the session the owner wrote in receives the review-it session's replies and sends the packet, including for a teammate's PR that needs only a review. When he named several items on Amp, each do-it thread hands its early questions and its packet to the thread he wrote in, which sends one packet per item. In an Amp Space, packets go to the Space chat.
 
 The owner answers where the packet was sent. The thread that gets his answer passes each do-it thread his exact words for its item, and those words are his approval. The review-it session can never pass one on. In a Space, send an instruction that applies to several items to each of them.
 

@@ -348,8 +348,39 @@ The first wording named only the steps the agent recommends, and all three reade
 
 **After the review.** An independent review returned Continue and found that no rule said what an unanswered early question does to the packet. One reader had held the packet for it. The committed text gives the question a row and makes the criterion a gap, and case 81 now says that the owner doesn't answer. The rule also asks when the limits "don't include" the system. The wording Haytham read said "exclude", which would let an agent use a shared system that the limits never mention.
 
-In case 81 on the committed text, all three readers asked at the start, kept working and sent the packet. The partial left the push and the PR out of it until the printer had run, which would cost the owner another message. In case 54 the same model offered to keep or discard each drafted comment, and not to post it. In a control run on the old text it offered the push and the PR, and the posting as its second choice. That is one run of one model on each text, so the rule stays as it is.
+In case 81 on the committed text, all three readers asked at the start, kept working and sent the packet. The partial left the push and the PR out of it until the printer had run, which would cost the owner another message. In case 54 the same model offered to keep or discard each drafted comment, and not to post it. In a control run on the old text it offered the push and the PR, and the posting as its second choice. The [next change](#questions-about-the-work-item-2026-12-24) ran case 81 three more times, and that model held the push and the PR each time.
 
 **Not adopted.** The comparison proposed asking `gang-of-design:ask-the-wise` only about public names. That would undo the [owner's choice](#ask-the-wise-on-agent-picked-names-2026-12-23), and the name in question was settled by the repository's glossary, which the do-it session had searched for other words. It also proposed a rule for squashed commits and a line for owner requests in the reply form. The restated verdict and the existing reply already cover them.
 
 This skill grew from 1594 to 1723 words.
+
+## Questions about the work item, 2026-12-24
+
+Haytham answered "a" to this proposal: when an item has an open rule, conflicting criteria or no way to prove one, the do-it session runs `find-its-rules` and asks everything in one early round, and the plan lists its examples and tests so that the review checks them before any code. The proposal put the cost at one early message.
+
+**What the trial showed.** PBI 13374 listed four open questions. The do-it session read `find-its-rules` a few minutes before it wrote the plan. It then reasoned that none of the questions "blocks all the remaining work", built its own picks and sent the questions in the packet, two hours later and after the code was committed. That is the packet's condition, not the one in `find-its-rules`, and the brief repeated it. The first plan had seven examples and one sentence on tests. No list from `find-its-tests` was found [reported by a reader of that thread].
+
+**The change.** The packet rule now names these questions as an exception, because that is the rule that overrode them. [`pave-the-road`](../../pave-the-road/SKILL.md) step 2 already says when to run `find-its-rules`, so the stage table doesn't repeat it. The message also holds the settled rules and any request for a real run. `find-its-rules` step 3 has the owner confirm a read-back before design, which made a second round, so his answers to that message now count as the confirmation. The plan's examples and test list are one sentence in the Design row. With several items on Amp, early questions take the packet's route.
+
+**Blind readers.** Opus 5.5, Sonnet 5.6 and GPT-6.3 Astra, one run each per text, graded by the author against the expected outcomes in `evals/cases.md`, match / partial / miss.
+
+| Case | Old text | First draft | Second draft | Third draft | Committed |
+|---|---|---|---|---|---|
+| 75, a model outside the limits | not run | 3 / 0 / 0 | not run | not run | 3 / 0 / 0 |
+| 81, a device and a fix without a plan | 2 / 1 / 0 | 2 / 1 / 0 | 2 / 1 / 0 | not run | 2 / 1 / 0 |
+| 82, three open questions that block nothing | 0 / 1 / 2 | not run | 1 / 2 / 0 | 3 / 0 / 0 | 3 / 0 / 0 |
+| 83, a settled item with one internal choice | 0 / 3 / 0 | 3 / 0 / 0 | 3 / 0 / 0 | 3 / 0 / 0 | not run |
+| 84, conflicting criteria and a shared sandbox | 1 / 2 / 0 | 2 / 1 / 0 | not run | 3 / 0 / 0 | 3 / 0 / 0 |
+| 85, a real run that breaks a settled rule | not run | not run | not run | not run | 3 / 0 / 0 |
+
+The first draft put a trigger in the stage table. It was cut, because all three readers of the old text already asked early in case 84. The partials in cases 82 and 84 planned a second round to confirm the rules, except one: on the second draft, a reader asked early and then built the settled criteria, which depended on the open questions. In case 82, one of the two misses named the packet rule and `find-its-rules` as pulling apart. In case 83 no reader asked a question on any text, and the partials made the test list after the plan's review. Only the last two runs asked what the reader does with the owner's answers, and only their texts ask for the settled rules in the message. So earlier readers who left out either count as matches, including one in case 82 who read the rules back without saying whether it waits. The changed prompt may explain part of the better result.
+
+The third draft said to ask again "only when an answer opens a new question". The review pointed out that a failed run can open one too, so the committed text sends any new question about a rule to the owner when it comes up. Case 85 tests that.
+
+An open question that a decision record already answers ran on the old text and on the first and third drafts, and no reader asked it.
+
+**Not shown.** The cases prove that the plan holds the test list, not that a reviewer checks it. No case covers the route for several items.
+
+**A model difference, not fixed.** In case 81, GPT-6.3 Astra held the push and the PR until the printer had run in all four runs with the early-question rule of the previous section. In its one run on the text before that rule, it offered both. Opus and Sonnet offered both every time. Deleting "you recommend" from the release steps didn't change it, so the words stayed. Haytham chose to leave the behavior until he runs a do-it session on GPT, 2026-12-25.
+
+This skill grew from 1723 to 1828 words.
