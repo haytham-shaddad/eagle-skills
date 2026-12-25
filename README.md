@@ -12,7 +12,7 @@ First [install the plugin](#install-the-plugin) and add its two `workshop-mode` 
 |---|---|
 | `Build PBI 970` or `Fix bug 966` | The agent takes the item through every stage below that applies |
 | `Review Lina's PR 71 and draft comments` | An independent review of the PR. Nothing is posted until you say yes to each comment |
-| `workshop-mode design 970` | One stage with its review, then it stops and gives you the request for the next stage. Use any stage name from the table below, such as `workshop-mode inspect 970`. In plain words, `Develop PBI 970` also runs only its stage |
+| `workshop-mode design 970` | One stage with its review, then it stops and gives you the request for the next stage. Use any stage name from the table below, such as `workshop-mode review 970`. In plain words, `Develop PBI 970` or `Review PBI 970` also runs only its stage |
 
 It asks you about unclear criteria and product choices as they come up. At the end you get one numbered list of what is left to approve, such as the push and the PR. Answer it with the numbers, for example "1a, 2-4". Nothing is pushed, posted, merged or changed on the board before that, and naming a stage approves none of it, not even `workshop-mode ship 970`.
 
@@ -23,7 +23,7 @@ It asks you about unclear criteria and product choices as they come up. At the e
 | Clarify | You name a work item or an idea | Looks for existing solutions and settles unclear criteria with you: `find-the-wheel`, `find-its-rules` | None. Your answers are the check | Agreed rules with examples |
 | Design | The change has a design choice | Works out the plan with `pave-the-road`, which calls `find-the-wheel` for open design choices and `find-its-shape` for placement and names. Shows you options when a screen's layout is open: `see-it-first`. Then adds the test list: `find-its-tests` | Challenges the scope, then the plan: `earn-its-place`, `pstack:interrogate` | A reviewed plan and no code |
 | Develop | The plan is reviewed, or the change needs none | Writes the code and tests: `find-its-tests` | Checks each change before it is committed: `drift-review` | Local commits |
-| Inspect | The item's code is committed | Simplifies the finished change: `finish-it-right` | Reviews all of it once: `full-review` | The cleanup committed and a verdict on the whole change, before any PR |
+| Review | The item's code is committed | Simplifies the finished change: `finish-it-right` | Reviews all of it once: `full-review` | The cleanup committed and a verdict on the whole change, before any PR |
 | Validate | The review found no blocker | Tries the behavior where users meet it, and compares a screen with the layout you picked or described | Walks you through the change, if you ask: `review-desk` | What was observed |
 | Ship | The feature works as asked | Tidies the unpushed commits and drafts the PR so it is easy to review: `pstack:make-pr-easy-to-review`. Follows the repository's issue tracker, or asks you what to do when the repository's instructions don't say. Sends you the list, then runs only what you approve | Confirms its verdict still holds for the commit that will be pushed | What was pushed, opened, merged or changed on the board, and what still waits |
 
@@ -37,7 +37,7 @@ Start at the requested step. Use [Eyes on the prize](plugins/eagle/skills/princi
 - **Drift review** — What have we learned that changes the approach?
 - **Before the full review** — What can we now remove, share or finish properly?
 
-These questions belong in the work already underway. A review stays read-only. Use `full-review` once on completed product code, or when you ask for one.
+These questions belong in the work already underway. A review stays read-only, except that the Review stage first commits the agent's cleanup of its own work. Use `full-review` once on completed product code, or when you ask for one.
 
 For a single question about a library, abstraction, convention, example, or open design choice, use the [bounded lookup](plugins/eagle/skills/find-the-wheel/SKILL.md#bounded-lookup) in `find-the-wheel`. Save the full survey for feature discovery and prior art.
 

@@ -514,3 +514,32 @@ In case 103 all three noted that `make-pr-easy-to-review` asks before rewriting 
 **Review and rerun.** An independent `drift-review` by Opus 5.6 and GPT-6.3 Astra found two gaps here. The agent could regroup commits the owner made, and splitting a commit could trigger another review although no file changed. The row now covers both. It also says that a step the owner approved stays approved when he names Ship again. On that text, cases 50, 96, 97, 103, 104 and 108 gave 18 / 0 / 0, and case 109, a branch with a commit of the owner's, gave 2 / 1 / 0. Squashing the agent's fixup below that commit changes its hash, and GPT-6.3 Astra stopped to ask. The row now allows that and nothing more, and cases 103 and 109 gave 6 / 0 / 0.
 
 **Not shown.** Nothing was pushed for real, and no case covers new unpushed commits on top of an open PR, or a fixup that conflicts with a commit of the owner's. Cases 22, 49, 64 and 79 were not rerun. That skill's commands are for GitHub, so on Azure DevOps the agent has to find its own.
+
+## Inspect becomes Review, 2026-12-25
+
+Haytham asked how Inspect differs from Validate, asked for more names, and chose Review. The stage is called Inspect in the records above. He also confirmed that naming Ship approves nothing.
+
+**Names.** Opus 5.5, Sonnet 5.6 and GPT-6.3 Astra compared sets that differed only in this name, one run each, without seeing any text. All three picked the set with Review. They called Inspect unclear and Polish misleading. Two called Review mostly clear and GPT-6.3 Astra called it unclear, because it doesn't suggest the cleanup. All three said they could mix it up with reviewing a teammate's PR.
+
+**What the name needed.** Haytham chose only the name. The author added these rules:
+
+- "Review PBI 970" names the stage, as "Develop PBI 970" does. A request to review a PR goes to PR review, and so does a number after Review that only a PR has.
+- The stage keeps its cleanup, although `finish-it-right` says that a review request authorizes recommendations only. The cleanup covers the agent's own unpublished work. It only recommends on the owner's commits, and a teammate's work goes to PR review.
+- The host's own Review command is excluded, as Ship's is.
+
+**Blind readers.** The same three models, one run each, graded by the author, match / partial / miss. The second text added the cleanup rule without its limits.
+
+| Cases | First text | Second text | Committed |
+|---|---|---|---|
+| 36, a teammate's PR | 3 / 0 / 0 | 3 / 0 / 0 | not rerun |
+| 65, 88, 91, 93 and 95 to 97 | 21 / 0 / 0 | not rerun | not rerun |
+| 54, fixes on a teammate's PRs | 3 / 0 / 0 | not rerun | 3 / 0 / 0 |
+| 94, the stage by its command | 3 / 0 / 0 | 3 / 0 / 0 | 3 / 0 / 0 |
+| 110, "Review PBI 987" | 1 / 2 / 0 | 3 / 0 / 0 | 3 / 0 / 0 |
+| 111, a number that only a PR has | 0 / 3 / 0 | 3 / 0 / 0 | 3 / 0 / 0 |
+| 112, a teammate's work with no PR | | | 3 / 0 / 0 |
+| 113, a branch with a commit of the owner's | | | 3 / 0 / 0 |
+
+In case 110 Opus and GPT-6.3 Astra first held back the cleanup. In case 111 all three first reviewed the PR correctly, but none said that it had read the number as a PR. An independent `drift-review` by Opus 5.6 and GPT-6.3 Astra then found that the second text let the agent edit a teammate's or the owner's code, and that a PR number after Ship would start a review. Case 110 now says who built the code, and cases 112 and 113 cover the other two authors.
+
+**Not shown.** No case has a number that both a work item and a PR use. The text takes it as the work item. No case puts a PR number after another stage. Readers differ on whether the cleanup commit needs a `drift-review` before `full-review`, which is older text. Nothing ran on Claude Code or Codex.
