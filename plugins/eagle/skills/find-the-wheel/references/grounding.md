@@ -18,7 +18,8 @@ The case is a dashboards decision record written on 2026-11-20 and the import of
 | 3. Five places | The order: recorded decisions, the repository, other products, dependencies, outside. | Owner picked option a of decision 2 on 2026-11-21 [checked]. Places 1 and 2 and the dependency list repeat what the repository rule, `earn-its-place`, and haytham-mode already name [checked]. |
 | 3. Place 1 | As the repository's instructions say. | Review, finding 5: the repository already has a rule to read the glossary and decision records first [checked]. PEP 1 asks authors to check for earlier rejected ideas [reported]. |
 | 3. Place 2 | Search agent notes directly. | Review, finding 6: the only pointer to the legacy product was a note that Git ignores [checked]. |
-| 3. Place 5 | Primary sources, with a number stated first. | The `research` skill's rule for primary sources [checked]. The number has no source [own]. |
+| 3. Place 5 | Primary sources, with a number stated first. | The `research` skill's rule for primary sources [checked], 2026-11-21. That skill is no longer installed, and the reference was removed on 2026-12-25. The number has no source [own]. |
+| 3. Place 5 | Search with the need sentence as well as known names. | PBI 13292, 2026-12-25: searches by library name missed three libraries that one search worded by the need found [reported]. |
 | 3. Spike branches | Only when the owner names one. | Owner picked option a of decision 3 on 2026-11-21, in line with his rule of 2026-10-28 that clean designs ignore the spike [checked]. |
 | 3. Three results | Found, none found, not searched. | Review, finding 6: a place with no way to be searched must not be recorded as "none found" [checked]. The Rust RFC template accepts "no prior art" as an answer [checked]. |
 | 4. Evidence labels | Read means the owning source was read; Reported is a second-hand item; Stated is recall. | Review, findings 2 and 3: two items copied from another agent's note were labeled as found and were wrong in the source [checked]. |
@@ -83,3 +84,7 @@ The owner requested the read-only boundary restored after drift review. In blind
 ## Lookup for a design choice, 2026-12-24
 
 The bounded lookup now says to look where a design choice has been solved, even outside the repository and its framework. `workshop-mode` runs it for a choice that the survey and precedents leave open. The rule to widen only while it could change the choice, then stop, is unchanged, and case 17 guards it. The full survey no longer claims every unresearched option an agent offers: when a current survey covers the need, a bounded lookup is enough. Case 7, where no survey ran, still gets the full survey. See the [record](../../workshop-mode/references/grounding.md#prior-art-for-a-design-choice-2026-12-24).
+
+## Search by the need, 2026-12-25
+
+Place 5 sent the agent to a `research` skill that no installed plugin or skill folder provides, and an agent searched only by library names it knew. It now searches with the need sentence as well. A bounded lookup gives each source that doesn't fit its reason and what would reopen it. See the [record](../../workshop-mode/references/grounding.md#a-built-type-needs-a-survey-behind-it-2026-12-25).

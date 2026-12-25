@@ -105,3 +105,7 @@ The design review identified step 7 as the last point to check open design quest
 ## Workshop mode, 2026-12-23
 
 The consolidation plan judged the step 5 slop prompts default behavior. The **Slop** paragraph is gone and step 5 is now "Find omissions". Cases 34 and 36 still reach Cut through the gates and the decision table. The sentence routing long or unattended work to `show-me-your-work` was cut because poteto-mode already routes it there. See the [record](../../workshop-mode/references/grounding.md#workshop-mode-2026-12-23).
+
+## A new type needs its comparison, 2026-12-25
+
+Step 3 makes a new reusable type, helper or abstraction that a current caller needs a Check when the plan compares it with no library or feature and doesn't say where a search looked and found none. The first wording made the need Unknown and caught a speculative interface that the Speculative row cuts, so it applies only to a type a current caller needs. See the [record](../../workshop-mode/references/grounding.md#a-built-type-needs-a-survey-behind-it-2026-12-25).

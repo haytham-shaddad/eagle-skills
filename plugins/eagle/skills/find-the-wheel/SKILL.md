@@ -9,7 +9,7 @@ Survey what people need and what already serves them. Leave code, configuration,
 
 ## Bounded lookup
 
-For a single question, reuse applicable evidence or check the nearest authoritative source. For a design choice, look where that kind of choice has been solved, even outside the repository and its framework. Follow `principle-follow-precedent` for repository examples. Widen the search only while it could change the choice. Give the caller the source, its fit and the remaining gap, or say where you looked, with no separate report. Then stop. Feature discovery, open-ended prior art and requested surveys get the full survey below, even when you have a local match.
+For a single question, reuse applicable evidence or check the nearest authoritative source. For a design choice, look where that kind of choice has been solved, even outside the repository and its framework. Follow `principle-follow-precedent` for repository examples. Widen the search only while it could change the choice. Give the caller the source, its fit and the remaining gap, or say where you looked, with no separate report. For a source that doesn't fit, say why and what would make it worth another look. Then stop. Feature discovery, open-ended prior art and requested surveys get the full survey below, even when you have a local match.
 
 ## Full survey
 
@@ -29,7 +29,7 @@ Use references from the conversation, the repository, and prior notes. Never ask
 2. Code, docs, and prior notes on this need. Search ignored notes directly.
 3. Known products and legacy systems, read-only.
 4. Installed dependencies and platform interfaces and docs.
-5. Outside products, standards, and methods. State a primary-source limit first. Use `research` if installed. Count only sources you read.
+5. Outside products, standards, and methods. State a primary-source limit first. Search with the need sentence as well as the names you know. Count only sources you read.
 
 Search spike or experiment branches only when the owner names them. Mention exclusions once. Give each place one result. **Found** names the matches. **None found** names where you looked, or cites the owner's explicit "none" for place 3. **Not searched** says why.
 

@@ -23,7 +23,7 @@ A walking skeleton proves one path end to end. Hardening makes a working path fi
 - **Constraint gate.** Reject options that break instructions, security, tenant isolation, integrity, idempotency, or compatibility commitments. Preview relaxes neither gate.
 - **Evidence class.** Cite each gate fact. Apply [evidence](../principle-evidence/SKILL.md) to the need separately from proof that the option works. A current caller or agreed outcome can verify need. For Plausible, name what would verify it. For Redundant, cite what already covers it. Discard disproved claims and reassess. Keep missing facts Unknown.
 
-Count necessary tests, local refactoring, and build repairs as enablers. Judge duplicate work and new types, layers, dependencies, settings, and public contracts separately.
+Count necessary tests, local refactoring, and build repairs as enablers. Judge duplicate work and new types, layers, dependencies, settings, and public contracts separately. When a current caller needs a new reusable type, helper or abstraction, the plan names the existing libraries or features compared with it, what each leaves unmet, and whether a run or only a source showed that, or says where a search looked and found none. If it does neither, whether to build it instead of reusing one is Unknown, so the row is a Check and the plan's author runs that comparison.
 
 ## 4. Estimate the cost of change
 

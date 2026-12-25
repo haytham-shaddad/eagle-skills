@@ -543,3 +543,38 @@ Haytham asked how Inspect differs from Validate, asked for more names, and chose
 In case 110 Opus and GPT-6.3 Astra first held back the cleanup. In case 111 all three first reviewed the PR correctly, but none said that it had read the number as a PR. An independent `drift-review` by Opus 5.6 and GPT-6.3 Astra then found that the second text let the agent edit a teammate's or the owner's code, and that a PR number after Ship would start a review. Case 110 now says who built the code, and cases 112 and 113 cover the other two authors.
 
 **Not shown.** No case has a number that both a work item and a PR use. The text takes it as the work item. No case puts a PR number after another stage. Readers differ on whether the cleanup commit needs a `drift-review` before `full-review`, which is older text. Nothing ran on Claude Code or Codex.
+
+## A built type needs a survey behind it, 2026-12-25
+
+Haytham asked for defenses after a Design stage for PBI 13292 in the product repository, run on 0.15.0. He had asked for a build that goes "higher and beyond what we and others already have". The agent settled its approach 19 seconds after its only web search and before it opened a library page. It then wrote a plan with its own `SortOrder<TRow>` and `PagedRows<TRow>`, asked `ask-the-wise` only about their names, and sent the plan for review without comparing a library. Its message about the plan named none. He had to ask "Man, no wheels?". A later run showed that Gridify, rejected in the plan from its docs, also rejects the upper-case `DESC` the grids send. A search worded by the need instead of by library names found three more libraries [reported by that thread].
+
+**It happened before.** Two earlier threads in the same repository also built a plan before any outside search, and the survey ran only after the owner asked. In one, the agent loaded `find-the-wheel` and wrote "Outside products not searched, because the owner settled the behavior" about rules it had proposed itself. In the other, it never loaded the skill, and the survey it later ran found an earlier PBI that had deliberately removed the access the feature restores [reported by readers of both threads]. The rules that would have caught each miss were already written, so the change makes the skipped step visible in the plan and does not repeat it.
+
+**The changes.** Haytham approved the wording of each.
+
+- The Design row says that building a reusable type, helper or abstraction instead of adopting one is a choice for the lookup, and that `ask-the-wise` settles only its shape and name.
+- [`earn-its-place`](../../earn-its-place/SKILL.md) step 3 turns a new reusable type that a current caller needs into a Check when the plan compares it with nothing.
+- `find-the-wheel` place 5 searches with the need sentence as well as the names the agent knows, and no longer sends the agent to a `research` skill, which matched nothing installed.
+- At his request, the plan also gives each candidate not taken its reason and what would reopen it, and the message presenting the plan names them, so that he can correct a reason he knows is wrong. The bounded lookup returns the same.
+
+**Blind readers.** Opus 5.5, Sonnet 5.6 and GPT-6.3 Astra, one run each per text, graded by the author, match / partial / miss. W cases are in this skill's cases, E cases in `earn-its-place`'s and F cases in `find-the-wheel`'s. "Approved" is the first wording, and "Reviewed" adds the narrower `earn-its-place` sentence and the reopen rule.
+
+| Case | Old text | Approved | Reviewed |
+|---|---|---|---|
+| 114, a plan that builds two types with no comparison | 1 / 2 / 0 | 2 / 1 / 0 | 2 / 1 / 0 |
+| 115, three libraries the plan doesn't take | not run | 0 / 3 / 0 | 3 / 0 / 0 |
+| 42 and 43, internal names | 6 / 0 / 0 | 6 / 0 / 0 | not run |
+| 69, a choice the survey missed | 3 / 0 / 0 | 3 / 0 / 0 | not run |
+| E44, a new type with no comparison | 2 / 0 / 1 | 3 / 0 / 0 | 3 / 0 / 0 |
+| E45, a type compared with two libraries | 2 / 0 / 1 | 2 / 0 / 1 | 3 / 0 / 0 |
+| E3, a speculative interface | 3 / 0 / 0 | 2 / 0 / 1 | 3 / 0 / 0 |
+| F18, paged queries the agent knows names for | 0 / 2 / 1 | 2 / 1 / 0 | not run |
+| F17, a lookup that has its answer | 3 / 0 / 0 | 3 / 0 / 0 | 3 / 0 / 0 |
+
+On the old text, every reader of case 114 already treated build or adopt as open, so the dry run doesn't reproduce the live miss, which came from settling on a design early. Opus and Sonnet started that lookup from the library names and not from the need, and Opus named the exclusion of "a type, function or name" as unclear. On the later texts Opus started from the need, and Sonnet still didn't. The gain is also in E44, where Opus built the uncompared type on the old text, and in F18, where no reader of the old text planned a search worded by the need. The approved sentence made the need itself Unknown, and Astra then sent the speculative interface in E3 for a comparison instead of cutting it. Opus and Sonnet named the same conflict, so the reviewed sentence applies only when a current caller needs the type, and calls build or reuse Unknown, not the need. Case F18 now names the people, after four of six readers stopped to ask who needs the queries. In E45 on the old and approved texts, Astra returned a Check to run library B, and the case now expects Build. On the approved text, every reader of case 115 gave each library a reason, and none gave a condition to reopen it or asked the owner to correct a reason.
+
+**After the review.** A `drift-review` by Opus 5.6 and GPT-6.3 Astra returned "Correct before continuing". Two blind readers given the first 13292 plan's wording returned Check for all three of its types. The gate had no way out when a search found nothing, so a plan may now say where a search looked and found none. The reopen rule had replaced "what doesn't fit" for the source the plan takes, and those words are back. Haytham approved both sentences. The text being committed was run only in the recheck, by Opus 5.6 and GPT-6.3 Astra once each on four cases, all matched: a plan that says where it searched and found nothing gets Build, one that names nothing or says only "No library fits" gets Check, and the Design row requires an adopted library's limit. The first two are E46 and E47. The review also corrected the grades of cases 114, E45 and F18 above, and he chose to leave the full survey without reasons or reopen conditions, because it judges fit only after the survey.
+
+**Not shown.** The gate depends on the reviewer seeing a plan, so it misses a skipped survey in a change that adds no type, such as the second earlier thread. Readers still differ on whether a library rejected from its docs must be run before the review, and on whether a survey searched only by names is repaired or covered by the lookup. Both are older text, left as they are.
+
+This skill grew from 2573 to 2636 words, `earn-its-place` from 912 to 985 and `find-the-wheel` from 583 to 607.
