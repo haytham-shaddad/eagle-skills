@@ -468,3 +468,19 @@ Haytham asked whether `poteto-mode`'s router was used or ignored. This skill loa
 | 98, a refactoring without tests | 0 / 0 / 3 | 3 / 0 / 0 |
 
 On the old text every reader already reproduced the bug and pinned the behavior first. All nine misses handed the code to a subagent because the playbook says so. So the rule changes who writes the code, and these cases don't show a gain from the playbooks' other steps. A playbook may still send the investigation to a subagent, because only the code stays with the developer session. Case 24 now says that the owner asked for the coding subagent, and it matched for all three.
+
+## Screen layouts in Design, 2026-12-25
+
+Haytham asked where visual design fits. `see-it-first` ran only on request, so an open layout was settled by the agent or came up late. He approved offering options whenever a screen's layout is open, as decision 8. They come before `earn-its-place`, so the plan is reviewed with the owner's pick, and Validate compares the built screen with it. A layout that a sibling screen or the owner's own words settle needs no options. Three readers who saw only the stage names all put mockups in Design.
+
+**Blind readers.** As in the previous section.
+
+| Case | Old text | Committed |
+|---|---|---|
+| 99, a page like no other | 1 / 1 / 1 | 3 / 0 / 0 |
+| 100, a filter that a sibling list has | 3 / 0 / 0 | 3 / 0 / 0 |
+| 101, a built page that differs from the pick | 0 / 0 / 3 | 3 / 0 / 0 |
+
+In case 101 every reader of the old text found the difference, stopped and asked for the stage that fixes it. On the new text all three fixed it in Validate, though two of them still named the stage's stop and the right to fix their own work as pulling apart.
+
+**Review and rerun.** An independent `drift-review` by Opus 5.6 and GPT-6.3 Astra asked for four text fixes and no design change. Two were here: Validate compared only a new screen with the pick, and Design asked about a layout that the owner had already written. The other two were the README's missing setup step and case 24. The Validate row now also says to fix a defect in your own work there. The same three readers then ran the touched cases, 24, 90 and 99 to 102, once each: 17 / 1 / 0. In case 102, a layout the owner wrote in the item, two of them noted that Validate named only a picked option. It now says "picked or described", and cases 101 and 102 gave 5 / 1 / 0 on that text. Both partials are Opus in case 101, which committed the Validate fix before its `drift-review`. The author had graded them as matches, and the reviewer caught it. The row now says "before you commit the fix", and case 101 gave 3 / 0 / 0 on the final text, which is the run in the table. Case 101 now expects a regression test only when a cheap one would catch the defect, as the skills say. Case 102 has no run on the old text.

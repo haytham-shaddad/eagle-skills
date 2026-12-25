@@ -24,6 +24,6 @@ Title each option by what differs. Use the same realistic data and states in eve
 
 Share the link. Ask the user to compare the app bar, primary button, and input against the app in every theme and direction. Include the stylesheet and markup sources, limits on behavior, data, and accessibility, and implementation costs by library component, custom CSS, and token change. Use `principle-decision-ownership` for open choices.
 
-Once the user picks, record the choice and link with the project's design decisions. Offer implementation separately. Use real components when approved. Never paste the mockup into the app.
+Once the user picks, record the choice and link with the project's design decisions. Offer implementation separately, unless an approved work item already covers it. Use real components when approved. Never paste the mockup into the app.
 
 [Read before changing a rule](references/grounding.md).
