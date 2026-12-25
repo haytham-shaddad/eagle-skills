@@ -4,13 +4,37 @@ These are Haytham Shaddad's agent skills for planning, placing, and reviewing co
 
 Use the skills independently or with pstack. The principles capture Haytham’s preferences when reasonable engineers might choose differently.
 
+## Start here
+
+First [install the plugin](#install-the-plugin) and add its two `workshop-mode` lines to your global instructions file, because no host applies the stages by default. Then three requests cover daily work:
+
+| Type this | What happens |
+|---|---|
+| `Build PBI 970` or `Fix bug 966` | The agent takes the item through every stage below that applies |
+| `Review Lina's PR 71 and draft comments` | An independent review of the PR. Nothing is posted until you say yes to each comment |
+| `workshop-mode design 970` | One stage with its review, then it stops and gives you the request for the next stage. Use any stage name from the table below, such as `workshop-mode inspect 970`. In plain words, `Develop PBI 970` also runs only its stage |
+
+It asks you about unclear criteria and product choices as they come up. At the end you get one numbered list of what is left to approve, such as the push and the PR. Answer it with the numbers, for example "1a, 2-4". Nothing is pushed, posted, merged or changed on the board before that, and naming a stage approves none of it.
+
+"You" is whoever made the request. If that isn't the Product Owner, check unclear criteria with them.
+
+| Stage | Trigger | Developer session | Reviewer session | Ends with |
+|---|---|---|---|---|
+| Clarify | You name a work item or an idea | Looks for existing solutions and settles unclear criteria with you: `find-the-wheel`, `find-its-rules` | None. Your answers are the check | Agreed rules with examples |
+| Design | The change has a design choice | Works out the plan with `pave-the-road`, which calls `find-the-wheel` for open design choices and `find-its-shape` for placement and names. Then adds the test list: `find-its-tests` | Challenges the scope, then the plan: `earn-its-place`, `pstack:interrogate` | A reviewed plan and no code |
+| Develop | The plan is reviewed, or the fix needs none | Writes the code and tests: `find-its-tests` | Checks each change before it is committed: `drift-review` | Local commits |
+| Inspect | The item's code is committed | Simplifies the finished change: `finish-it-right` | Reviews all of it once: `full-review` | The cleanup committed and a verdict on the whole change, before any PR |
+| Validate | The review found no blocker | Tries the behavior where users meet it | Walks you through the change, if you ask: `review-desk` | What was observed, and your list to approve |
+
+*Trigger* says when a stage usually starts. The two sessions are both agents. The reviewer never sees how the work was done.
+
 ## What each skill decides
 
 Start at the requested step. Use [Eyes on the prize](plugins/eagle/skills/principle-eyes-on-the-prize/SKILL.md) throughout the work.
 
 - **Planning** — What could we leave out and still deliver the outcome?
 - **Drift review** — What have we learned that changes the approach?
-- **Before handoff** — What can we now remove, share or finish properly?
+- **Before the full review** — What can we now remove, share or finish properly?
 
 These questions belong in the work already underway. A review stays read-only. Use `full-review` once on completed product code, or when you ask for one.
 
@@ -35,7 +59,7 @@ For a single question about a library, abstraction, convention, example, or open
 | [`review-desk`](plugins/eagle/skills/review-desk/SKILL.md) | Which claims in this change should I challenge, and how? | When you ask for a guided or structured PR review. Each check opens with a question worth debating, then gives hints and an assessment alongside the evidence and a concrete way to test it. The review record separates proposed checks from observed results. It recommends what to check next and explains what would change the recommendation. It grants no approval. |
 | [`earn-its-hold`](plugins/eagle/skills/earn-its-hold/SKILL.md) | Does this review finding block the merge? | After a review, to sort findings into blockers, suggestions, follow-ups, and accepted tradeoffs. |
 | [`full-review`](plugins/eagle/skills/full-review/SKILL.md) | Does the change meet repository rules and requirements? Can it be simpler? What failures can reviewers reproduce? | Review a PR, branch, or commit range and verify acceptance criteria against the pinned head. By default, each app reviews correctness, standards, and requirements and applies both structural skills in one read-only call. `pstack:interrogate` runs separately. If no adversary completes, the verdict is incomplete. Claude security review is opt-in. |
-| [`workshop-mode`](plugins/eagle/skills/workshop-mode/SKILL.md) | How does the agent carry work through the delivery cycle as the developer's assistant? | On every turn, loaded by standing instructions. It covers work items, analysis and design, code, review and acceptance testing for one item or a group, and helps you review a teammate's PR, posting a comment only after your yes to it and voting only with your approval. It loads `pstack:poteto-mode` and `pace-it-safe`, routes each stage to the skills here, gives each item one session that does the work and one that reviews it, and stops only for the owner's decisions. To go one stage at a time, name the stage and the item, such as `workshop-mode design 970`. It runs that stage with its review, stops, and gives you the request for the next one. The stages are work item, design, code, handoff and acceptance. |
+| [`workshop-mode`](plugins/eagle/skills/workshop-mode/SKILL.md) | How does the agent carry work through the delivery cycle as the developer's assistant? | On every turn, loaded by standing instructions. It carries one work item or a group through the five stages in [Start here](#start-here), and helps you review a teammate's PR, posting a comment only after your yes to it and voting only with your approval. It loads `pstack:poteto-mode` and `pace-it-safe`, routes each stage to the skills here, gives each item one session that does the work and one that reviews it, and stops only for the owner's decisions. To go one stage at a time, name the stage and the item, such as `workshop-mode design 970`. It runs that stage with its review, stops, and gives you the request for the next one. |
 
 `design-desk`, `review-desk` and `draw-it-clear` are separate entry points. They share one theme and the [presentation guidance](plugins/eagle/shared/presentation.md), which routes each request by what the reader wants.
 
@@ -67,6 +91,7 @@ Eagle follows pstack's convention for principles. Workflows read the relevant ru
 ## Requirements
 
 - **pstack.** The skills run inside pstack's workflows and call its skills by name, such as `pstack:architect` and `pstack:deslop`. Install pstack first.
+- **gang-of-design.** `workshop-mode`, `find-its-shape`, `finish-it-right` and `full-review` call `gang-of-design:ask-the-wise` when a type, function or name is open. Install that plugin too.
 - **Full review.** Configure Claude, Codex, or both in pstack's `interrogate reviewers` panel. The default structural checks also require `code-review-tools`. You can request Standards or Requirements alone without that plugin.
 - **Claude's Design canvas.** `see-it-first` puts its options there.
 

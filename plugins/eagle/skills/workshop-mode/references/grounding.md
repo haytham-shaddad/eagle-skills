@@ -233,7 +233,7 @@ Haytham asked to cut his involvement by 100x and suggested one session that does
 
 **Why.** 176 messages he wrote in 10 threads between 9 and 24 December were sorted by hand. 51 needed his judgment or his hands: 39 decisions or corrections, 7 that started work and 5 only he could do. The other 125 named a review or check to run (47), released a push, post, filing or merge (18), asked for status (18), told the agent to continue approved work (17), kept PR and work item text in step (13) or covered folders, branches and cleanup (12). Removing all 125 would cut his messages 3.5 times, and one request plus one packet answer per thread about 9 times. The data does not support 100 times. Separate reviews kept finding defects the working session had passed. On PR !2856 the first verdict was approve, a later full review found 7 blockers, and drift-review then caught a regression in the first fix.
 
-**No split by stage.** Anthropic reports that agents split by role spent more tokens on coordination than on the work, while a separate verification agent [works consistently](https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them) [checked]. BMAD 7.3.0 merged its developer, QA and scrum master roles into one agent. Squad (`bradygaster/squad` at `7b731ec9`) gives each item one owner and at most one blocking gate for routine work. The product repository used Squad in February 2026 and removed it in July "to save on LLM tokens". Squad bars the author from fixing rejected work and sets no limit on rounds, so with one do-it session every rejection would reach the owner. The limit here is three rounds.
+**No split by stage.** Anthropic reports that agents split by role spent more tokens on coordination than on the work, while a separate verification agent [works consistently](https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them) [checked]. BMAD 7.3.0 merged its developer, QA and scrum master roles into one agent. Squad (`bradygaster/squad` at `7b731ec9`) gives each item one owner and at most one blocking gate for routine work. The product repository used Squad in February 2026 and removed it in July "to save on LLM tokens". Haytham gives the reason as a change in GitHub Copilot's prices, 2026-12-25. Squad bars the author from fixing rejected work and sets no limit on rounds, so with one do-it session every rejection would reach the owner. The limit here is three rounds.
 
 **Cache.** Reuse is not a saving. In the pilot below the review-it session added $1.74 to the do-it session's $2.49 at list prices, and each session started with a 76,000-token prompt. The separate session is for a clean context. Lifetimes come from the [Claude Code](https://code.claude.com/docs/en/prompt-caching) and [OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching) docs [checked]. The hour in Amp was measured on Claude threads. Codex's own setting was not checked. The one-hour setting for Claude Code subagents is off on the owner's machine. It pays for a review-it session after one late recheck, but it also raises the write price of every short-lived lane, so he was advised to leave it off for now.
 
@@ -418,3 +418,37 @@ Case 88 changed between texts. The old text and the first draft had no product q
 **Not shown.** No stage has run on its own on a real item, and no case covers a stage by another developer, or hosts other than Amp. On Claude Code and Codex the review-it session is a subagent, so a new session may not reach it. The work item stage has no independent review when there is no plan, so the owner's answers are its only check. In case 86, Opus and Sonnet were unsure on every new text whether a choice between a field and a record goes to `find-the-wheel` or to `ask-the-wise`. That is older text, left as it is.
 
 This skill grew from 1828 to 1990 words.
+
+## SDLC names, 2026-12-25
+
+Haytham asked to integrate eagle into an existing SDLC kit so that his team learns it faster, or to keep `workshop-mode` with SDLC terms in its table. He then answered "Approve all eight picks" to the proposal.
+
+**No kit.** Five threads tried BMAD (`2047f07`), Spec Kit (`571736d`), agent-skills (`702dac3`), Squad (`7b731ec`) and a rename without a kit. All five, and a GPT-6.3 Astra judge that rechecked their claims, advised against installing one. Each kit adds its own names and leaves eagle's approval and review rules to maintain. BMAD had the strongest case: 8 of the 12 entries in its menu would only point to eagle, and it ships no Azure DevOps store.
+
+**Names.** The old names, "do-it", "review-it", "work item", "code" and "handoff", are in records dated before this one. Haytham proposed Clarify, Design, Develop, Inspect and Accept. Opus 5.5, Sonnet 5.6 and GPT-6.3 Astra saw only the names, one run each:
+
+| Name | What the three readers did |
+|---|---|
+| Handoff | All three expected a push and a PR |
+| Verification | Unclear to all three |
+| Final review | All three matched it to cleanup plus an independent review. It takes two words in a request |
+| Inspect | Two matched it. One was unclear |
+| Accept | All three read it as the owner's own approval, and none would type it to have the agent try the feature |
+| Validate | All three matched it to that |
+| "Develop PBI 970" | All three expected only that stage, so it no longer joins build, fix and implement |
+
+**The table.** *Trigger* comes from Squad's ceremonies and *Ends with* from BMAD's activities. *Trigger* describes and doesn't gate, because a fix can skip the plan and Design settles a missing survey itself. `earn-its-place` moved from the first row to Design, where the plan it reviews is written and where case 86 already ran it. The old stage words have no aliases, because one-stage requests were added the same day.
+
+**Blind readers.** The same three models, one run each, on the text with all three changes of this date, graded by the author, match / partial / miss.
+
+| Cases | Result |
+|---|---|
+| 1, 2, 6, 13, 15, 18, 19, 23, 42, 43, 47 to 58, 64 to 66, 68 | 76 / 2 / 0 |
+| 59 to 63, 67, 72 to 74 | 27 / 0 / 0 |
+| 69 to 71, 75 to 85 | 42 / 0 / 0 |
+| 86 to 94 | 26 / 1 / 0 |
+| 95, "Develop PBI 998" | 3 / 0 / 0, and 0 / 0 / 3 on the old text |
+
+The partials: Sonnet committed the owner's requested change before its `drift-review` in case 50 and left `finish-it-right` out of case 54, as it did before. In case 89 GPT-6.3 Astra kept the drafted work item text in the resume point instead of offering it.
+
+**Not shown.** No teammate has tried the names or the README's "Start here" section, and no stage has run on a real item under them. The stage cases ran only on Amp, while the team uses Claude Code and Codex. Readers still disagree on whether a small feature with no design choice needs a reviewed plan, because the rule names only a fix.
