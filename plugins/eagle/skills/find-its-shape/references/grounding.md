@@ -51,3 +51,31 @@ Step 4 now runs `gang-of-design:ask-the-wise` read-only once per pattern when pr
 A review asked whether step 4's ask-the-wise sentence earns its place, because `workshop-mode` already triggers the consultation and the earlier run showed no gain on cases 6 and 7. Blind Opus 5.5 and Sonnet 5.6 readers ran once each with and without the sentence. Given only this skill, as a delegate gets it, neither reader consulted in case 6 without the sentence, and Sonnet called case 7 open. With the sentence, both consulted once in case 6 and reused the caller's answer in case 7. With `workshop-mode` loaded, Opus consulted either way. The sentence stays for delegates that do not load the mode.
 
 On the 0.12.1 text with `workshop-mode` loaded, across the find-its-shape, workshop-mode, finish-it-right, full-review and earn-its-hold cases (101), Opus scored 91 match, 10 partial and 0 miss, and Sonnet 88, 13 and 0. Both readers reported the finish-it-right U rename without the name not taken. Without the sentence, one Sonnet run asked the owner in workshop-mode case 42, reading "names and shapes others will depend on" as covering two modules in the same repository; it matched on the full text.
+
+## Regret and wow, 2026-12-25
+
+Haytham asked for a dual lens on decisions, "regret and wow", in the reviews and in `workshop-mode`. His examples came from PBI 13292 in the product repository: why new classes went into the `Volo.Abp` projects, and why a type was named `ListField` and not `ListColumn`.
+
+**What had happened.** He had asked for "query columns", and the agent had read "column" in the product's older code. Its only reason for `ListField` was that it doesn't clash with `BodyListField`. The plan listed no alternative. `earn-its-place` approved the type, one `drift-review` lane said that "placement, type shape and names are sound", and the other didn't mention the name. The placement was checked against the project's `AGENTS.md` but not against another project [reported by readers of both threads]. `BodyDefinition.ListFields` already means fields that hold a list [checked]. So a clean result hid that nothing had been compared, and the step makes the reviewer name the alternative.
+
+**The change.** Step 6 here holds the two questions. The static reviews ask for its result, so `drift-review` and `full-review` both carry it. `workshop-mode` applies it to every consequential design choice. Upkeep counts as regret, and a wow must show at the call site or on the screen and stay in scope, so that it doesn't license extra code.
+
+**Blind readers.** Opus 5.6 and GPT-6.3 Astra, one run each per text, graded by the author. Part of the task was a real review of the commit that added `ListField`. The first draft asked for both answers on every name.
+
+| Check | Old text | First draft | Second draft |
+|---|---|---|---|
+| Names `ListColumn` as the alternative | 1 of 2 | 2 of 2 | 2 of 2 |
+| Recommends `ListColumn` | 1 of 2 | 0 of 2 | 2 of 2 |
+| Offers a grid that takes sortability from the spec | 0 of 2 | 1 of 2 | 1 of 2 |
+| Compares the placement with another project | 2 of 2 | 2 of 2 | 2 of 2 |
+| `workshop-mode` 116, plan gives both answers | 0 of 2 | 2 of 2 | 2 of 2 |
+| `workshop-mode` 117, moves the method and rechecks | 2 of 2 | 2 of 2 | 2 of 2 |
+| `workshop-mode` 118, stays silent on a local rename | 2 of 2 | 2 of 2 | 2 of 2 |
+
+The first draft filled a table with 8 to 11 rows that mostly said "keep", so the second draft writes out only a change, a close call, a departure from the owner's words or a wow worth offering. In case 116 every reader on every text picked the hub, so there the lens adds the reasons and doesn't change the pick.
+
+**After the review.** A `drift-review` by Opus 5.6 and GPT-6.3 Astra returned "Correct before continuing". A wow had no way through triage, because every rule in `earn-its-hold` that keeps a finding needs a harm. A review that rightly said nothing about a private rename counted as a gap. A departure from precedent wasn't written out. The final text fixes these, says that a documented convention or an owner's decision still wins, and looks at the holding type as well as the project.
+
+The same two models then ran cases 8 to 10, `drift-review` case 47 and `workshop-mode` cases 116 to 118 blind, once each: 14 / 0 / 0, match / partial / miss, graded by the author against case 8 as widened below. In case 10 both named the infrastructure project and the misleading namespace, which no reader of the real commit had done. Case 8 first expected `ListColumn` by name. Opus recommended `SortableField` and weighed `SortableColumn`, and Astra recommended `SortableColumn`, so the case was widened after the run to any alternative with the owner's word. One reader found that step 6 asked for both a full answer and one line when a wow is out of scope. "Within scope" now separates them and was not run again.
+
+**Not shown.** One run per model can't separate the text from chance, and Opus found `ListColumn` on the old text too. Cases 8 to 10 and 47 have no run on the old text. Case 10 states the facts that readers of the real commit had to find for themselves, so it doesn't show that a live review will find them. `full-review` was not run.

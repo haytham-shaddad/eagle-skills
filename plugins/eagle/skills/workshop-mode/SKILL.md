@@ -28,6 +28,8 @@ Add coverage when required or when a concrete regression would otherwise escape.
 
 Inside a stage, poteto-mode's playbooks supply the working steps. When one matches the work, such as Bug fix, Refactoring or Perf issue, open it and follow the steps that fit, such as reproducing a bug before fixing it. The table still decides the order, the reviews and where to stop, and the developer session writes the code itself. A playbook's steps that delegate that code, add a review or open a PR don't apply unless the owner asks for them or approves them.
 
+Weigh regret and wow, as [find-its-shape](../find-its-shape/SKILL.md) step 6 describes, for each consequential design choice, not only types and names. Do it in Design and put the answers in the plan before its review. Do it again for a type, public name or placement you add, move or rename later, before its `drift-review`. Report the option not taken with what decided it, and any wow that waits for the owner.
+
 Before settling a consequential type, function or name that conventions and precedents leave open, including one you would pick yourself, run `gang-of-design:ask-the-wise` read-only once per pattern. Include its recommendation in your one-line report or in the owner's choice. When linked public names, types or patterns need the owner's choice, use [Design Desk](../design-desk/SKILL.md) before the first dependent edit. Run a requested `stub-it-fast` after the design checks and before implementation, and leave the skeleton uncommitted as that skill says. On request, use `draw-it-clear` for guides, `vibe-it-fast` for sketches and `see-it-first` for other screen previews, and use specialized tools when requested or needed to settle an open question.
 
 ## Two sessions per item

@@ -55,3 +55,7 @@ Reader simulations do not reproduce skipping late in a long session, where the s
 ## A provider that can't run, 2026-12-24
 
 The owner decided that a review continues with the remaining providers when one can't run, such as after an expired login, and names the gap and its remedy in the report. Before, the review and the commit were held until he answered. pstack's `interrogate` already continued with a named dropout, so the two now agree. The hold remains when a selected pass has no provider left, or when reviewers can't get the same inputs or a required worktree. The review of PR 2824, where both adversaries lost their worktrees, is still held: `full-review` case 1. Case 38 changed its expected decision, and case 46 keeps the hold when the only selected provider is down.
+
+## Regret and wow, 2026-12-25
+
+Haytham asked for this lens in the reviews. The static reviews now report the result of `find-its-shape` step 6, and case 47 covers a wow and a private rename. See the [record](../../find-its-shape/references/grounding.md#regret-and-wow-2026-12-25).

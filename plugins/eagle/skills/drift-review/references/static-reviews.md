@@ -28,7 +28,7 @@ For independent calls, give each selected check its own section with findings, a
 | Structural review | Apply `code-review-tools:thermo-nuclear-code-review`. Cite changed lines, maintenance cost, and a simpler alternative. |
 | Code quality | Apply `pstack:thermo-nuclear-code-quality-review`. Cite changed lines, maintenance cost, and a simpler alternative. |
 
-For placement, type shape, or vocabulary questions, use `find-its-shape` across the selected checks. Compare vertical, horizontal, and semantic precedents once. Cite where they agree or conflict. Distinguish a documented rule from a local pattern.
+For placement, type shape, or vocabulary questions, and whenever the change adds, moves or renames a type or public name, use `find-its-shape` across the selected checks and report its step 6 result. Where step 6 applies, a clean result that names no alternative for a covered choice is a coverage gap. Report a wow beside the findings, outside triage. One outside the agreed scope gets one line with its cost. A wow never blocks. Compare vertical, horizontal, and semantic precedents once. Cite where they agree or conflict. Distinguish a documented rule from a local pattern.
 
 ## Requirements evidence
 

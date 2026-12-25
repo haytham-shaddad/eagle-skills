@@ -31,8 +31,19 @@ Flag names that leave the codebase for `earn-its-place`. Under `principle-cost-o
 
 Use `principle-follow-precedent` for conflicts and owner decisions. Explain which precedent wins. For a departure, cite the nearest mismatch or search gap, recommend a shape, and either justify the deviation or flag it as unjustified.
 
+## 6. Weigh regret and wow
+
+For each new, moved or renamed type or public name, and the type and project that hold it, name the closest alternative. For a name, look at precedents and the request's own words. For a placement, look at the types that already do that job and at every other project its callers already reference. Then answer both questions:
+
+- **Regret.** Who would misread the name or namespace, look in the wrong place, keep something in sync or have to undo this choice, and why? Cite something that exists today.
+- **Wow.** What would make the next developer or user say "of course, that's how it should work"? Show it at the call site or on the screen, such as a step they no longer take or a mistake they can no longer make.
+
+A documented convention or an owner's decision still wins, with its regret reported beside it. Otherwise recommend the option with less regret. Between options with similar regret, pick the one with more wow. When the best wow needs work outside the agreed scope, offer it in one line with its cost. "None" is a valid answer to either question.
+
+Write out both answers only for a choice to change, a close call, a departure from precedent or from the request's own words, or a wow worth building within scope. List the rest on one line as "kept X over Y".
+
 ## Output
 
-Cover each choice once under Precedents, Structure, Names, or Deviations. Flag potential Diverges, First, and Documented sources for `earn-its-hold` under `principle-precedent-risk`. Put unrelated inconsistencies and rejected originals under Out of scope. Name the failed clause so the next reader knows what not to copy. Omit empty sections.
+Cover each choice once under Precedents, Structure, Names, or Deviations, with its step 6 result where that step applies. Flag potential Diverges, First, and Documented sources for `earn-its-hold` under `principle-precedent-risk`. Put unrelated inconsistencies and rejected originals under Out of scope. Name the failed clause so the next reader knows what not to copy. Omit empty sections.
 
 Read [grounding](references/grounding.md) before changing a clause.

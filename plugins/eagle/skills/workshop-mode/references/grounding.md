@@ -578,3 +578,9 @@ On the old text, every reader of case 114 already treated build or adopt as open
 **Not shown.** The gate depends on the reviewer seeing a plan, so it misses a skipped survey in a change that adds no type, such as the second earlier thread. Readers still differ on whether a library rejected from its docs must be run before the review, and on whether a survey searched only by names is repaired or covered by the lookup. Both are older text, left as they are.
 
 This skill grew from 2573 to 2636 words, `earn-its-place` from 912 to 985 and `find-the-wheel` from 583 to 607.
+
+## Regret and wow on design choices, 2026-12-25
+
+Haytham asked to apply regret and wow to this skill. The questions live in [find-its-shape](../../find-its-shape/references/grounding.md#regret-and-wow-2026-12-25) step 6, with the reason, the runs and what they don't show. This skill adds when to use them: in Design, for every consequential choice and not only for types and names, and again for a type, public name or placement added later. In an earlier thread a helper added after the naming review went into the wrong class, and he had to ask about it twice [reported by a reader of that thread].
+
+Lines for the global instructions files were drafted first and dropped, because this skill loads on every delivery task and already asks for the compared libraries in the plan.
