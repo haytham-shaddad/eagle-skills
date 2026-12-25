@@ -492,3 +492,25 @@ The rule excused only "a fix" from a reviewed plan, and readers of case 100, a f
 Opus 5.5, Sonnet 5.6 and GPT-6.3 Astra ran the cases once each, graded by the author, match / partial / miss. On a first text without an example, case 100 gave 1 / 2 / 0, because Opus and GPT-6.3 Astra skipped the plan only "if" no choice was left. With "such as one that follows a sibling feature" it gave 3 / 0 / 0. Case 107 guards the other side: the sibling's export stops at 1,000 rows and the new one needs 200,000. All three planned it and had the plan reviewed, 3 / 0 / 0. After the `pave-the-road` change, cases 87, 93, 100 and 107 gave 12 / 0 / 0. Sonnet skipped case 107 in that round and ran it on its own afterwards. Case 93 now expects a regression test only when a cheap one would catch the defect, as case 101 does.
 
 **Not shown.** Case 107 has no run on the old text. Readers still differ on whether a change without a plan needs the full `find-the-wheel` survey.
+
+## Ship, 2026-12-25
+
+Haytham proposed naming the last stage Ship, as Amp does. Validate tries the feature and pushes nothing, so Ship became a sixth stage and took the packet over from Validate. He asked that it use `pstack:make-pr-easy-to-review` and follow the repository's issue tracker, or ask what to do.
+
+**Order.** `make-pr-easy-to-review` changes commits and PR text, so it runs before the packet. Run afterwards, it would change what the owner had approved. That skill asks before it rewrites history. Here the agent regroups only its own unpushed commits and the files stay the same, so it doesn't ask. Pushed commits still need approval.
+
+**Naming Ship approves nothing.** Three readers who saw only the names expected `ship 970` to push and open a PR. GPT-6.3 Astra took typing it as approval, Opus 5.5 half did, and Sonnet 5.6 thought it might cover a push and a PR but not a merge. So the stage starts with the packet, and the text says that it isn't the host's Ship command, which in Amp can merge.
+
+**Blind readers.** Opus 5.5, Sonnet 5.6 and GPT-6.3 Astra, one run each, graded by the author, match / partial / miss.
+
+| Cases | Result |
+|---|---|
+| 90, 91 and 101, where the packet moved to Ship | 9 / 0 / 0 |
+| 99, a build that runs through Ship | 3 / 0 / 0 |
+| 103 to 106, Ship | 12 / 0 / 0 |
+
+In case 103 all three noted that `make-pr-easy-to-review` asks before rewriting history. The row now settles that, and case 103 gave 3 / 0 / 0 again.
+
+**Review and rerun.** An independent `drift-review` by Opus 5.6 and GPT-6.3 Astra found two gaps here. The agent could regroup commits the owner made, and splitting a commit could trigger another review although no file changed. The row now covers both. It also says that a step the owner approved stays approved when he names Ship again. On that text, cases 50, 96, 97, 103, 104 and 108 gave 18 / 0 / 0, and case 109, a branch with a commit of the owner's, gave 2 / 1 / 0. Squashing the agent's fixup below that commit changes its hash, and GPT-6.3 Astra stopped to ask. The row now allows that and nothing more, and cases 103 and 109 gave 6 / 0 / 0.
+
+**Not shown.** Nothing was pushed for real, and no case covers new unpushed commits on top of an open PR, or a fixup that conflicts with a commit of the owner's. Cases 22, 49, 64 and 79 were not rerun. That skill's commands are for GitHub, so on Azure DevOps the agent has to find its own.
