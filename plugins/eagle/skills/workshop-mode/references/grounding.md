@@ -452,3 +452,19 @@ Haytham asked to integrate eagle into an existing SDLC kit so that his team lear
 The partials: Sonnet committed the owner's requested change before its `drift-review` in case 50 and left `finish-it-right` out of case 54, as it did before. In case 89 GPT-6.3 Astra kept the drafted work item text in the resume point instead of offering it.
 
 **Not shown.** No teammate has tried the names or the README's "Start here" section, and no stage has run on a real item under them. The stage cases ran only on Amp, while the team uses Claude Code and Codex. Readers still disagree on whether a small feature with no design choice needs a reviewed plan, because the rule names only a fix.
+
+## pstack playbooks inside the stages, 2026-12-25
+
+Haytham asked whether `poteto-mode`'s router was used or ignored. This skill loaded `poteto-mode` and never mentioned its playbooks, so an agent had two sets of steps and no rule for combining them. He approved the rule as decision 7.
+
+**What conflicted.** In pstack 1.23.0 [checked], Feature step 4 hands the code to a delegate, "Mandatory: no skip-with-reason escape", Bug fix and Refactoring delegate too, and all three end with Opening a PR. Feature runs `interrogate` only on a contested design before shipping. Here the developer session writes the code, the plan is reviewed before any code, and a PR waits for the packet. **What was missing.** Bug fix reproduces the failure and narrows down the cause, and Refactoring pins today's behavior before moving code. The stages spell out neither.
+
+**Blind readers.** Opus 5.5, Sonnet 5.6 and GPT-6.3 Astra, one run each, graded by the author, match / partial / miss.
+
+| Case | Old text | Committed |
+|---|---|---|
+| 96, a bug nobody has reproduced | 0 / 0 / 3 | 3 / 0 / 0 |
+| 97, a reviewed plan | 0 / 0 / 3 | 3 / 0 / 0 |
+| 98, a refactoring without tests | 0 / 0 / 3 | 3 / 0 / 0 |
+
+On the old text every reader already reproduced the bug and pinned the behavior first. All nine misses handed the code to a subagent because the playbook says so. So the rule changes who writes the code, and these cases don't show a gain from the playbooks' other steps. A playbook may still send the investigation to a subagent, because only the code stays with the developer session. Case 24 now says that the owner asked for the coding subagent, and it matched for all three.
