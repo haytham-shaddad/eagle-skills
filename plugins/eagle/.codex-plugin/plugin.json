@@ -1,6 +1,6 @@
 {
   "name": "eagle",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Skills that decide what to build, where it belongs, which tests it needs, and what blocks a merge. They run on top of pstack.",
   "author": {
     "name": "Haytham Shaddad"
