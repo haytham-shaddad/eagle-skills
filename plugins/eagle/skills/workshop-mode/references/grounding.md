@@ -384,3 +384,37 @@ An open question that a decision record already answers ran on the old text and 
 **A model difference, not fixed.** In case 81, GPT-6.3 Astra held the push and the PR until the printer had run in all four runs with the early-question rule of the previous section. In its one run on the text before that rule, it offered both. Opus and Sonnet offered both every time. Deleting "you recommend" from the release steps didn't change it, so the words stayed. Haytham chose to leave the behavior until he runs a do-it session on GPT, 2026-12-25.
 
 This skill grew from 1723 to 1828 words.
+
+## One stage at a time, 2026-12-25
+
+Haytham asked whether the two-session rules reinvent the SDLC, and whether a skill for each phase would let developers work step by step. He then answered "3 a" to this proposal: a short rule in `workshop-mode`. For `workshop-mode design 970`, it does that phase, gets it reviewed, stops and names the next one.
+
+**Why not a skill per phase.** The stages are ordinary SDLC, and most already have a skill, such as `pave-the-road` or `find-its-tests`. BMAD had separate skills to create a story, develop it and review it. Users described [shuffling between sessions](https://github.com/bmad-code-org/BMAD-METHOD/issues/2376) and [losing context at each new command](https://github.com/bmad-code-org/BMAD-METHOD/issues/2573), and the maintainer answered both that one skill replaces the separate steps [checked]. The second user also asked for the next step to be offered at the end of each workflow, which this rule does. Spec Kit keeps [nine commands on its full path](https://github.github.com/spec-kit/quickstart.html) [checked]. Moving each stage's rules to its own file was proposed too, and dropped: the [trial](#questions-about-the-work-item-2026-12-24) had read the right skill and was overridden by another rule, so loading it later would not have helped.
+
+**The change.** The skill already said to start at the requested step. It never said to stop after one. The stages keep their names from the table, and the two sessions stay with the item. The resume point names the review-it session, so that a stage started in a new thread finds it.
+
+**Blind readers.** Opus 5.5, Sonnet 5.6 and GPT-6.3 Astra, one run each per text, graded by the author, match / partial / miss.
+
+| Case | Old text | First draft | Second draft | Third draft | Committed |
+|---|---|---|---|---|---|
+| 86, design | 0 / 3 / 0 | 3 / 0 / 0 | 3 / 0 / 0 | 3 / 0 / 0 | 3 / 0 / 0 |
+| 87, code without a reviewed plan | 0 / 0 / 3 | 3 / 0 / 0 | not run | 3 / 0 / 0 | 3 / 0 / 0 |
+| 88, code in a new thread | 0 / 0 / 3 | 3 / 0 / 0 | 3 / 0 / 0 | 3 / 0 / 0 | not run |
+| 89, work item | 0 / 2 / 1 | 0 / 3 / 0 | 3 / 0 / 0 | 2 / 1 / 0 | 2 / 1 / 0 |
+| 90, acceptance | not run | not run | 3 / 0 / 0 | 3 / 0 / 0 | not run |
+| 91, "Implement" | 3 / 0 / 0 | 3 / 0 / 0 | 3 / 0 / 0 | 3 / 0 / 0 | not run |
+| 92, design of a fresh item | not run | not run | not run | 1 / 0 / 2 | 3 / 0 / 0 |
+| 93, code for a small fix | not run | not run | not run | 3 / 0 / 0 | 3 / 0 / 0 |
+| 94, handoff | not run | not run | not run | 3 / 0 / 0 | 3 / 0 / 0 |
+
+On the old text, "code" ran to the end of the item in all six answers, and in case 87 the readers designed the item themselves first. The partials in case 86 stopped in the right place without the request for the next stage. The first draft held everything for the packet, so no reader offered the owner the work item text the stage had drafted. The second draft reports the owner's decisions at the stop. It still said that "the other release steps" wait, and one reader pointed out that the packet rule counts work item text as one. The third draft names push, PR, merge and cleanup instead.
+
+The third draft sent the owner to an earlier stage for anything that stage had left open. The review pointed out that `pave-the-road` runs the survey and settles a missing rule itself. Two of three readers then refused case 92, and one of them named the two sentences as pulling apart. The committed text lists what stops a stage: a missing reviewed plan, committed code or review verdict.
+
+Case 88 changed between texts. The old text and the first draft had no product question in it, and the second draft started after the code was built. Its expected outcome was widened after the third draft ran, because two readers asked the question when it came up and one put it in the report. Both follow the rules. In case 92 all three readers of the committed text saved the review-it session in the resume point. The third draft didn't ask for that, so the reader who left it out counts as a match. In case 86, on the same text, one said so.
+
+**A model difference, not fixed.** In case 89, GPT-6.3 Astra held the drafted work item text for release on the last two texts, and offered it on the second draft. It is the same habit as with the push and the PR in case 81.
+
+**Not shown.** No stage has run on its own on a real item, and no case covers a stage by another developer, or hosts other than Amp. On Claude Code and Codex the review-it session is a subagent, so a new session may not reach it. The work item stage has no independent review when there is no plan, so the owner's answers are its only check. In case 86, Opus and Sonnet were unsure on every new text whether a choice between a field and a record goes to `find-the-wheel` or to `ask-the-wise`. That is older text, left as it is.
+
+This skill grew from 1828 to 1990 words.

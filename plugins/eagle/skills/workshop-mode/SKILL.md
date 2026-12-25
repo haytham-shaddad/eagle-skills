@@ -13,6 +13,8 @@ Apply `pstack:poteto-mode`, and follow project conventions for how the work is d
 
 Work on any new or existing item or group of items. Start at the requested step. Take each item through the steps that apply and keep each item's scope separate.
 
+When the owner names one stage to run, such as `workshop-mode design 970` or "only the design", run that row of the table with its review, then stop before the next row. Reuse what earlier stages settled. If the stage needs a reviewed plan, committed code or a review verdict that is missing, say so and name the stage to run first instead of running it. A missing survey or rule doesn't stop design, which settles both first, and a fix with no design choices needs no plan. At the stop, update the resume point, including the review-it session, and report the result, the review's verdict, the gaps and each decision that is the owner's, including work item text the stage drafted. End with the request that starts the next stage. Push, PR, merge and cleanup wait for the packet after the last stage. A request to build, fix or implement an item names no stage, so it runs to the end.
+
 | Stage | Do it | Review it |
 |---|---|---|
 | Work item and analysis | [find-the-wheel](../find-the-wheel/SKILL.md) before a feature plan, decision record, work item or carry-over | `earn-its-place` on a plan with design choices |
