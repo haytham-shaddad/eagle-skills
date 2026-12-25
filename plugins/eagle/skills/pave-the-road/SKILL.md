@@ -21,7 +21,7 @@ Trace an uncertain API through a call. Use an approved skeleton to check wiring.
 
 Once the pattern is clear, group consequential questions about types, functions and names that conventions and precedents leave open. Address them before the choice becomes costly to undo. When `earn-its-place` runs, settle them at its step 7.
 
-For design choices, finish any `pstack:architect` work, run `earn-its-place`, then run `pstack:interrogate` on the plan. Both are authorized without a separate request. Resolve verified findings before code or stubs. Skip both for straightforward fixes with no design choices.
+For design choices, finish any `pstack:architect` work, run `earn-its-place`, then run `pstack:interrogate` on the plan. Both are authorized without a separate request. Resolve verified findings before code or stubs. Skip both for a change with no design choice.
 
 Before the affected edit, show the caller and trade-off for material design choices. For linked alternatives or a requested canvas, use [Design Desk](../design-desk/SKILL.md). Reuse the same evidence and record across slices. Skip the canvas for an obvious local fix.
 

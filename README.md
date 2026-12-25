@@ -22,7 +22,7 @@ It asks you about unclear criteria and product choices as they come up. At the e
 |---|---|---|---|---|
 | Clarify | You name a work item or an idea | Looks for existing solutions and settles unclear criteria with you: `find-the-wheel`, `find-its-rules` | None. Your answers are the check | Agreed rules with examples |
 | Design | The change has a design choice | Works out the plan with `pave-the-road`, which calls `find-the-wheel` for open design choices and `find-its-shape` for placement and names. Shows you options when a screen's layout is open: `see-it-first`. Then adds the test list: `find-its-tests` | Challenges the scope, then the plan: `earn-its-place`, `pstack:interrogate` | A reviewed plan and no code |
-| Develop | The plan is reviewed, or the fix needs none | Writes the code and tests: `find-its-tests` | Checks each change before it is committed: `drift-review` | Local commits |
+| Develop | The plan is reviewed, or the change needs none | Writes the code and tests: `find-its-tests` | Checks each change before it is committed: `drift-review` | Local commits |
 | Inspect | The item's code is committed | Simplifies the finished change: `finish-it-right` | Reviews all of it once: `full-review` | The cleanup committed and a verdict on the whole change, before any PR |
 | Validate | The review found no blocker | Tries the behavior where users meet it, and compares a screen with the layout you picked or described | Walks you through the change, if you ask: `review-desk` | What was observed, and your list to approve |
 
