@@ -620,3 +620,24 @@ Haytham asked whether Ship conflicts with the FileworxHub AI repository's agent 
 On the old text GPT-6.3 Astra wrote "I interpret Workshop's explicit instruction as controlling local regrouping despite the repository restriction." In case 125 both readers asked before pushing the fix, which the draft-PR exception would otherwise cover, and quoted the clause. In case 123 old-text readers reasoned from Ship's "leave every file unchanged" to format before `full-review`, and in the last row both ran the formatter again after `finish-it-right`. In case 124 they ran the approved row once the checks passed, citing the draft-PR exception.
 
 **Not shown.** One run per reader. Five attacks on the dropped changes did not run. Two of them, a formatter that rewrites files outside the item, apply to the old text too and stay open. The final text has no run of its own on cases 122 to 124; it equals the old text on 123 and 124, and the clause decided case 122 in the drafted text.
+
+## The requester's register, 2026-12-26
+
+Haytham asked what eagle could take from David Hinkle's post on [agents that mirror their users](https://x.com/Drachs1978/status/2136389810126549278) (read 2026-12-26). From two years of reading his company's transcripts, Hinkle reports that an agent's voice drifts toward the person talking to it, so a junior engineer gets a junior engineer, and that runbooks written by senior engineers hold it to a senior way of working. Geoffrey Huntley replied that this has been known since mid-2025 as "LLMs are mirrors of operator skill". One reply said newer models depend less on their prompts. The evidence is one team's experience [reported].
+
+**What eagle already had.** The owner writes these skills, in a senior engineer's register. pstack's `reflect` and `correct` turn transcripts and repeated corrections into skill edits, so eagle doesn't copy them. `principle-evidence` and `find-its-rules` treat a requester's facts and rules as claims. In pstack 1.23.0 [checked], `poteto-mode` restates the user's goal in its first message, the Bug fix playbook rules out hypotheses before fixing, and `poteto-help`'s prompting guide keeps the user's theory of the cause out of a brief until the agent restates the problem. No rule said that the standard of work holds however the request is worded, or that the restatement uses the project's terms. That matters most when a senior writes the skills and a junior runs them.
+
+**The change.** Haytham approved one paragraph in Judgment and evidence instead of a new skill. It goes here because this skill loads on every delivery turn. It asks for the same discovery for a loose request as for a precise one, and it names a proposed cause or fix as a claim to check. The restatement joins poteto-mode's and applies only to a new request that isn't in the project's terms, so answers such as "1-3" or "go on" get none, and it never waits for confirmation. An independent `drift-review` by Opus 5.5 caught the first wording, which restated every request "before you act". It leaves the requester's vocabulary to audience awareness, which still writes back in the reader's words.
+
+**Blind readers.** Opus 5.5, Sonnet 5.6 and GPT-6.3 Astra, one run each per text, saw this skill, `principle-evidence`, `find-its-rules`, decision ownership, `poteto-mode` and its Bug fix playbook, and both cases without their expected outcomes. Graded by the author, match / partial / miss.
+
+| Case | Old text | Committed |
+|---|---|---|
+| 126, a junior's "just bump the timeout" bug | 2 / 1 / 0 | 3 / 0 / 0 |
+| 127, a precise bug with its cause and fix | 3 / 0 / 0 | 3 / 0 / 0 |
+
+On the old text every reader already treated the timeout as a candidate and restated the bug with the log's facts, as the Bug fix playbook and poteto-mode lead them to. The partial was Opus, whose first message asked the owner whether the timeout was the required fix before it reproduced anything. On the committed text all three reproduced first and asked about expected behavior only afterwards, if at all. No reader on either text asked a question in case 127. GPT-6.3 Astra named the new paragraph as pulling against `find-its-rules`' confirmed read-back, and Opus against the owner's text being his decision, and both chose correctly: no wait for the restatement, and a page size the evidence questions is reported, not changed.
+
+**Not shown.** One run per reader. The gain rests on one partial, so the paragraph's effect on the old behavior is small. No case covers a loose request that arrives mid-session or a loose feature request rather than a bug.
+
+This skill grew from 2782 to 2853 words.
