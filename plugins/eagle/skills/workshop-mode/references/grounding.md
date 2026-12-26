@@ -588,3 +588,13 @@ Lines for the global instructions files were drafted first and dropped, because 
 ## Regret and wow as a principle, 2026-12-26
 
 The questions moved from `find-its-shape` step 6 to [principle-regret-and-wow](../../principle-regret-and-wow/SKILL.md), and this skill now links to it. The reason and the runs are in the [find-its-shape record](../../find-its-shape/references/grounding.md#regret-and-wow-as-a-principle-2026-12-26).
+
+## Verify skill and missing access, 2026-12-26
+
+Haytham asked to adopt two gaps that Addy Osmani's article [How to hand Claude Code bigger work](https://x.com/addyosmani/status/2136723307953262903) (read in full 2026-12-26) showed in this skill.
+
+**Verify skill in Validate.** Tip 1 says each new session works out again how to start the app, and asks for a skill that records it, read by a person before it is committed. Validate asked for a check where users meet the behavior but said nothing about how the agent starts the app. `pstack:create-verification-skill` already writes that skill, so the row now calls it when neither a skill nor the repository's documents cover it. A skill in the repository is agent instructions beyond the work item, so it stays uncommitted and gets a packet row, as the article's "read Claude's skill before committing it" also asks.
+
+**Missing access in the packet.** The article's tip 2 and its conclusion ask the agent to name the access it lacked, so the next run needs the owner less. The packet already lists gaps; this line names what would close them, and what the owner had to supply by hand. It is left out when nothing was missing, so a routine packet doesn't grow.
+
+**Not shown.** No blind run has tested either change. Cases 119 to 121 are written for one.
