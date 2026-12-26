@@ -85,6 +85,7 @@ Eagle follows pstack's convention for principles. Workflows read the relevant ru
 | [Follow precedent](plugins/eagle/skills/principle-follow-precedent/SKILL.md) | Which example should guide a name or implementation when peers disagree? |
 | [Precedent risk](plugins/eagle/skills/principle-precedent-risk/SKILL.md) | Could a defect become a harmful example? What should a fence say? |
 | [Regret and wow](plugins/eagle/skills/principle-regret-and-wow/SKILL.md) | Of the options for a design choice, name or placement, which would someone regret, and which would make them say "of course"? |
+| [Reopen condition](plugins/eagle/skills/principle-reopen-condition/SKILL.md) | What would make a rejected or deferred option worth another look, and when does a settled choice reopen? |
 | [Release type](plugins/eagle/skills/principle-release-type/SKILL.md) | Is this a Preview or GA, and what can wait until GA? |
 | [Cost of change](plugins/eagle/skills/principle-cost-of-change/SKILL.md) | How large is the change, and what becomes irreversible? |
 

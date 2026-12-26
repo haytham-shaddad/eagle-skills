@@ -9,7 +9,7 @@ Survey what people need and what already serves them. Leave code, configuration,
 
 ## Bounded lookup
 
-For a single question, reuse applicable evidence or check the nearest authoritative source. For a design choice, look where that kind of choice has been solved, even outside the repository and its framework. Follow `principle-follow-precedent` for repository examples. Widen the search only while it could change the choice. Give the caller the source, its fit and the remaining gap, or say where you looked, with no separate report. For a source that doesn't fit, say why and what would make it worth another look. Then stop. Feature discovery, open-ended prior art and requested surveys get the full survey below, even when you have a local match.
+For a single question, reuse applicable evidence or check the nearest authoritative source. For a design choice, look where that kind of choice has been solved, even outside the repository and its framework. Follow `principle-follow-precedent` for repository examples. Widen the search only while it could change the choice. Give the caller the source, its fit and the remaining gap, or say where you looked, with no separate report. For a source that doesn't fit, say why and what would make it worth another look, under `principle-reopen-condition`. Then stop. Feature discovery, open-ended prior art and requested surveys get the full survey below, even when you have a local match.
 
 ## Full survey
 

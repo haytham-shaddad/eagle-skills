@@ -99,7 +99,7 @@ Shared definitions live in the principles below. Keep outcomes and exceptions in
 | Evidence class names | Verified, Plausible, Redundant, Speculative, and Unknown until checked, about the need | Verified, Plausible, Speculative, Refuted, about the harm |
 | Sizes S, M, and L | Step 4, from `principle-cost-of-change` | Step 2, from `principle-cost-of-change`. Here a deletion is S, and a restack does not raise the size |
 | One-way door | Step 4, a flag, from `principle-cost-of-change` | Step 2, a cost fact, from `principle-cost-of-change` |
-| Assumption that reopens | Step 7, for Defer and Decide | Step 4, for Accept and Follow up |
+| Assumption that reopens | Step 7, for Defer and Decide, from `principle-reopen-condition` | Step 4, for Accept and Follow up, from `principle-reopen-condition` |
 | Release type | Step 2, beside the profile | Step 2, a fact for rules 2 and 3 |
 | GA gate | Step 7, a recommended Defer. `principle-release-type` defines it | Step 4, an accepted Follow up. `principle-release-type` defines it |
 
@@ -209,3 +209,13 @@ Three sentences were cut. "Editing, posting, voting, assigning work, and accepti
 The owner asked to run ask-the-wise in the review stages, then to move the consultation out of triage into `full-review` and `finish-it-right`, where the naming decision is acted on. Step 1 used to apply ask-the-wise's consultation rule after grouping findings, and that pointer was dropped in 0.10.0 when ask-the-wise moved to the gang-of-design plugin. Step 1 now cites advice its caller supplies and does not consult. Advice counts as evidence only and establishes neither harm nor a Precedent. A drift review therefore no longer consults from triage, and `review-desk` was never affected.
 
 Case 6 cites supplied advice and drops the open public name as Speculative Health under rule 6. Case 7 checks that triage does not consult when no advice is supplied. Blind Opus 5.5 and Haiku 5.5 readers matched case 7 on the new text. All four readers, on old and new text, dropped the name in case 6 under rule 6, which showed the earlier expectation ("triage as Health") was wrong, so the case now says so. See the [full-review record](../../full-review/references/grounding.md#ask-the-wise-before-triage-2026-12-23) for the run.
+
+## Reopen condition as a principle, 2026-12-26
+
+Haytham asked to extract the rule that a choice set aside carries its reason and what would reopen it. Six skills stated it in their own words: `find-the-wheel` for a source that doesn't fit, `workshop-mode` for candidates not taken and deferred redesigns, `earn-its-place` for Decide and Defer, this skill for Reopened and rule 5a, and `principle-release-type` for GA gates. `principle-reopen-condition` now holds the general rule. It asks for an observable condition, reopens only for a broken assumption, stronger evidence or materially greater harm, and reopens only the choices that premise held. Each skill keeps its own triggers, such as fences, milestones and the GA triggers. The drift-review and design-desk lines that reopen only affected choices agree with it and stay as they were.
+
+**After the review.** A `drift-review` returned "Correct before continuing". The first draft replaced "what would make it worth another look", the words that took `workshop-mode` case 115 from 0 to 3 matches, so they are back beside the link. Its description also reached final Cuts and Drops, where no skill asked for a reopen condition, so a Cut or Drop for a failed gate or refuted or speculative evidence now needs only its reason. Case 8 now states that the owner made the decision, because an unauthorized Accept isn't Recorded.
+
+**Blind readers.** Opus 5.6 and GPT-6.3 Astra, one run each, graded by the author, on `drift-review` cases 3 and 26, cases 8 and 9 here, `earn-its-place` cases 31 and 43, `find-the-wheel` case 17 and `workshop-mode` cases 114 and 115. On the first draft against the old text, without case 9, every reader matched all 8 on both texts. On the committed text both matched all 9: 18 / 0 / 0, match / partial / miss. Case 9, added as a control for the narrower scope, drops a speculative finding with its reason and no condition to look again, and both readers did.
+
+**Not shown.** One run per model can't separate the text from chance. The old text already passed every case, so the run shows the move kept behavior, not that the principle improves it. Case 9 has no run on the old text.

@@ -72,6 +72,6 @@ For irreversible deletion or overwrite, also get a reader from a different provi
 
 Keep one row per decision in the plan with its outcome, decisive facts, sources, and relevant costs. Batch an all-Build plan with no one-way doors into one row. Give each Check its next test and each Ask a recommendation.
 
-For Decide and Defer, state what makes waiting safe and reopen when it stops holding. Record GA gates against the Preview facts. A deferred [Precedent](../principle-precedent-risk/SKILL.md) needs a fence and a replacement milestone. Reopen if the fence fails or someone copies the example.
+For Decide and Defer, state what makes waiting safe. Its failure is the [reopen condition](../principle-reopen-condition/SKILL.md). Record GA gates against the Preview facts. A deferred [Precedent](../principle-precedent-risk/SKILL.md) needs a fence and a replacement milestone. Reopen if the fence fails or someone copies the example.
 
 [Rule history](references/grounding.md)

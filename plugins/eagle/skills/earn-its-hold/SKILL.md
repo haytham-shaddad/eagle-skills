@@ -17,7 +17,7 @@ Check repository instructions, requirements, and [relevant records](references/l
 
 - Drop a claim when current evidence shows it resolved, refuted, or no longer applicable, and propose updating the record. Closure alone proves nothing.
 - **Recorded** preserves an authorized Accept or Follow up for the same instance. Cite the decision, the scope it covers, its harm and evidence class, and current proof that its assumption holds. Skip repeat triage. A ticket or proposed decision alone is not enough.
-- **Reopened** needs a broken assumption, stronger evidence, or materially greater harm, even within the same class. Check scheduled deferrals and GA gates too. Repetition and age alone change nothing.
+- **Reopened** follows [principle-reopen-condition](../principle-reopen-condition/SKILL.md). Greater harm counts even within the same harm class. Check scheduled deferrals and GA gates too.
 - **Recurrence** means another instance of the same mechanism. Cite the earlier one. Its acceptance stays local to that instance.
 
 Triage reopened, recurring, and incompletely documented findings normally. Missing details alone prove neither reopening nor harm. Once intake closes, read only to settle findings. Add Production failures you notice afterward. List other discoveries under "Not triaged".
