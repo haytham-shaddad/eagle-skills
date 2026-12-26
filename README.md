@@ -124,10 +124,11 @@ start, and their relevant rules on every turn.
 
 ## Change a rule
 
-To work on the skills, clone the repository and add the clone as the marketplace, for example `claude plugin marketplace add ./eagle-skills`. Claude Code then loads the plugin from the clone at each session start, so an edit needs no install step.
+To work on the skills, clone the repository and add the clone as the marketplace, for example `claude plugin marketplace add ./eagle-skills`. Claude Code then loads the plugin from the clone at each session start, so an edit needs no install step. Run `git config core.hooksPath .githooks` once in the clone, so that `scripts/check-skill-steps.mjs` runs before each commit.
 
 1. Before changing a rule, read the skill's `references/grounding.md` or the source records linked from the principle.
-2. Make the edit in the clone, not in an installed copy.
-3. Run the affected cases with a fresh model that has not seen the edit or expected answers. Check that the results match. Keep earlier boundary cases when clarifying inputs.
-4. Record the result and the source of the new rule in `grounding.md`.
-5. Commit the change. An install from GitHub receives it at its next plugin update.
+2. Before adding a rule to a skill, search the other skills for the same rule or a reference to it. When a second skill applies the rule, put it in a principle and link the principle from both. The commit check fails when one skill cites another skill's step or rule. List the reference in `scripts/cross-skill-steps.txt` with its reason only when the citing skill hands work off to that step or reuses its output.
+3. Make the edit in the clone, not in an installed copy.
+4. Run the affected cases with a fresh model that has not seen the edit or expected answers. Check that the results match. Keep earlier boundary cases when clarifying inputs.
+5. Record the result and the source of the new rule in `grounding.md`.
+6. Commit the change. An install from GitHub receives it at its next plugin update.
