@@ -11,6 +11,8 @@ Rules and expected results come from the spec or the owner. When you plan a feat
 2. When an example doesn't follow from the stated rules, say what is missing. Ask whether another rule applies or the example is wrong, and rely on neither until the owner answers.
 3. Read back every rule with its examples and the edge where the outcome changes. Design and tests start from the version the owner confirms, and the plan keeps its examples with their values.
 
+When the project's sources show that the story fixes one case of a wider problem, such as one of several crash reports with the same cause, add one row: (a) this case only, or (b) the wider problem, with the evidence and your recommendation. Work on this case until the owner picks (b). Ask nothing when no source shows a wider problem.
+
 Note a separate request in one line as its own story and carry on with this one. List what the owner can't settle under Open questions, and leave out the design and tests that depend on it.
 
 Read [grounding](references/grounding.md) before changing a rule.
