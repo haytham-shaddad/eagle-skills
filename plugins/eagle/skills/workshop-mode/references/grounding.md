@@ -584,3 +584,7 @@ This skill grew from 2573 to 2636 words, `earn-its-place` from 912 to 985 and `f
 Haytham asked to apply regret and wow to this skill. The questions live in [find-its-shape](../../find-its-shape/references/grounding.md#regret-and-wow-2026-12-25) step 6, with the reason, the runs and what they don't show. This skill adds when to use them: in Design, for every consequential choice and not only for types and names, and again for a type, public name or placement added later. In an earlier thread a helper added after the naming review went into the wrong class, and he had to ask about it twice [reported by a reader of that thread].
 
 Lines for the global instructions files were drafted first and dropped, because this skill loads on every delivery task and already asks for the compared libraries in the plan.
+
+## Regret and wow as a principle, 2026-12-26
+
+The questions moved from `find-its-shape` step 6 to [principle-regret-and-wow](../../principle-regret-and-wow/SKILL.md), and this skill now links to it. The reason and the runs are in the [find-its-shape record](../../find-its-shape/references/grounding.md#regret-and-wow-as-a-principle-2026-12-26).
