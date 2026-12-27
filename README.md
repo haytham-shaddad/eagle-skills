@@ -117,11 +117,11 @@ codex plugin add eagle@eagle-skills
 
 Claude Code names each skill with the plugin's prefix, for example `eagle:earn-its-place`.
 
-No host applies `workshop-mode` by default. To apply it on every turn, name it in your global instructions file:
+To use the workflow by default, add this to your global instructions. On Amp, use `workshop-mode` without the plugin prefix.
 
 ```markdown
-Apply the `eagle:workshop-mode` and `eagle:pace-it-safe` skills from session
-start, and their relevant rules on every turn.
+For software delivery, apply `eagle:workshop-mode` before the first step
+and on every turn. Load it again after compaction.
 ```
 
 ## Change a rule

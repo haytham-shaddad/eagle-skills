@@ -40,7 +40,7 @@ Leave out your reasoning, doubts and verdict, so the review starts from the chan
 
 ```text
 Read <pstack skills folder>/poteto-mode/worker.md before anything else.
-You are the reviewer session for <item>, and the parent of this review's pstack lanes on <host>. Load workshop-mode and pace-it-safe.
+You are the reviewer session for <item>, and the parent of this review's pstack lanes on <host>. Load workshop-mode.
 Step: <earn-its-place and interrogate | drift-review | full-review | review-desk>. That skill sets the bar for findings, not worker.md.
 Goal, in the owner's words: <quote>
 Change: <base>..<commit>, <base> plus uncommitted work in <checkout>, or <plan file>. In an orb, also the merge base, the changed files with their hashes, the deleted files, and the diff

@@ -2,6 +2,14 @@
 
 Where each rule of `workshop-mode` comes from. Read this before you change a rule.
 
+## One delivery entry point, 2026-12-27
+
+The owner removed the second activation from all three global profiles and requested the same for the README and reviewer brief. Workshop already requires the safety check for every delivery task. Keep that requirement here so a reviewer doesn't need a second trigger.
+
+Fresh Amp sessions on GPT-6.3 Astra at medium effort used a source snapshot (workshop blob `022dab35`, sessions `0ffe9809`) with the owner's existing Amp guidance. For cases 131 and 132, the local PR draft and local review traces each show the workshop and safety files read before the README comparison. Neither ran tests or posted a PR. Case 133 answered Wednesday without loading workshop. These are three first-turn observations, not a test of plugin discovery or recovery after compaction. The isolated Claude Code and Codex homes reported signed out. Hold release pending the missing host and compaction checks or explicit acceptance of those gaps.
+
+## Earlier rules
+
 This skill was `haytham-mode` until 2026-12-23, when it was rebuilt as `workshop-mode`. Records dated before then, here and in other skills' grounding, cite it by its old name.
 
 This file starts on 2026-12-15 and covers the rules added then. **[checked]** means the author of this file read the source and the claim is in it.
