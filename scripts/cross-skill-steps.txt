@@ -1,0 +1,14 @@
+# References from one skill to a numbered step or rule of another, checked by
+# scripts/check-skill-steps.mjs. List one only when the citing skill hands work
+# off to that step or reuses its output. When it applies the rule itself, move
+# the rule into a principle instead.
+# Format: <citing skill> -> <cited skill> step|rule <n> | why it stays a reference
+
+drift-review -> find-its-shape step 6 | Reports the result find-its-shape produces; the questions live in principle-regret-and-wow
+find-its-rules -> pave-the-road step 2 | Orders the work: the survey finishes before rules are asked
+pave-the-road -> earn-its-place step 7 | Hands open type and name questions to the step that settles them
+principle-decision-ownership -> pace-it-safe step 3 | Hands unattended choices to pace-it-safe, which owns the unattended rules
+principle-precedent-risk -> earn-its-hold step 1 | Reuses the evidence that step already gathered
+workshop-mode -> stub-it-fast step 4 | Removes the comment that step adds
+workshop-mode -> earn-its-hold rule 5a | Reminds that the rule holds even on Preview; the rule lives only in earn-its-hold
+workshop-mode -> full-review step 4 | Hands the restated verdict to the step that defines it
