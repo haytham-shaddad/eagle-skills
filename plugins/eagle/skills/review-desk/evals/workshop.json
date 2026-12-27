@@ -1,0 +1,356 @@
+{
+  "title": "Export review desk",
+  "layout": "review-desk",
+  "domainTerms": ["order", "export", "membership", "page two", "deletion filter", "control row"],
+  "workItems": {
+    "30": "https://dev.azure.com/example/Shop/_workitems/edit/30",
+    "31": "https://dev.azure.com/example/Shop/_workitems/edit/31"
+  },
+  "fileLinks": {
+    "src/Export/ExportJob.cs:27": "https://dev.azure.com/example/Shop/_git/Shop?path=%2Fsrc%2FExport%2FExportJob.cs&version=GCabc1234&line=27",
+    "src/Export/ExportQuery.cs:42": "https://dev.azure.com/example/Shop/_git/Shop?path=%2Fsrc%2FExport%2FExportQuery.cs&version=GCabc1234&line=42",
+    "src/Export/ExportPanel.razor.pcss:12": "https://dev.azure.com/example/Shop/_git/Shop?path=%2Fsrc%2FExport%2FExportPanel.razor.pcss&version=GCabc1234&line=12",
+    "tests/Export/ExportQueryTests.cs:18": "https://dev.azure.com/example/Shop/_git/Shop?path=%2Ftests%2FExport%2FExportQueryTests.cs&version=GCabc1234&line=18",
+    "tests/Export/Fixtures/deleted-row.json:1": "https://dev.azure.com/example/Shop/_git/Shop?path=%2Ftests%2FExport%2FFixtures%2Fdeleted-row.json&version=GC9d8c7b6&line=1"
+  },
+  "scope": "Hypothetical replay. PR 412 targets main from base 9d8c7b6 to head abc1234, iteration 2. Feature 30 and Item 31 at revision 4. full-review has not run at abc1234.",
+  "sections": [
+    {
+      "title": "Overview",
+      "views": [
+        {
+          "id": "overview",
+          "context": "Feature #30 · Tenant exports / Item #31 · Export membership · r4",
+          "follow": [{ "view": "feature-30", "label": "The reconciliation promise" }, { "view": "req-31", "label": "Which orders belong" }],
+          "title": "Deleted orders",
+          "notVerified": ["The export that spans a deletion has no matching run."],
+          "kind": "table",
+          "summary": "The customer reconciles the nightly export against the orders on file at 02:00. Support deletes order 7 at 02:01. A file that always contains the latest data can give the customer the wrong total.",
+          "columns": ["Aspect", "Content"],
+          "rows": [
+            ["Scenario", "A tenant admin starts the nightly order export at 02:00. Order 7 is on page two. At 02:01, while the export is still on page one, support deletes order 7."],
+            ["Before", "Hypothetical: at 9d8c7b6 each page request applied the deletion filter again, so order 7 could disappear midway and the file matched no single point in time."],
+            ["Intended outcome", "The export should fix its order list when it starts. The 02:00 file should keep order 7. An export started after 02:01 should omit it. Only the second case has a matching run."],
+            ["Success criteria", "Item 31 R1-E1: an export after the deletion omits order 7 and keeps order 8. Item 31 R1-E2: an export that starts before the deletion contains orders 7 and 8."],
+            ["Scope", "Feature 30, Item 31, 2 examples, 5 changed paths with 1 removal, iteration 2 at abc1234."],
+            ["Evidence", "1 of 2 examples Verified. R1-E2 and the removed fixture are Unverified. full-review has not run, so no merge verdict exists. Open evidence alone shows no failure."]
+          ],
+          "facets": { "Requirement": "Item 31" }
+        },
+        {
+          "id": "overview-map",
+          "title": "Export flow",
+          "kind": "structure",
+          "summary": "The export has two jobs. Exclude orders deleted before the start and retain orders deleted while it runs. The export job chooses the pages. The query chooses the rows. The existing test exercises only the first timing.",
+          "groups": [
+            { "id": "req", "label": "Requirements" },
+            { "id": "code", "label": "Export code" },
+            { "id": "tests", "label": "Tests" }
+          ],
+          "nodes": [
+            { "id": "feature", "n": 1, "label": "Feature 30 Tenant exports", "job": "A file that matches one point in time", "group": "req", "source": "Feature 30" },
+            { "id": "item", "n": 2, "label": "Item 31 Omit deleted orders", "job": "Rule R1 with examples R1-E1 and R1-E2", "group": "req", "source": "Item 31" },
+            { "id": "job", "n": 3, "label": "ExportJob", "job": "Starts the export and requests pages", "state": "changed", "group": "code", "source": "src/Export/ExportJob.cs:27" },
+            { "id": "query", "n": 4, "label": "ExportQuery", "job": "Applies the deletion filter", "state": "changed", "group": "code", "source": "src/Export/ExportQuery.cs:42" },
+            { "id": "panel", "n": 5, "label": "Export panel style", "job": "Styles the omitted-rows notice", "state": "changed", "group": "code", "source": "src/Export/ExportPanel.razor.pcss:12" },
+            { "id": "tests", "n": 6, "label": "ExportQueryTests", "job": "Seeds orders inline", "state": "changed", "group": "tests", "source": "tests/Export/ExportQueryTests.cs:18" },
+            { "id": "fixture", "n": 7, "label": "deleted-row.json", "job": "Former seed data", "state": "removed", "group": "tests", "source": "tests/Export/Fixtures/deleted-row.json:1" }
+          ],
+          "links": [
+            { "from": "feature", "to": "item", "label": "refines", "source": "Item 31" },
+            { "from": "item", "to": "job", "label": "R1-E2 membership at start", "source": "Item 31" },
+            { "from": "item", "to": "query", "label": "R1-E1 omit deleted rows", "source": "Item 31" },
+            { "from": "item", "to": "panel", "label": "omitted-rows notice", "stated": false },
+            { "from": "job", "to": "query", "label": "page requests", "source": "src/Export/ExportJob.cs:27" },
+            { "from": "tests", "to": "query", "label": "R1-E1 run", "source": "tests/Export/ExportQueryTests.cs:18" },
+            { "from": "fixture", "to": "tests", "label": "replaced by inline seed", "source": "tests/Export/ExportQueryTests.cs:18" }
+          ],
+          "facets": { "Requirement": "Item 31" }
+        }
+      ]
+    },
+    {
+      "title": "The customer’s agreement",
+      "views": [
+        {
+          "id": "feature-30",
+          "title": "Tenant reconciliation",
+          "context": "Feature #30 · Tenant exports · r4",
+          "summary": "The tenant compares the nightly file with the orders in its books at 02:00. An export can take an hour. It has to describe a single point in time.",
+          "follow": [{ "view": "req-31", "label": "Order membership" }, { "view": "overview-map", "label": "See the components" }],
+          "kind": "table",
+          "keepTogether": true,
+          "columns": ["Step", "Content"],
+          "rows": [
+            ["Item question", "Which moment should a tenant be able to reconcile against?"],
+            ["Hint 1", "A file ordered at 02:00 can finish after support changes the order list."],
+            ["My assessment", "I take the start as the reference point because the two acceptance examples separate orders deleted before and after that instant."],
+            ["Review question", "Could every row be correct when read and the file as a whole still be wrong?"],
+            ["Hint 1", "Read the first page at 02:00. Delete order 7 before reading page two. Compare the resulting membership with the list at 02:00."],
+            ["My assessment", "I would compare the whole file with the starting list. Separate queries can each see valid data and disagree about which orders belong in this export."],
+            ["Another reading", "A customer who wants the latest list might prefer a new export after the deletion. That is the second file in the example."]
+          ]
+        },
+        {
+          "id": "req-31",
+          "context": "Feature #30 / Item #31 · Export membership · r4",
+          "follow": [
+            { "view": "feature-30", "label": "Tenant reconciliation" },
+            { "view": "walk-31-flow", "label": "Follow order 7" },
+            { "view": "record", "row": 1, "label": "Check the in-flight example" }
+          ],
+          "title": "Export membership",
+          "notVerified": ["The product owner has not settled the notice or failure behavior."],
+          "kind": "table",
+          "summary": "The customer needs a file containing the orders that existed when the export began. Starting a second export after the deletion should produce a different file.",
+          "columns": ["Step", "Content"],
+          "keepTogether": true,
+          "rows": [
+            ["Item question", "When does a deletion change the contents of a particular export?"],
+            ["Hint 1", "The two exports start on opposite sides of the same deletion."],
+            ["My assessment", "I expect order 7 in the first file only. The tenant can use the start time to explain the difference."],
+            ["Review question", "Can a query that correctly filters deleted orders still produce the wrong file?"],
+            ["Hint 1", "Start a second export just after the deletion. Should the two files contain the same orders?"],
+            ["Hint 2", "Which instant does the tenant rely on when reconciling the file against the order list?"],
+            ["Hint 3", "The style change at src/Export/ExportPanel.razor.pcss:12 adds a notice that no example names."],
+            ["My assessment", "I would keep both timings. A query that drops deleted orders on every page can pass the second export and silently lose an order from the first. I would also ask whether tenants should see the new notice. Neither example mentions it."],
+            ["Need", "Tenants reconcile exports against their own records. A file that matches no point in time breaks that reconciliation."],
+            ["Overlap", "No other item under Feature 30 covers export membership."],
+            ["Omissions", "No example for the omitted-rows notice. No example for an export that fails after the deletion."],
+            ["Complexity", "One way to preserve membership is to capture order IDs at the start. A per-page filter is simpler but cannot meet R1-E2."],
+            ["Depth", "Deep. User-visible data, two timings, one example without evidence."],
+            ["Examples", "Item 31 R1-E1, Item 31 R1-E2."]
+          ],
+          "facets": { "Requirement": "Item 31", "Depth": "Deep" }
+        }
+      ]
+    },
+    {
+      "title": "Order exports",
+      "views": [
+        {
+          "id": "walk-31-flow",
+          "follow": [{ "view": "req-31", "label": "Back to the requirement" }, { "view": "check-in-flight", "label": "Check page two" }],
+          "title": "Page boundaries",
+          "kind": "sequence",
+          "summary": "Put order 7 on page two. The export job reads page one, support deletes the order, and the query reads page two. That last query decides whether this file can still represent 02:00.",
+          "actors": [
+            { "id": "admin", "label": "Tenant admin" },
+            { "id": "job", "label": "ExportJob" },
+            { "id": "query", "label": "ExportQuery" },
+            { "id": "store", "label": "Order store" },
+            { "id": "support", "label": "Support" }
+          ],
+          "steps": [
+            { "n": 1, "from": "admin", "to": "job", "label": "starts the export at 02:00", "source": "src/Export/ExportJob.cs:27" },
+            { "n": 2, "from": "job", "to": "query", "label": "requests page one", "source": "src/Export/ExportJob.cs:27" },
+            { "n": 3, "from": "query", "to": "store", "label": "reads orders through the deletion filter", "source": "src/Export/ExportQuery.cs:42" },
+            { "n": 4, "from": "support", "to": "store", "label": "deletes order 7 at 02:01", "source": "Item 31" },
+            { "n": 5, "from": "job", "to": "query", "label": "requests page two", "source": "src/Export/ExportJob.cs:27" },
+            { "n": 6, "from": "query", "to": "store", "label": "should read page two using the orders present at 02:00", "stated": false }
+          ],
+          "facets": { "Requirement": "Item 31", "Depth": "Deep" }
+        },
+        {
+          "id": "check-in-flight",
+          "title": "Deletion during export",
+          "kind": "table",
+          "summary": "The first export must include order 7 because it existed at 02:00. A query that checks for deletion each time it reads a page can quietly drop the order.",
+          "columns": ["Step", "Content"],
+          "keepTogether": true,
+          "rows": [
+            ["Question", "If both files omit order 7, which observation would explain where the first export went wrong?"],
+            ["Hint 1", "Mark the instant the first export starts. Order 7 still exists then."],
+            ["Hint 2", "Order 7 is on page two. On page one it would already be in the file before the deletion."],
+            ["Hint 3", "The deletion filter at src/Export/ExportQuery.cs:42 decides when membership is read."],
+            ["Hint 4", "Order 8 stays on page two as a control. Without it, a missing page looks the same as a missing row."],
+            ["My assessment", "I'd expect order 7 in the first file because R1-E2 fixes membership at the start. The passing run starts too late to settle that question. I'd keep R1-E2 open until a run spans the deletion and shows both orders on page two."],
+            ["Claim", "Item 31 R1-E2: an export that starts before order 7 is deleted still contains order 7."],
+            ["Risk", "If the filter at src/Export/ExportQuery.cs:42 runs once per page, a long export would drop order 7 midway, and the tenant would see a file that matches neither point in time."],
+            ["Evidence", "None. No test or run at abc1234 covers an export in progress during a deletion."],
+            ["Challenge", "Use a stable order with orders 7 and 8 on page two. Confirm both appear in an unchanged export. Pause a second export after page one, delete order 7, then resume. Check both orders in the file."],
+            ["If it holds", "Both rows remain. This verifies R1-E2 for the tested case. The result alone cannot establish how the export preserves rows."],
+            ["If it breaks", "Only order 8 remains. R1-E2 fails. Inspect when the query applies the deletion filter. If the control is missing, investigate the setup first."],
+            ["Observed", "Not run."]
+          ],
+          "notVerified": ["R1-E2 has no run at abc1234."],
+          "facets": { "Requirement": "Item 31", "Depth": "Deep" }
+        },
+        {
+          "id": "check-omit",
+          "title": "Deletion before export",
+          "kind": "table",
+          "summary": "Start a fresh export after 02:01. This time order 7 must be absent. Order 8 belongs in both files and gives us a way to tell whether the second page was written at all.",
+          "columns": ["Step", "Content"],
+          "keepTogether": true,
+          "rows": [
+            ["Question", "Order 7 is gone from the new export. What rules out a completely empty file?"],
+            ["Hint 1", "An order that should survive the deletion tells an empty file apart from a filtered one."],
+            ["My assessment", "I'd mark R1-E1 Verified. The run shows order 7 before deletion and only order 8 afterward. That surviving row rules out an empty export for this case."],
+            ["Claim", "Item 31 R1-E1: an export after order 7 is deleted omits order 7."],
+            ["Risk", "A query that returns no rows also omits order 7, so absence alone proves nothing."],
+            ["Evidence", "Recorded run at abc1234 on SQL Server 2022. Item 31 uses the filter at src/Export/ExportQuery.cs:42."],
+            ["Challenge", "Seed orders 7 and 8, export, delete 7, export again. Observe 7 and 8 in the first file and only 8 in the second. Control: order 8."],
+            ["If it holds", "Order 7 is absent and order 8 present after deletion. R1-E1 is Verified."],
+            ["If it breaks", "Order 7 remains after deletion. R1-E1 fails. If order 8 also disappears, investigate the missing control before crediting the filter."],
+            ["Observed", "Run at abc1234 on SQL Server 2022: order 7 before deletion, only order 8 after."]
+          ],
+          "facets": { "Requirement": "Item 31", "Depth": "Brief" }
+        },
+        {
+          "id": "walk-31-design",
+          "title": "Order ID snapshot",
+          "kind": "table",
+          "summary": "One way to preserve membership is to capture the order IDs at the start. That costs memory for the lifetime of the export. The second timing is the reason to consider paying for it.",
+          "columns": ["Step", "Content"],
+          "keepTogether": true,
+          "rows": [
+            ["Question", "Would capturing order IDs at the start justify the extra memory?"],
+            ["Hint 1", "A per-page filter needs no state between page requests."],
+            ["Hint 2", "A captured list grows with the export and lives as long as the run."],
+            ["My assessment", "I'd accept the captured list while R1-E2 stands, because the per-page filter cannot meet it. The cost is one extra read and memory for the run. I'd revisit the design if the product owner removes R1-E2 or a tenant's export exceeds the memory budget."],
+            ["Previous design", "Hypothetical: at 9d8c7b6 each page request applied the deletion filter again."],
+            ["Simpler alternative", "Keep the per-page filter and state that long exports can drop deleted rows. It meets R1-E1 and fails R1-E2."],
+            ["Tradeoff", "The captured list costs one extra read per export and holds order IDs until the run ends."],
+            ["Justified", "Yes while R1-E2 stands. No evidence yet shows the list stays within memory for the largest tenant."]
+          ],
+          "notVerified": ["Whether this implementation captures order IDs and how much memory the largest tenant would need."],
+          "facets": { "Requirement": "Item 31", "Depth": "Deep" }
+        }
+      ]
+    },
+    {
+      "title": "Tests",
+      "views": [
+        {
+          "id": "tests-fit",
+          "title": "Test coverage",
+          "notVerified": ["No matching run for deletion during export or for the notice."],
+          "kind": "table",
+          "summary": "One test checks what happens when the deletion precedes the export. Moving the deletion between pages would test a different promise.",
+          "columns": ["Test", "Covers", "Judgment", "Real use"],
+          "stateColumn": 2,
+          "rows": [
+            ["tests/Export/ExportQueryTests.cs:18, deletion before export", "Item 31 R1-E1", "Keep", "Matches a nightly export after a daytime deletion."],
+            ["None", "Item 31 R1-E2", "Missing", "Long exports overlap support deletions. No test pauses between pages."],
+            ["None", "Omitted-rows notice at src/Export/ExportPanel.razor.pcss:12", "Missing", "Admins read the notice. No example states when it appears."]
+          ],
+          "facets": { "Requirement": "Item 31" }
+        },
+        {
+          "id": "check-fixture",
+          "title": "Fixture discovery",
+          "kind": "table",
+          "summary": "The export test now creates its orders inline. Before removing the old fixture we need to know whether a test runner discovered it by filename pattern.",
+          "columns": ["Step", "Content"],
+          "keepTogether": true,
+          "rows": [
+            ["Question", "The fixture name has no matches. How could removing it still make the suite pass for the wrong reason?"],
+            ["Hint 1", "The runner may discover files in the fixture directory by pattern."],
+            ["Hint 2", "The inputs behind the test names can differ with and without the file."],
+            ["Hint 3", "A trace that misses a known fixture read proves nothing when it is silent."],
+            ["My assessment", "I'd leave the removal Unverified. Inline data explains one test, but a pattern could still discover other cases. I'd accept the removal if a working trace and matching inputs show the suite exercises the same cases without the file."],
+            ["Claim", "Removed tests/Export/Fixtures/deleted-row.json:1 has no remaining reader."],
+            ["Risk", "A test that loads fixtures by pattern would now pass on an empty set or fail at run time."],
+            ["Evidence", "At abc1234 no file names tests/Export/Fixtures/deleted-row.json:1, and tests/Export/ExportQueryTests.cs:18 now seeds its rows inline. A search misses loading by pattern."],
+            ["Challenge", "Compare the export test cases and loaded inputs with and without the fixture at abc1234. Trace file reads during discovery and execution. Confirm the trace captures reads of a known fixture."],
+            ["If it holds", "No read of the removed fixture, identical inputs and passing cases with a working trace verify the removal for this suite."],
+            ["If it breaks", "A test loads the fixture or depends on its presence for discovery. The claim fails. A count change alone warrants investigation."],
+            ["Observed", "Not run."]
+          ],
+          "notVerified": ["The fixture check has not run at abc1234."],
+          "facets": { "Requirement": "Item 31", "Depth": "Standard" }
+        }
+      ]
+    },
+    {
+      "title": "Release",
+      "views": [
+        {
+          "id": "release",
+          "title": "Release readiness",
+          "kind": "table",
+          "summary": "A reproducible export during deletion is the first release check. A deployment also needs a way to detect and replace inconsistent files.",
+          "columns": ["Stage", "Owner", "Deployment", "Failure", "Monitoring", "Recovery", "Rollback"],
+          "rows": [
+            ["Merge", "Reviewer and author", "Code only. The diff holds no schema change.", "R1-E2 is untested, so a long export may drop rows.", "Compare the file with the orders present when the test started.", "Preserve the failing file and repeat the controlled test.", "Revert the PR. No data migration needs reversing."],
+            ["Preview", "Release operator", "Enable for one tenant with long exports.", "The file's row count differs from the captured list.", "Compare exported rows with the captured count for each run and alert on a mismatch.", "Quarantine the file. Recover from the original order list if available. A new export reflects a different time.", "Redeploy the previous build. Exports in flight restart."],
+            ["General availability", "Release owner", "All tenants.", "Captured lists grow too large on the biggest exports.", "Track export duration, captured list size and mismatch alerts.", "Notify affected tenants. Recover from the saved list if available, or agree a new export time.", "Redeploy the previous build. Files already delivered stay as delivered."]
+          ],
+          "notVerified": ["No Preview or general availability rollout has run. Each entry is a proposed check."]
+        }
+      ]
+    },
+    {
+      "title": "Recommendation",
+      "views": [
+        {
+          "id": "recommendation",
+          "title": "Merge recommendation",
+          "notVerified": ["The mid-export run and fixture check are outstanding."],
+          "kind": "table",
+          "summary": "I would hold the merge until the first export includes order 7 and the second omits it. A passing result for the second file alone cannot establish what happened in the first.",
+          "columns": ["Category", "Item", "Evidence", "What changes it"],
+          "stateColumn": 0,
+          "rows": [
+            ["Blocker", "Item 31 R1-E2: run the in-flight export challenge at abc1234.", "No matching run at abc1234. The R1-E1 run starts after the deletion and cannot cover it.", "A run that shows orders 7 and 8 in the first file lifts it. Only order 8 makes it a failure that needs a fix."],
+            ["Suggestion", "Run the export tests without tests/Export/Fixtures/deleted-row.json:1 and compare inputs.", "A search finds no reader. Loading by pattern is not ruled out.", "Close this only if a working trace shows no read of the removed file and the same cases pass with identical inputs."],
+            ["Follow-up", "Add the row-count mismatch alert before Preview.", "The diff adds no export monitoring.", "An existing export metric that already compares counts."],
+            ["Product call", "Does Item 31 need an example for the omitted-rows notice?", "src/Export/ExportPanel.razor.pcss:12 changes, and no example names the notice.", "The product owner adds an example or moves the notice out of scope on the Item 31 thread."]
+          ],
+          "leavesOut": ["Approval. The reviewer votes on the PR in the tracker.", "A merge verdict, because full-review has not run."]
+        },
+        {
+          "id": "next",
+          "title": "Next check",
+          "kind": "list",
+          "summary": "Run the export twice with the same orders. Move just the deletion across the start time and compare both files with the customer’s records.",
+          "ordered": true,
+          "items": [
+            "Run the Item 31 R1-E2 challenge at abc1234 and record the result in its row of the record. Source: Item 31 acceptance examples.",
+            "Run the export tests at abc1234 and record the result in the fixture row.",
+            "Comments, decisions and the vote stay on PR 412 and Item 31 in the tracker. This desk grants no approval."
+          ],
+          "notVerified": ["The export during deletion and the fixture removal still need checks."]
+        }
+      ]
+    },
+    {
+      "title": "Record",
+      "views": [
+        {
+          "id": "record",
+          "title": "Evidence by example",
+          "kind": "table",
+          "summary": "The evidence distinguishes the two timings. The deleted fixture has its own row because a missing test case could make either result unreliable.",
+          "columns": ["Claim", "Group", "Depth", "Implementation", "Evidence", "Expected", "Observed", "Status"],
+          "stateColumn": 7,
+          "rows": [
+            ["Item 31 R1-E1: the export omits a deleted row", "Deletion filter", "Brief", "src/Export/ExportQuery.cs:42", "Recorded run at abc1234, SQL Server 2022", "Order 7 absent, order 8 present", "Order 7 absent, order 8 present", "Verified"],
+            ["Item 31 R1-E2: an export that starts before the deletion still contains the row", "Deletion filter", "Deep", "src/Export/ExportQuery.cs:42", "No run at abc1234. Environment unknown.", "Orders 7 and 8 present", "Not run", "Unverified"],
+            ["Removed tests/Export/Fixtures/deleted-row.json:1 has no reader", "Test data", "Standard", "tests/Export/ExportQueryTests.cs:18", "Diff and search at abc1234", "No remaining reader", "No reference found. Test run not observed.", "Unverified"]
+          ],
+          "leavesOut": ["The full-review ledger, because full-review has not run.", "Deployment readiness, covered by Release."],
+          "notVerified": ["Item 31 R1-E2 has no evidence. The passing run for R1-E1 does not clear it.", "That the export tests pass at abc1234 without the fixture."],
+          "facets": { "Requirement": "Item 31" }
+        },
+        {
+          "id": "files",
+          "title": "Changed files",
+          "kind": "table",
+          "summary": "The query, job and tests account for the export behavior. The changed notice still needs a product decision.",
+          "columns": ["Path", "Change", "Role", "Covered in"],
+          "stateColumn": 1,
+          "rows": [
+            ["src/Export/ExportJob.cs:27", "Modified", "Starts the export and requests pages", "Order exports"],
+            ["src/Export/ExportQuery.cs:42", "Modified", "Applies the deletion filter", "Order exports"],
+            ["src/Export/ExportPanel.razor.pcss:12", "Modified", "Styles the omitted-rows notice", "Requirements, omission"],
+            ["tests/Export/ExportQueryTests.cs:18", "Modified", "Seeds orders inline", "Tests"],
+            ["tests/Export/Fixtures/deleted-row.json:1", "Deleted", "Former seed data, linked at base 9d8c7b6", "Tests"]
+          ],
+          "notVerified": ["Each path's role comes from the diff at abc1234. No path was run beyond the R1-E1 test."]
+        }
+      ]
+    }
+  ]
+}
