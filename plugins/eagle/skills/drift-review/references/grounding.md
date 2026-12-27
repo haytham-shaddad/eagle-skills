@@ -1,5 +1,13 @@
 # Grounding
 
+## Independent structural checks, 2026-12-27
+
+The owner asked for separate calls when requesting independent structural checks, without extra work on ordinary reviews. A bundled reviewer can cover a missing provider's checks. A dedicated reviewer cannot cover a different assignment.
+
+On native Amp, case 48 ran once with Opus 5.6 on structure and GPT-6.3 Astra on quality, both at medium effort. Each read the same disposable refactor of `instructionFiles`: base `d3a2fb9b`, staged blob `d0f8e4d1`, working blob `fcf9dffb` and untracked scope `b1ba0fcd`. Both returned clean results, triaged once. For case 50 on static rules `c10da173` and drift `fbd2e2e5`, the quality check needed an absent policy file. Three calls saw those same inputs. Opus completed once. Astra failed twice reading the file. The reviewer retained structure and held the simulated commit with quality uncovered. No credentials were changed. The signed-out preflight case was a reader exercise only.
+
+A blind GPT-6.3 Astra reader at medium effort matched 14 of 16 drift cases. It omitted scope in 23 and receipts and triage in 48. Its answers also exposed weak expectations around default selection and retries. After restoring opt-in structural checks and limiting post-launch retries, a fresh reader matched 17, 19, 21, 23, 28, 38 and 48–51. The earlier matches for 22, 25, 27, 29, 52 and 53 were not rerun.
+
 ## Review loop, 2026-12-17
 
 The owner wanted frequent checks against feature intent, earlier skill findings, and decisions. Reuse overlooked capabilities. Suggest a search only for the uncovered need. Keep local work visible, give no merge verdict, and spend agent tokens and reviewer attention on decisions that can change the next step. The checkpoint and final review share the static checks.

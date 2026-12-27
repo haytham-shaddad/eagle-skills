@@ -8,13 +8,25 @@ Compare the change with earlier discoveries, including use cases, terms, capabil
 
 ## Preflight and dispatch
 
-For an explicitly local checkpoint the parent performs the selected checks directly. For independent reviews, follow these steps.
+For an explicitly local checkpoint the parent performs the checks directly. If the owner also requires independent calls, resolve that conflict before starting. For independent reviews:
 
 1. Read pstack's `poteto-mode/references/provider-dispatch.md`. Honor explicit selections and exclusions. For static checks use explicitly named reviewers, even two from one provider. Otherwise take the first descriptor per configured Claude or Codex app in `interrogate reviewers`, using host aliases and panel defaults. Preserve model and effort. Flag an empty selection without substituting the parent.
-2. Before launching anything, announce all selected calls, including any separate passes the caller specifies. Check routes, permissions, access to the same inputs, and required worktrees together. When a provider can't run, such as after an expired login, retry it once, continue with the other providers, and name the gap and its remedy in the report. When that leaves a selected pass with no provider, or when reviewers can't get the same inputs or a required worktree, hold the review and any work that depends on it, name affected calls and remedies, and ask whether to proceed without them. Continue other approved work. Never substitute providers or weaken isolation.
-3. Start the selected passes in parallel. For static checks the parent sends one read-only call per selected reviewer with the same brief and checks. Include applicable skill text for external reviewers. Store separate reports and receipts for all passes in scratch space outside every worktree. After every pass finishes, move them to the repository's folder for review artifacts, if it names one. Static reviewers must not edit, post, vote, or delegate.
+2. [Plan the calls](#plan-the-calls-before-preflight) and announce them before launching anything. Check routes, permissions, access to the same inputs and required worktrees together. If reviewers can't get the same inputs or a required worktree, hold the review and dependent work. Name affected calls and remedies and ask whether to proceed without them.
+3. Start the planned calls in parallel. Send each reviewer the same inputs and only its assigned checks. Include applicable skill text for external reviewers. Store separate reports and receipts for all passes in scratch space outside every worktree. After every pass finishes, move them to the repository's folder for review artifacts, if it names one. Static reviewers must not edit, post, vote, or delegate.
 
-Count only results that cover the reviewed inputs. Preserve completed assessments if another call fails. Name completed providers, exclusions, missing sections, and dropouts beside the recommendation.
+At preflight, retry an unavailable provider once. After launch, retry only a failed dedicated static call once. Keep the same reviewer on a permitted route. Never substitute providers or weaken isolation.
+
+Count only results that cover the reviewed inputs. Preserve completed assessments. Continue with the remaining providers if every selected pass still has coverage. Otherwise report Incomplete, hold the review and dependent work including commits, and ask before dropping or reassigning a pass. Continue other approved work. Name completed providers, exclusions, missing sections, dropouts and remedies beside the recommendation.
+
+## Plan the calls before preflight
+
+Default to one read-only call per selected reviewer covering all selected static checks. A structural review selects Structural review and Code quality unless the owner narrows the request. Two sections in a report are not independent calls.
+
+Split the pair when the owner asks for independent structural lanes. A standing preference for this split applies only to structural-only requests. For a wider review, require an explicit split in that request. Keep a single named check on its own.
+
+- Remove the pair from each bundle. Skip empty bundles. Leave adversarial passes unchanged.
+- Start two fresh read-only calls total for the pair, one per check in table order. Honor named assignments first, then use the remaining reviewers in configured order. With one reviewer, use it twice. Only run both checks separately per reviewer when explicitly requested. Ask before dispatch if the requested count and assignments conflict.
+- Treat each dedicated call as a separate required pass. Verify matching input hashes across calls, including relevant uncommitted files.
 
 ## Checks
 

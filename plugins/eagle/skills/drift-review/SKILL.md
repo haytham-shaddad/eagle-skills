@@ -21,7 +21,7 @@ On a repeat, start with the delta, affected callers and open findings. Widen whe
 
 ## 2. Review the slice
 
-By default, run [shared static reviews](references/static-reviews.md) in parallel across configured providers. Keep explicit reviewer choices until they are changed or expire, even after a failed call. Trace one relevant example. Before copying a pattern, check its shape and conventions. Include both structural assessments when requested. Skip adversarial and merge checks.
+Plan and run [shared static reviews](references/static-reviews.md) across configured providers. Include structural assessments only when requested. Keep explicit reviewer choices until they are changed or expire, even after a failed call. Trace one relevant example. Before copying a pattern, check its shape and conventions. Skip adversarial and merge checks.
 
 Flag deferred work only if the current change already violates a requirement or prevents that work. Recheck missing or stale coverage, or exclude it explicitly.
 
@@ -31,7 +31,7 @@ When a [Design Desk](../design-desk/SKILL.md) review exists, validate its snapsh
 
 Triage once with `earn-its-hold`. Merge duplicates and keep their sources. Omit merge-only steps and verdicts. Lead with the first outcome that applies.
 
-- **Incomplete.** No selected reviewer covered the slice. Name the gap. The parent counts only for explicitly local review.
+- **Incomplete.** No selected reviewer covered the slice or a required independent check lacks coverage. Name the gap. The parent counts only for explicitly local review.
 - **Correct before continuing.** The next step repeats a defect, relies on a false assumption or raises the cost of a demonstrated problem. Cite the consequence. Return changed premises to `pave-the-road`. For local defects, recommend a focused fix and a recheck.
 - **Check first.** Name the smallest check that could change the decision.
 - **Continue.** Give coverage, example, evidence and next step in one sentence.

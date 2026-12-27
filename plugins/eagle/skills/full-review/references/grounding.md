@@ -2,6 +2,12 @@
 
 Where each rule of `full-review` comes from. Read this before you change a rule.
 
+## Explicit structural splits, 2026-12-27
+
+The owner kept the bundled default and asked for independent structural calls on request. With two providers an ordinary full review still uses four calls. An explicit split in a full review uses six. The extra calls replace the pair inside the bundles. A completed adversary cannot supply a missing static assessment.
+
+On cases 11–16 and 22–25 a blind GPT-6.3 Astra reader at medium effort matched six and omitted reporting details in 11, 13, 16 and 22. With the revised shared rules (`c10da173`) and no answer length cap, a fresh reader matched 11, 16, 22, 23 and 25. In 13 it still omitted zero reproduced failures and conditioned the verdict on an unspecified alternative. The call counts matched. These were decisions, not live full panels. The [drift review record](../../drift-review/references/grounding.md#independent-structural-checks-2026-12-27) covers the live split and failed retry.
+
 ## Separate static and adversarial reviews on 2026-12-16
 
 The owner asked each app to run all selected reviews, then specified that interrogate should run unchanged. Eagle uses provider-dispatch.md for one read-only call per app covering all selected static reviews. Interrogate owns the separate adversarial calls. Either pass can finish when the other fails. The historical evidence below predates this split.
