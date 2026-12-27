@@ -2,6 +2,12 @@
 
 Where each rule of `workshop-mode` comes from. Read this before you change a rule.
 
+## Amp lane selection, 2026-12-27
+
+The owner's routing plan distinguishes a persistent reviewer from fresh probes and delegated writers. An explicit route takes precedence over retrying elsewhere. The earlier table allowed only subagents even when only a thread could run the model.
+
+A fresh GPT-6.3 Astra reader at medium effort saw requests and facts only for 24, 53, 59–62, 67, 74, 80, 96–97 and 134–138. Fourteen matched. The reader omitted routes in 53 and model and worktree details in 59. After clarifying route precedence, a fresh reader with the review references matched 59 and 134–139 on workshop `21ab2f50` and sessions `f88b276d`. Case 53 still called review workers fresh lanes without specifying subagents. These were routing decisions on paper. They don't verify a thread-only model, an isolated profile or a transfer between orbs.
+
 ## One delivery entry point, 2026-12-27
 
 The owner removed the second activation from all three global profiles and requested the same for the README and reviewer brief. Workshop already requires the safety check for every delivery task. Keep that requirement here so a reviewer doesn't need a second trigger.

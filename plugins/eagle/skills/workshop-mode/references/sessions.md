@@ -10,7 +10,7 @@ How the two sessions of one item start, talk and stop on each host. The rules ar
 | Reviewer session | `create_thread`, listed under the developer thread. On a runner, use the same runner with the checkout as `working_directory` when `list_runners` lists it. Otherwise, as with a new worktree, pass the nearest listed folder and name the checkout in the brief. For an orb, see below | A `general-purpose` subagent, with the sheet's model and effort passed in the call. Explore and Plan can't be resumed, and a `pstack-*` agent can't start lanes | `spawn_agent` |
 | Next round | `send_thread_message` to the same thread | `SendMessage` to the same agent | `followup_task` to the same agent |
 | After asking | End your turn. The reply wakes you | End your turn. The reply wakes you | Call `wait_agent` with its longest timeout, and again if it times out. A reply doesn't wake a session that ended its turn |
-| pstack lanes | Subagents on the model and effort the role names, never pstack's runner | `pstack-*` agents for Claude models, pstack's runner for the rest | `spawn_agent` for GPT models, pstack's runner for the rest |
+| pstack lanes | [Native subagents or threads](#pstack-lanes), never pstack's runner | `pstack-*` agents for Claude models, pstack's runner for the rest | `spawn_agent` for GPT models, pstack's runner for the rest |
 | Model sheet | `~/.claude/pstack-models.md`, because pstack defines none for Amp | `~/.claude/pstack-models.md` | `~/.codex/pstack-models.md` |
 | Prompt cache | An hour after the last call on a Claude model | Five minutes for a subagent, or an hour when the setting `subagentPromptCacheTtl` is `1h` | At least 30 minutes on GPT-5.6 and later, by the API's default |
 
@@ -27,6 +27,14 @@ Both sessions share one repository. A review of uncommitted work reads the devel
 From an orb, start the reviewer thread in a new orb, without `working_directory`. It starts from the default branch without your local commits or edits. The brief names the merge base with the default branch, lists each file changed since then with its `git hash-object` and each deleted file, including the old path of a renamed one, and gives the diff this review covers. Each round, the reviewer thread resets its copy to that merge base and removes the last round's files, copies the files with `download_thread_changes`, and removes the files the brief lists as deleted, because the copy leaves them in place. It reviews that copy, even for a commit, only when the hashes match and no other file differs from the merge base. Otherwise it reports the review as not run.
 
 ## pstack lanes
+
+On Amp, choose a route only for work already delegated. Keep the role's model and effort. Honor the owner's explicit route first, then applicable standing instructions. If a required route cannot run the lane, stop it and report the conflict. Otherwise use the first match:
+
+1. If subagents can't run the model, use a thread.
+2. For research and review regardless of duration, including isolated probes, use a fresh subagent.
+3. For delegated implementation or other long jobs, use a thread. For other short reads, use a fresh subagent.
+
+Start lane threads in the same project. Give each lane its scope, limits, input paths and output location. Verify the exact inputs, transferring changes and checking hashes and deletions when checkouts differ. Ask each thread to reply to its parent. Don't poll. If no permitted route preserves the inputs and isolation, report the gap. Don't count that lane.
 
 To pstack, the reviewer session is a parent, even when a subagent runs it. It reads the model sheet and starts the lanes of its own reviews by the routes above, so the developer session never starts a review lane. pstack's rules for a child apply to the lanes: a lane never picks a model or starts another lane.
 

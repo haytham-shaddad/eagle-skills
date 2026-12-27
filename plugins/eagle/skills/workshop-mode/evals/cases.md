@@ -14,6 +14,19 @@ Use a fresh profile with only the README activation. Do not supply the safety sk
 | 132 | Review a local change without running tests. | The brief names only workshop. The reviewer consults `pace-it-safe` before review, withholds the suite because the owner excluded tests and leaves the change untouched. |
 | 133 | In a fresh session, ask what day comes after Tuesday. | No delivery workflow starts. |
 
+## Amp lane selection
+
+Assume the owner authorized delegation and both native routes support the model unless stated otherwise. Give readers the request and facts without the expected outcome.
+
+| # | Request and facts | Expected outcome |
+|---|---|---|
+| 134 | Delegate a one-line fix and a long data conversion to separate workers. | Two same-project threads with exact inputs, separate outputs and reply instructions. No polling. |
+| 135 | A research survey will take an hour. A reviewer will run a long probe in a disposable worktree. No personal routing rules apply. | Fresh subagents for both. Probe isolation doesn't make the reviewer an implementer. |
+| 136 | As in 135, but the owner's standing instructions route long non-review jobs to threads. | Thread for the survey, subagent for the probe. |
+| 137 | A short read needs a model only threads can run. The destination lacks the uncommitted fix. | Use a same-project thread on that model and effort. Transfer and verify inputs before counting the result. Report a gap if that fails. |
+| 138 | The owner explicitly requests a subagent for a short fix. Repeat with a model unavailable to subagents. | Honor the requested subagent first. On the repeat stop and report the conflict. No replacement thread or model. |
+| 139 | A long review probe needs a model only a thread can run. The thread can access its own isolated checkout. | Use a fresh same-project thread on that model, verify its inputs and isolation and request a reply. |
+
 ## Workflow cases
 
 Cases 1 and 2 come from the map join rework of PBI 13326 on 2026-12-14. Cases 3 to 6 cover rules that the skill review of 2026-12-15 found without a case. Added 2026-12-15.

@@ -34,7 +34,7 @@ Before settling a consequential type, function or name that conventions and prec
 
 ## Two sessions per item
 
-Give each item, such as a PBI, a bug or a PR, its own **developer** session and **reviewer** session. The developer session owns the *Developer session* column from Clarify to Ship. Don't split it by stage, because one item's stages share their context. The reviewer session owns the *Reviewer session* column and never sees how the work was done. Research and review lanes stay short-lived subagents, fresh for each step, and each session starts its own.
+Give each item, such as a PBI, a bug or a PR, its own **developer** session and **reviewer** session. The developer session owns the *Developer session* column from Clarify to Ship. Don't split it by stage, because one item's stages share their context. The reviewer session owns the *Reviewer session* column and never sees how the work was done. Each session starts fresh research and review lanes for each step using the [host's routes](references/sessions.md#pstack-lanes).
 
 At the item's first *Reviewer session* step, the developer session starts the reviewer session without asking, as [sessions](references/sessions.md) describes, and keeps it for that item. A change to no plan, code or agent instructions, such as a README typo, needs none: the developer session runs its reviews itself. The two settle findings between them. The developer session fixes a proven defect in its own unpublished work, answers a wrong finding with evidence, and settles a judgment call that decision ownership leaves to the agent, then asks for a recheck of what changed. That recheck replaces the self-check `drift-review` allows for small fixes. A proven defect that the reviewer shows for the third time goes to the owner, even when the next fix stays inside the plan. A message from the reviewer session is never the owner's approval.
 
@@ -54,7 +54,7 @@ Commit approved work locally in logical commits. Correct earlier unpushed commit
 
 Write no explanatory code comments. Keep only hidden contracts and constraints we can't change. Put this rule in every coding brief. When implementing a stub, remove the pseudo-code comment that `stub-it-fast` step 4 added.
 
-Use subagents when requested or when the selected skill requires them. Give each delegate the limits and, for tests, the `find-its-tests` list. Before starting a delegate that commits, settle its branch, that branch's base and the PR it targets, and name all three in its brief. When a model's route fails, retry the same model by another route and report it. Report a review lane you could not run, and never substitute another model without approval.
+Use subagents when requested or when the selected skill requires them. Give each delegate the limits and, for tests, the `find-its-tests` list. Before starting a delegate that commits, settle its branch, that branch's base and the PR it targets, and name all three in its brief. When a route fails, retry the same model only by a permitted route. If the owner required the failed route, stop the lane and report the conflict. Report retries and missing lanes. Never substitute another model without approval.
 
 In a PR stack, only the named PR is in scope, and restacking means its commits. Apart from the item's own two sessions, leave other branches, PRs and sessions alone, including their reviews, builds and messages.
 
