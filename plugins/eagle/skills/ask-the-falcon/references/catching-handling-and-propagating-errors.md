@@ -1,0 +1,47 @@
+# Catching, handling and propagating errors
+
+## The decision
+
+- Where is this error handled?
+- May a failure be masked, replaced by a default or designed away?
+- Wrap a lower layer's exception, or let it propagate?
+- Catch one type, or everything?
+
+## Start here
+
+These hold whichever school you follow.
+
+- **Catch by specific type.** A handler names the exception types it means to handle, and unrelated programming errors then stay visible. Catching a base type such as `Exception` or `Throwable` throws information away and intercepts failures that ought to travel further. With a multi-catch block the expected types are kept without duplication, and related exceptions handled alike may reasonably be caught through a shared parent type. One wider block is rational when handling does not differ by type. A catch-all is for an action that truly applies to every exception, undeclared ones included, generic logging for example. Catching unexpected exceptions too, to keep a service running, is argued below.
+- **Never swallow a declared exception.** An exception declared by a method you call belongs to that method's contract, however impossible it looks in today's implementation. Printing a stack trace is not handling: if nobody captures the output, the information is gone. Where an exception is handled, a logger records it with its stack trace, and `printStackTrace` is not used.
+- **Make an unrecoverable error conspicuous.** Engineers must be able to discover and fix it, and crashing is one way to make sure. Logging works only with reliable attention and monitoring, a report from a user's device needs permission, and logged data respects the restrictions on handling it.
+- **Leave no dirty state behind.** An operation is designed so that neither an interruption nor an exception leaves state half-changed. Failure is allowed for at every step, as is termination that bypasses exception handling. Idempotency helps and may not be enough. Transactions may be needed, or carefully ordered steps where there is none, and recovery may happen on restart.
+
+## Where schools of thought differ
+
+### Where an error is handled
+
+- **In as few places as you can** protects the interface. The exceptions a class throws are part of its interface, and a class that throws many has a more complex interface and is shallower for it. Throwing out of uncertainty about what to do hands the problem to the caller. So an exception is masked low down where it can be, exceptions are aggregated until one handler serves many, and a rare error that cannot be handled crashes the program. An exception that callers need is exposed.
+- **In the layer able to recover** protects the chance of recovery, since code low down may not have the context to judge. That layer decides, and a failure is contained in the smallest scope unable to recover from it, so that independent work goes on.
+- **One layer up** protects a running service from crashing. An exception is raised where the problem is found and caught by the architectural layer above, which handles it or throws it again.
+
+What decides: related forms of the first view add conditions. One handles an infrastructure error that is recoverable within the infrastructure layer and does not pass it up, only where that recovery, switching to another database cluster for instance, is what the application wants. Another catches nothing unless it has an action planned for that case. It handles an expected possibility explicitly, fixes a programming error at its source, and lets every other failure surface, a crash included, sooner than swallow it to prevent one. The second view holds that an external failure can usually be recovered from gracefully at system level, and that a noncritical task may safely be abandoned. It assumes that an error in supplied input may be recoverable where a function cannot know all of its callers or where their inputs come from, or when later reuse is even slightly possible. The exception is input that the contract makes plainly invalid and that the caller can easily check first, a negative list index for example, which counts as a programming error. A restriction buried in the documentation is not enough. On this view, catching every error and logging it is right only sparingly, usually at a high-level entry point or in a truly independent or noncritical branch, with debug information logged, error rates monitored and engineers alerted. The third view is a layered strategy in which services catch what repositories throw, controllers handle whatever the services pass on, and a handler may convert a failure to a result or to a more specific exception. It also suggests considering a try-catch around code that can throw, a database call for example, expected exception or not, so that the problem is handled or logged in the method, though the handler may hand it on to another layer. For an unexpected exception in the middle of a request, the views give different answers, and nothing here separates them.
+
+### Mask a failure, or signal it
+
+- **Define errors out of existence** protects callers from errors they need not handle. Where possible an operation is defined so that the error cannot arise, an idea to be used judiciously.
+- **Signal the failure** protects the difference between a real result and a failure. A failure is not hidden behind a default value that looks like success. An operation that cannot carry out the action it promises says so, and neither returns silently nor swallows the exception.
+
+What decides: the first view still exposes an exception that callers need. Its advice elsewhere is a Null Object for a client with no need to know whether an operation succeeded, under [null returns, Null Objects and empty results](null-returns-null-objects-and-empty-results.md), tolerant preconditions, under [preconditions, contracts and fail fast](preconditions-contracts-and-fail-fast.md), and a sane default behind a Try, under [exceptions, error codes and result types](exceptions-error-codes-and-result-types.md). The second view grants that defaults are useful outside error handling, and calls them almost never appropriate where they hide that difference. Logging alone still conceals the failure from the caller. Its narrow exceptions are isolated, noncritical work and recovery boundaries high up, taken with extreme care. Nothing here separates them.
+
+### Wrap a lower layer's exception, or let it propagate
+
+- **Exception translation at the boundary** protects each layer's abstraction. A layer exposes only error types belonging to its own abstraction, wraps errors coming from below in those types, and has its interface declare the types it exposes. A framework's or the infrastructure's exception classes never spread: they are converted into an exception focused on the domain, whose name carries no infrastructure detail. The exception types of a third-party library do not leak through your public API, and are wrapped in one of your own, specific to the domain.
+- **Let it propagate** protects the callers' choice of strategy. An exception a method does not handle is not caught there but declared, and one from further down usually travels to handling higher up, as [exception types and messages](exception-types-and-messages.md) describes.
+
+What decides: the first view sets conditions in more than one form. One says wrapping counts where a caller might wish to recover, also where unchecked exceptions are customary, and that leaked details are no great issue where no caller would. It costs more lines, the extra handling code and exception classes may be worth it, and explicit signalling helps enforce the boundary. Another converts when the caller needs the error or no local recovery is available, and applies this to the language's native exceptions, an I/O exception for one. A third does not wrap every third-party exception. It weighs the upkeep of the new exception against flexibility and diagnostic context, finds that the cost most often pays off, treats standard-library exceptions as less of a problem, and lets a private component that clients never see use the library's exceptions directly. The second view speaks of an error to be handled higher up. For a recoverable error crossing a layer that does not handle it, the views give different answers, and nothing here separates them.
+
+## Exceptions and language notes
+
+- **Unrecoverable infrastructure errors.** The domain exception carries what is useful to the user and no infrastructure detail, and the technical details are logged for developers. Another view logs only where an error is handled ([exception types and messages](exception-types-and-messages.md)).
+- **Client-supplied hooks.** Every call to a client-supplied hook is protected against any exception, even where the contract forbids hooks to throw. Documenting the contract comes first and does not prevent misuse. The failure is logged and processing continues, provided the component's core work can survive it. With asynchronous execution the workers also need protecting from silent failure.
+- **Java.** An `Error` signals a critical problem, a virtual machine error for example, and is most often neither caught nor handled. After such a failure a supervisor can restart a process or an actor that is isolated. In an ordinary Java application a crash over one user's request can hurt other users too, so the threading and processing model matter.
