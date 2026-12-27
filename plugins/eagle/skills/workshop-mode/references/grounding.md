@@ -12,7 +12,9 @@ A fresh GPT-6.3 Astra reader at medium effort saw requests and facts only for 24
 
 The owner removed the second activation from all three global profiles and requested the same for the README and reviewer brief. Workshop already requires the safety check for every delivery task. Keep that requirement here so a reviewer doesn't need a second trigger.
 
-Fresh Amp sessions on GPT-6.3 Astra at medium effort used a source snapshot (workshop blob `022dab35`, sessions `0ffe9809`) with the owner's existing Amp guidance. For cases 131 and 132, the local PR draft and local review traces each show the workshop and safety files read before the README comparison. Neither ran tests or posted a PR. Case 133 answered Wednesday without loading workshop. These are three first-turn observations, not a test of plugin discovery or recovery after compaction. The isolated Claude Code and Codex homes reported signed out. Hold release pending the missing host and compaction checks or explicit acceptance of those gaps.
+Fresh Amp sessions on GPT-6.3 Astra at medium effort used a source snapshot (workshop blob `022dab35`, sessions `0ffe9809`) with the owner's existing Amp guidance. For cases 131 and 132, the local PR draft and local review traces each show the workshop and safety files read before the README comparison. Neither ran tests or posted a PR. Case 133 answered Wednesday without loading workshop. These are three first-turn observations, not a test of plugin discovery or recovery after compaction. The isolated Claude Code and Codex homes reported signed out.
+
+For 0.21.0 the owner accepted the remaining verification gaps: native Claude Code and Codex activation, recovery after compaction, live thread-only routing and cross-orb transfer, and partial answers on workshop case 53 and full-review case 13. These checks remain unverified or partial.
 
 ## Earlier rules
 
