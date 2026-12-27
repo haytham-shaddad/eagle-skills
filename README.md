@@ -49,6 +49,7 @@ For a single question about a library, abstraction, convention, example, or open
 | [`find-the-wheel`](plugins/eagle/skills/find-the-wheel/SKILL.md) | What already exists for this need, in the problem and in the solution? | Before a decision record, design, plan, or work item for a feature, including a plan that changes a feature's decision record, and before carrying features over from another system. |
 | [`earn-its-place`](plugins/eagle/skills/earn-its-place/SKILL.md) | Is this part of the plan worth building now? | Before code is written, on a plan that has design choices. |
 | [`find-its-shape`](plugins/eagle/skills/find-its-shape/SKILL.md) | Where does this change belong, and what should it be called? | When a change places a responsibility, shapes a type, or names something. |
+| [`ask-the-falcon`](plugins/eagle/skills/ask-the-falcon/SKILL.md) | Which type, function or name fits, when conventions and precedents leave the choice open? | When you ask for design advice, and before a consequential type, function or name is settled. It gives one recommendation, the strongest objection, the other edits and the fact that would change the answer. Its guide has 60 topics, names the schools of thought that differ, and names no author. Read only. |
 | [`find-its-rules`](plugins/eagle/skills/find-its-rules/SKILL.md) | What does this story mean, and which examples settle it? | Before design, when a story lacks a rule or an expected result, or when you want to work out acceptance criteria together. |
 | [`find-its-tests`](plugins/eagle/skills/find-its-tests/SKILL.md) | Which few tests does this change need? | Before writing tests for a story or slice, or when reviewing a change's tests. Leaves out minor cases, then writes the tests one at a time. Ask to check every step, and it stops after each test's first run and after each refactoring. |
 | [`vibe-it-fast`](plugins/eagle/skills/vibe-it-fast/SKILL.md) | What will this code look like, before it is written? | When you ask for a sketch, a call site, signatures, or pseudo-code. One agent, no file changes. |
@@ -95,7 +96,7 @@ Eagle follows pstack's convention for principles. Workflows read the relevant ru
 ## Requirements
 
 - **pstack.** The skills run inside pstack's workflows and call its skills by name, such as `pstack:architect` and `pstack:deslop`. Install pstack first.
-- **gang-of-design.** `workshop-mode`, `find-its-shape`, `finish-it-right` and `full-review` call `gang-of-design:ask-the-wise` when a type, function or name is open. Install that plugin too.
+- **gang-of-design**, optional. `workshop-mode`, `find-its-shape`, `finish-it-right` and `full-review` call `ask-the-falcon`, which is part of this plugin, when a type, function or name is open. Install gang-of-design only for advice that cites authors' positions.
 - **Full review.** Configure Claude, Codex, or both in pstack's `interrogate reviewers` panel. The default structural checks also require `code-review-tools`. You can request Standards or Requirements alone without that plugin.
 - **Claude's Design canvas.** `see-it-first` puts its options there.
 

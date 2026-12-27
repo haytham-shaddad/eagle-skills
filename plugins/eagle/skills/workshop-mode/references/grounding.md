@@ -681,3 +681,14 @@ On the old text both readers already gathered the agent's choices in the packet 
 **Not shown.** One run per reader, two readers, and no GPT reader. The gain is filtering out settled choices and naming what decided each; listing the choices at all already happened on the old text. "As you work" comes from the owner's words, not a run, since case 130 matched on the old text too. No case covers a list that must survive a compaction, which the resume point would have to carry.
 
 Decision ownership grew from 438 to 488 words.
+
+## Ask-the-falcon replaces ask-the-wise, 2026-12-27
+
+The owner decided that design advice ships with this plugin. `ask-the-falcon` replaces `gang-of-design:ask-the-wise` wherever an Eagle skill names it: here and in `find-its-shape`, `finish-it-right` and `full-review`, which consult on a type, a function or a name, and in `earn-its-hold`, which cites the advice its caller supplies and does not consult. Only the name of the skill changed in each text. When to consult, how often, and who decides afterwards are as before. `gang-of-design` becomes optional, for advice that cites authors' positions. Earlier entries keep the name they were written with.
+
+**Blind readers.** Fresh Opus 5.5 readers at medium effort answered the cases that name the skill, once on the old text and once on the new: cases 23, 42, 43, 114 and 118 here, `find-its-shape` 6 and 7, `finish-it-right` U, V and W, `full-review` 19, and `earn-its-hold` 6 and 7. An Opus 5.5 scorer marked each answer as a pass or a fail. It was not told which text an answer came from, and it was told to treat the two names as one skill. Both texts passed 11 of the 13 cases and failed the same two, both in this skill:
+
+- Case 42. On both texts the reader consulted, picked the name by regret and wow, and reported the advice. Neither answer said that it applied the recommended name.
+- Case 114. On both texts the plan named each candidate, where it came from and what doesn't fit. Neither said whether a run or a source showed that.
+
+**Not shown.** One run per text can't separate the text from chance. The two failures are the same on both texts, so they don't come from this change, and the rules they test are left as they are. The cases ask what an agent would do, and no reader ran `ask-the-falcon` itself. Its own cases are in its [grounding](../../ask-the-falcon/references/grounding.md#blind-runs).

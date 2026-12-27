@@ -80,3 +80,7 @@ Haiku's misses on the new text are full-review cases 1, 4 and 12, which cover la
 ## Restated verdict, 2026-12-24
 
 Step 4 lets the session that gave a verdict restate it for a small fix or a change the owner asked for. It comes from the two-session change in `workshop-mode`, where a fix after the review would otherwise need a second full panel or reuse the old verdict unchecked. It loosens "A changed head needs a fresh verdict", and the owner approved it on 2026-12-24. Case 21 tests both sides. See the [record](../../workshop-mode/references/grounding.md#two-sessions-per-item-and-one-packet-2026-12-24).
+
+## Ask-the-falcon replaces ask-the-wise, 2026-12-27
+
+The owner decided that design advice ships with this plugin, so step 4 now runs `ask-the-falcon` before triage where it ran `gang-of-design:ask-the-wise`. Only the name changed. A blind Opus 5.5 reader passed case 19 on the old text, and another passed it on the new. Case 20 doesn't name the skill and was not run. See the [record](../../workshop-mode/references/grounding.md#ask-the-falcon-replaces-ask-the-wise-2026-12-27).

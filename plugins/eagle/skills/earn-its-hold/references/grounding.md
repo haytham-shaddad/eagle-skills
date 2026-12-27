@@ -219,3 +219,7 @@ Haytham asked to extract the rule that a choice set aside carries its reason and
 **Blind readers.** Opus 5.6 and GPT-6.3 Astra, one run each, graded by the author, on `drift-review` cases 3 and 26, cases 8 and 9 here, `earn-its-place` cases 31 and 43, `find-the-wheel` case 17 and `workshop-mode` cases 114 and 115. On the first draft against the old text, without case 9, every reader matched all 8 on both texts. On the committed text both matched all 9: 18 / 0 / 0, match / partial / miss. Case 9, added as a control for the narrower scope, drops a speculative finding with its reason and no condition to look again, and both readers did.
 
 **Not shown.** One run per model can't separate the text from chance. The old text already passed every case, so the run shows the move kept behavior, not that the principle improves it. Case 9 has no run on the old text.
+
+## Ask-the-falcon replaces ask-the-wise, 2026-12-27
+
+The owner decided that design advice ships with this plugin, so the advice that step 1 cites now comes from `ask-the-falcon`. Only the name changed: triage still cites advice its caller supplies and does not consult. A blind Opus 5.5 reader passed cases 6 and 7 on the old text, and another passed both on the new. See the [record](../../workshop-mode/references/grounding.md#ask-the-falcon-replaces-ask-the-wise-2026-12-27).

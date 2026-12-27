@@ -87,3 +87,7 @@ Haytham agreed to move the lens out of step 6, because `workshop-mode` applied i
 **Blind readers.** Opus 5.6 and GPT-6.3 Astra, one run each, ran cases 8 to 10, `drift-review` case 47 and `workshop-mode` cases 116 to 118 on the new text, graded by the author: 13 / 1 / 0, match / partial / miss. Astra matched all 7. Opus recommended `SortableField` in case 8, as in the earlier run, and in case 10 moved the type to `Platform.Infrastructure` while naming the condition under which the convention would win. That is a partial. Case 10 alone then ran twice on the old text and twice on the new with Opus 5.6, and all four kept the placement under the written guide.
 
 **Not shown.** The partial in case 10 came from the full set and did not repeat alone, so it can't be separated from chance or from the longer context. The run used the first description, and the corrected one was not run again. `full-review` was not run.
+
+## Ask-the-falcon replaces ask-the-wise, 2026-12-27
+
+The owner decided that design advice ships with this plugin, so step 4 now runs `ask-the-falcon` where it ran `gang-of-design:ask-the-wise`. Only the name changed. A blind Opus 5.5 reader passed cases 6 and 7 on the old text, and another passed both on the new. See the [record](../../workshop-mode/references/grounding.md#ask-the-falcon-replaces-ask-the-wise-2026-12-27).

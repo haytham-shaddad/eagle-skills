@@ -63,3 +63,7 @@ Cases U to W test an internal class, a public API type and a review-only request
 ## Report the rejected name, 2026-12-23
 
 The owner asked for step 3 to report each applied rename with the name not taken, because Opus 5.5 and Sonnet 5.6 readers applied the advice in case U without it. Names the owner decides now say "people outside this workspace", matching `principle-decision-ownership`. Blind Opus 5.5 and Sonnet 5.6 readers with `workshop-mode` loaded matched U and V on the new text, and scored 22 match, 1 partial on these cases each. Case L stayed partial for both. See the [record](../../workshop-mode/references/grounding.md#owner-names-scoped-to-outside-the-workspace-2026-12-23).
+
+## Ask-the-falcon replaces ask-the-wise, 2026-12-27
+
+The owner decided that design advice ships with this plugin, so the skill now runs `ask-the-falcon` on an added name where it ran `gang-of-design:ask-the-wise`. Only the name changed. A blind Opus 5.5 reader passed cases U, V and W on the old text, and another passed all three on the new. See the [record](../../workshop-mode/references/grounding.md#ask-the-falcon-replaces-ask-the-wise-2026-12-27).
