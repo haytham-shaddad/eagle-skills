@@ -105,7 +105,7 @@ Name each school of thought by its established term, such as the small-functions
 
 ## Special requests
 
-- **A question that names an author.** Answer with the school of thought that person belongs to on the question. Give its view as the school's, with the school that differs and the condition that decides, and attribute no statement to the person. When you can't place the person in a school, say so and give the schools on the question. Add one line: cited author positions come from the separate `gang-of-design` plugin.
+- **A question that names an author.** Answer with the school of thought that person belongs to on the question. Give its view as the school's, with the school that differs and the condition that decides, and attribute no statement to the person. When you can't place the person in a school, say so and give the schools on the question.
 - **Whether to adopt a library, pattern or abstraction.** Report the objections to its parts. Leave adoption to the caller, or to `earn-its-place`.
 - **Review triage.** Give only the evidence for each finding: schools agree, one school's view, a dispute, or no entry. Pick no remedy: `earn-its-hold` decides harm. A review that asks for advice still gets a recommendation.
 

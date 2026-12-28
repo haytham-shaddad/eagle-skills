@@ -56,7 +56,7 @@ The consolidation retired `principle-kiss`. Its one rule, prefer what a maintain
 
 ## Ask-the-wise on added names, 2026-12-23
 
-The owner asked to consult ask-the-wise during the finishing pass. Step 3 runs `gang-of-design:ask-the-wise` read-only once per pattern on consequential types and names the task added that conventions and precedents leave open, and reuses an earlier answer. The pass applies the advice to names only this workspace uses and brings names others will depend on to the owner with the advice, as the names row in `principle-decision-ownership` requires. A review request still yields recommendations only.
+The owner asked to consult ask-the-wise during the finishing pass. Step 3 runs `ask-the-wise` read-only once per pattern on consequential types and names the task added that conventions and precedents leave open, and reuses an earlier answer. The pass applies the advice to names only this workspace uses and brings names others will depend on to the owner with the advice, as the names row in `principle-decision-ownership` requires. A review request still yields recommendations only.
 
 Cases U to W test an internal class, a public API type and a review-only request. On the old text, Opus matched all three through workshop-mode's naming trigger, while Haiku kept the current name in U and skipped the consultation in W. On the new text, both readers matched V and W. Haiku's U was partial because it did not report the name it rejected. See the [full-review record](../../full-review/references/grounding.md#ask-the-wise-before-triage-2026-12-23) for the counts.
 
@@ -66,4 +66,4 @@ The owner asked for step 3 to report each applied rename with the name not taken
 
 ## Ask-the-falcon replaces ask-the-wise, 2026-12-27
 
-The owner decided that design advice ships with this plugin, so the skill now runs `ask-the-falcon` on an added name where it ran `gang-of-design:ask-the-wise`. Only the name changed. A blind Opus 5.5 reader passed cases U, V and W on the old text, and another passed all three on the new. See the [record](../../workshop-mode/references/grounding.md#ask-the-falcon-replaces-ask-the-wise-2026-12-27).
+The owner decided that design advice ships with this plugin, so the skill now runs `ask-the-falcon` on an added name where it ran `ask-the-wise`. Only the name changed. A blind Opus 5.5 reader passed cases U, V and W on the old text, and another passed all three on the new. See the [record](../../workshop-mode/references/grounding.md#ask-the-falcon-replaces-ask-the-wise-2026-12-27).

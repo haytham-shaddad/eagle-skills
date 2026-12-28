@@ -66,7 +66,7 @@ A first draft put the one-lane default only in `workshop-mode` and claimed step 
 
 ## Ask-the-wise before triage, 2026-12-23
 
-The owner asked to consult ask-the-wise in full review rather than inside `earn-its-hold`. Step 4 now collects the consequential type, function and naming questions that conventions and precedents leave open, runs `gang-of-design:ask-the-wise` read-only once per pattern, reuses an earlier answer that covers the same question, and passes the advice to triage. Triage still decides harm, so the advice never blocks on its own.
+The owner asked to consult ask-the-wise in full review rather than inside `earn-its-hold`. Step 4 now collects the consequential type, function and naming questions that conventions and precedents leave open, runs `ask-the-wise` read-only once per pattern, reuses an earlier answer that covers the same question, and passes the advice to triage. Triage still decides harm, so the advice never blocks on its own.
 
 Case 19 tests an open public name nobody consulted on, and case 20 tests reuse of a linked `finish-it-right` answer. Blind Opus 5.5 and Haiku 5.5 readers with `workshop-mode` loaded on pstack 1.23.0 ran the finish-it-right, full-review and earn-its-hold cases:
 
@@ -83,4 +83,4 @@ Step 4 lets the session that gave a verdict restate it for a small fix or a chan
 
 ## Ask-the-falcon replaces ask-the-wise, 2026-12-27
 
-The owner decided that design advice ships with this plugin, so step 4 now runs `ask-the-falcon` before triage where it ran `gang-of-design:ask-the-wise`. Only the name changed. A blind Opus 5.5 reader passed case 19 on the old text, and another passed it on the new. Case 20 doesn't name the skill and was not run. See the [record](../../workshop-mode/references/grounding.md#ask-the-falcon-replaces-ask-the-wise-2026-12-27).
+The owner decided that design advice ships with this plugin, so step 4 now runs `ask-the-falcon` before triage where it ran `ask-the-wise`. Only the name changed. A blind Opus 5.5 reader passed case 19 on the old text, and another passed it on the new. Case 20 doesn't name the skill and was not run. See the [record](../../workshop-mode/references/grounding.md#ask-the-falcon-replaces-ask-the-wise-2026-12-27).

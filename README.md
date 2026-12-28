@@ -2,7 +2,7 @@
 
 These are Haytham Shaddad's agent skills for planning, placing, and reviewing code changes. The repository is one plugin, `eagle`, for Claude Code and Codex. Each skill is a folder under `plugins/eagle/skills`.
 
-Use the skills independently or with pstack. The principles capture Haytham’s preferences when reasonable engineers might choose differently.
+The skills require pstack. The principles capture Haytham’s preferences when reasonable engineers might choose differently.
 
 ## Start here
 
@@ -95,8 +95,7 @@ Eagle follows pstack's convention for principles. Workflows read the relevant ru
 
 ## Requirements
 
-- **pstack.** The skills run inside pstack's workflows and call its skills by name, such as `pstack:architect` and `pstack:deslop`. Install pstack first.
-- **gang-of-design**, optional. `workshop-mode`, `find-its-shape`, `finish-it-right` and `full-review` call `ask-the-falcon`, which is part of this plugin, when a type, function or name is open. Install gang-of-design only for advice that cites authors' positions.
+- **pstack**, required. The skills run inside pstack's workflows and call its skills by name, such as `pstack:architect` and `pstack:deslop`. Install pstack before this plugin.
 - **Full review.** Configure Claude, Codex, or both in pstack's `interrogate reviewers` panel. The default structural checks also require `code-review-tools`. You can request Standards or Requirements alone without that plugin.
 - **Claude's Design canvas.** `see-it-first` puts its options there.
 

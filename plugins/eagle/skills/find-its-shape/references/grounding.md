@@ -44,7 +44,7 @@ The owner chose "One place for each thing, one thing in each place" for DRY and 
 
 ## Ask-the-wise when precedent is silent, 2026-12-23
 
-Step 4 now runs `gang-of-design:ask-the-wise` read-only once per pattern when precedent and glossary leave a consequential type shape or name open, unless the caller already did. Agents had loaded the old rule that pointed there and still never consulted it, so the call now sits at the step that names things. Cases 6 and 7 test the consultation and the reuse of an answer the caller already has. Old text: Opus and Haiku matched both. New text: Opus matched both, and two Haiku runs matched 7 and gave case 6 one match and one partial, which left out where it had looked. See the [record](../../workshop-mode/references/grounding.md#ask-the-wise-on-agent-picked-names-2026-12-23).
+Step 4 now runs `ask-the-wise` read-only once per pattern when precedent and glossary leave a consequential type shape or name open, unless the caller already did. Agents had loaded the old rule that pointed there and still never consulted it, so the call now sits at the step that names things. Cases 6 and 7 test the consultation and the reuse of an answer the caller already has. Old text: Opus and Haiku matched both. New text: Opus matched both, and two Haiku runs matched 7 and gave case 6 one match and one partial, which left out where it had looked. See the [record](../../workshop-mode/references/grounding.md#ask-the-wise-on-agent-picked-names-2026-12-23).
 
 ## Ask-the-wise sentence kept, 2026-12-23
 
@@ -90,4 +90,4 @@ Haytham agreed to move the lens out of step 6, because `workshop-mode` applied i
 
 ## Ask-the-falcon replaces ask-the-wise, 2026-12-27
 
-The owner decided that design advice ships with this plugin, so step 4 now runs `ask-the-falcon` where it ran `gang-of-design:ask-the-wise`. Only the name changed. A blind Opus 5.5 reader passed cases 6 and 7 on the old text, and another passed both on the new. See the [record](../../workshop-mode/references/grounding.md#ask-the-falcon-replaces-ask-the-wise-2026-12-27).
+The owner decided that design advice ships with this plugin, so step 4 now runs `ask-the-falcon` where it ran `ask-the-wise`. Only the name changed. A blind Opus 5.5 reader passed cases 6 and 7 on the old text, and another passed both on the new. See the [record](../../workshop-mode/references/grounding.md#ask-the-falcon-replaces-ask-the-wise-2026-12-27).
