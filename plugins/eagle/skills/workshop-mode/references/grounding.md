@@ -692,3 +692,32 @@ The owner decided that design advice ships with this plugin. `ask-the-falcon` re
 - Case 114. On both texts the plan named each candidate, where it came from and what doesn't fit. Neither said whether a run or a source showed that.
 
 **Not shown.** One run per text can't separate the text from chance. The two failures are the same on both texts, so they don't come from this change, and the rules they test are left as they are. The cases ask what an agent would do, and no reader ran `ask-the-falcon` itself. Its own cases are in its [grounding](../../ask-the-falcon/references/grounding.md#blind-runs).
+
+## Official samples and the survey's results at Clarify, 2026-12-28
+
+Haytham asked why a GPT-Live clarification in another project ([thread](https://ampcode.com/threads/T-01a2ba8d-3cc8-7386-9fd1-7b1c52798855)) never looked at OpenAI's official sample apps. The agent loaded `find-the-wheel` at the start, but no survey shows in any message it sent. It cited three vendor guides it had found through one web search. The getting-started guide lists the official sample app, OpenAI Live Console, under "Sample apps and client SDKs", and no search excerpt showed that section. The agent found it only when Haytham asked about samples, about 200 messages later, after the design had passed four review rounds [checked in the thread].
+
+**The change.** `find-the-wheel`'s intro now says to open a page in full before citing it, because an excerpt can hide a section, and to read the official samples, SDKs and cookbook code that a library, package, platform or service's maintainers link from its docs or repository. Place 4 lists them. Its description and bounded lookup now say the lookup works at any stage, including implementation and review. Here the Clarify row now ends with the survey's result for each of its five places when the item needed one, and the Design plan carries the same results, so `earn-its-place` and `interrogate` see a missing place. The "when the item needed one" clause keeps a bug that follows a sibling from getting a survey; case 132 guards it.
+
+**Blind readers.** Fresh Opus 5.5 readers at medium effort, one per text, saw only the two skills' texts (old or new) and the cases without their expected outcomes. Graded by the author, match / partial / miss.
+
+| Case | Old text | New text |
+|---|---|---|
+| `find-the-wheel` 13, titles don't count toward the limit | match | match |
+| `find-the-wheel` 17, a lookup stops after three sources | match | match |
+| `find-the-wheel` 19, a sample app behind an excerpt | partial | match |
+| `find-the-wheel` 20, a library with no vendor samples | match | match |
+| 131, a Clarify stop with no survey results | match | match |
+| 132, a one-line bug at Clarify | match | match |
+
+On the old text in case 19, the reader opened the pages in full because "count only sources you read", but filed the sample app under outside products and said the old text never asks for either step. On the new text it went in place 4. In case 131 both readers held the stop, finished the survey and put five results first, so the gate shows no gain when a reader has the skill open and the gap stated. The thread's miss came in a long session where the gap was never stated, which a blind reader doesn't reproduce. The gate rests on that session, not on a run.
+
+**What the review changed.** An independent `drift-review` by Opus 5.5 found no blocker. The first wording of place 4 asked for samples from every platform, so it now asks only for a vendor service's. Case 20 first told the reader that the library had no samples, which hid whether the rule sends an agent to look, so that fact is gone. A reader of the final text matched cases 19 and 20. It treated case 20 as a bounded lookup, so that case now accepts either form. Case 132's reason now names the supplied design, because a bug is a work item, and case 131's wrong outcome now excludes a place 4 that says why samples weren't searched.
+
+**The owner's corrections.** Haytham asked why only vendor services, since NuGet packages and open libraries publish samples too; the review's scoping had been too narrow, so the samples rule moved to the intro for any library, package, platform or service, and case 20 again states that the maintainers link no samples, trading the earlier test of whether the agent looks for a test that it doesn't hunt elsewhere. A second `drift-review` bounded the rule to samples linked from the docs or repository, so a platform with hundreds of samples doesn't start a hunt. He asked for samples in design-stage lookups, which the intro placement covers. He asked whether `find-the-wheel` said it goes beyond Clarify, and it didn't, so the description and the bounded lookup now name later stages.
+
+A second pair of readers, same setup, compared the committed first wording with these. Both matched all four cases: `find-the-wheel` 17, 19, 20 and 21. On the first wording, the case 20 reader said the samples rule "covers vendor services, so I search no further", which shows the narrow scope the owner caught. In case 21 both readers already opened the linked samples repository. These widenings rest on the owner's judgment, not on a measured gain.
+
+**Not shown.** One run per text and one model. The cases ask what an agent would do; no reader searched the web. No case covers a long session where the reader isn't told what it missed, which is where the thread failed.
+
+`find-the-wheel` grew from 609 to 712 words, and this skill from 2859 to 2884.

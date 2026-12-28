@@ -88,3 +88,7 @@ The bounded lookup now says to look where a design choice has been solved, even 
 ## Search by the need, 2026-12-25
 
 Place 5 sent the agent to a `research` skill that no installed plugin or skill folder provides, and an agent searched only by library names it knew. It now searches with the need sentence as well. A bounded lookup gives each source that doesn't fit its reason and what would reopen it. See the [record](../../workshop-mode/references/grounding.md#a-built-type-needs-a-survey-behind-it-2026-12-25).
+
+## Official samples and full pages, 2026-12-28
+
+The intro now says to open a page in full before citing it and to read the official samples, SDKs and cookbook code that a dependency's maintainers link from its docs or repository, and place 4 lists them. The description and the bounded lookup say the lookup works at any stage. An agent cited vendor guides from search excerpts and missed the official sample app that one of them listed. Case 19 went from partial to match for a blind Opus 5.5 reader. Cases 13, 17 and 20 matched on the original and first wordings, and cases 17, 19, 20 and 21 on the first and final wordings. See the [record](../../workshop-mode/references/grounding.md#official-samples-and-the-surveys-results-at-clarify-2026-12-28).

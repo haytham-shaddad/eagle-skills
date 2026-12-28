@@ -1,15 +1,15 @@
 ---
 name: find-the-wheel
-description: "Survey prior art before feature plans, carry-overs, and design decisions or for open-ended discovery. Also answers a bounded lookup: one question about a solution, library, convention, example, test, or prior investigation that may already exist."
+description: "Survey prior art before feature plans, carry-overs, and design decisions or for open-ended discovery. Also answers a bounded lookup at any stage, including design, implementation and review: one question about a solution, library, convention, example, test, or prior investigation that may already exist."
 ---
 
 # Find the wheel
 
-Survey what people need and what already serves them. Leave code, configuration, and design decisions alone. Keep the survey where the caller and repository say.
+Survey what people need and what already serves them. Leave code, configuration, and design decisions alone. Keep the survey where the caller and repository say. Open a page in full before you cite it, because a search result shows only an excerpt and can hide the section you need, such as a list of sample apps. When the need uses a library, package, platform or service, read the official samples, SDKs and cookbook code that its maintainers link from its docs or repository, because they show working use that the docs leave out.
 
 ## Bounded lookup
 
-For a single question, reuse applicable evidence or check the nearest authoritative source. For a design choice, look where that kind of choice has been solved, even outside the repository and its framework. Follow `principle-follow-precedent` for repository examples. Widen the search only while it could change the choice. Give the caller the source, its fit and the remaining gap, or say where you looked, with no separate report. For a source that doesn't fit, say why and what would make it worth another look, under `principle-reopen-condition`. Then stop. Feature discovery, open-ended prior art and requested surveys get the full survey below, even when you have a local match.
+For a single question at any stage, such as a design choice or how to call a library during implementation, reuse applicable evidence or check the nearest authoritative source. For a design choice, look where that kind of choice has been solved, even outside the repository and its framework. Follow `principle-follow-precedent` for repository examples. Widen the search only while it could change the choice. Give the caller the source, its fit and the remaining gap, or say where you looked, with no separate report. For a source that doesn't fit, say why and what would make it worth another look, under `principle-reopen-condition`. Then stop. Feature discovery, open-ended prior art and requested surveys get the full survey below, even when you have a local match.
 
 ## Full survey
 
@@ -28,7 +28,7 @@ Use references from the conversation, the repository, and prior notes. Never ask
 1. Decisions, rejected ideas, glossary, and product notes, as repository instructions locate them.
 2. Code, docs, and prior notes on this need. Search ignored notes directly.
 3. Known products and legacy systems, read-only.
-4. Installed dependencies and platform interfaces and docs.
+4. Installed dependencies and the platforms the need uses: their interfaces, docs, and official samples, SDKs, and cookbook code.
 5. Outside products, standards, and methods. State a primary-source limit first. Search with the need sentence as well as the names you know. Count only sources you read.
 
 Search spike or experiment branches only when the owner names them. Mention exclusions once. Give each place one result. **Found** names the matches. **None found** names where you looked, or cites the owner's explicit "none" for place 3. **Not searched** says why.
