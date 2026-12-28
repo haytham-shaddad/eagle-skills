@@ -54,7 +54,7 @@ Commit approved work locally in logical commits. Correct earlier unpushed commit
 
 Write no explanatory code comments. Keep only hidden contracts and constraints we can't change. Put this rule in every coding brief. When implementing a stub, remove the pseudo-code comment that `stub-it-fast` step 4 added.
 
-Use subagents when requested or when the selected skill requires them. Give each delegate the limits and, for tests, the `find-its-tests` list. Before starting a delegate that commits, settle its branch, that branch's base and the PR it targets, and name all three in its brief. When a route fails, retry the same model only by a permitted route. If the owner required the failed route, stop the lane and report the conflict. Report retries and missing lanes. Never substitute another model without approval.
+Use subagents when requested or when the selected skill requires them. Give each delegate the limits and, for tests, the `find-its-tests` list. Give a delegate that designs or builds, such as an Arena candidate, the survey and lookup sources its task rests on, official samples included, so it starts from the same evidence. Before starting a delegate that commits, settle its branch, that branch's base and the PR it targets, and name all three in its brief. When a route fails, retry the same model only by a permitted route. If the owner required the failed route, stop the lane and report the conflict. Report retries and missing lanes. Never substitute another model without approval.
 
 In a PR stack, only the named PR is in scope, and restacking means its commits. Apart from the item's own two sessions, leave other branches, PRs and sessions alone, including their reviews, builds and messages.
 
