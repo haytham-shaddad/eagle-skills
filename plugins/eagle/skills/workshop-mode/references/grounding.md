@@ -721,3 +721,13 @@ A second pair of readers, same setup, compared the committed first wording with 
 **Not shown.** One run per text and one model. The cases ask what an agent would do; no reader searched the web. No case covers a long session where the reader isn't told what it missed, which is where the thread failed.
 
 `find-the-wheel` grew from 609 to 712 words, and this skill from 2859 to 2915.
+
+## Checks before the reviewer session, 2026-12-29
+
+In the GPT-Live session ([thread](https://ampcode.com/threads/T-01a2ba8d-3cc8-7386-9fd1-7b1c52798855)), about ten review findings were tests that stayed green when a condition was removed or inverted, and a missing byte-order mark came up in at least five reviews. Each such finding cost a rework, a test run and a two-lane recheck [reported by a reader of that thread]. The Develop row now runs the repository's formatter and the `find-its-tests` mutation check on what changed before code goes to the reviewer session, a recheck included, so the reviewer spends its rounds on what tools can't find.
+
+A formatter step was dropped on 2026-12-26 because the old text already ran it before a PR. That covered the push, not each review round, which is where the thread lost time.
+
+**Blind readers.** Cases 140 to 142 ran with the `find-its-tests` cases; see its [record](../../find-its-tests/references/grounding.md#mutation-check-2026-12-29). On the old text Haiku 5.5 declined the mutation run in 140 and 141, citing "Repeat or broaden a passing run only for…" here, and Opus 5.5 ran it only on its own initiative. Both matched all three on the first draft, which case 141 then accepted with a run over the whole slice. On the corrected text, both limited the case 141 run to the fix's files.
+
+This skill grew from 2915 to 2947 words.
