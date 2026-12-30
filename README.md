@@ -14,7 +14,7 @@ First [install the plugin](#install-the-plugin) and add its two setup lines to y
 | `Review Lina's PR 71 and draft comments` | An independent review of the PR. Nothing is posted until you say yes to each comment |
 | `workshop-mode design 970` | One stage with its review, then it stops and gives you the request for the next stage. Use any stage name from the table below, such as `workshop-mode review 970`. In plain words, `Develop PBI 970` or `Review PBI 970` also runs only its stage |
 
-It asks you about unclear criteria and product choices as they come up. At the end you get one numbered list of what is left to approve, such as the push and the PR. Answer it with the numbers, for example "1a, 2-4". The same message says which required skills ran, were skipped or were replaced, with the reason for each that didn't run as named. Nothing is pushed, posted, merged or changed on the board before you answer, and naming a stage approves none of it, not even `workshop-mode ship 970`.
+It asks you about unclear criteria and product choices as they come up, and before it starts when the instructions it gets forbid a step it needs, such as starting its reviewer session. At the end you get one numbered list of what is left to approve, such as the push and the PR. Answer it with the numbers, for example "1a, 2-4". The same message says which required skills ran, were skipped or were replaced, with the reason for each that didn't run as named. Nothing is pushed, posted, merged or changed on the board before you answer, and naming a stage approves none of it, not even `workshop-mode ship 970`.
 
 "You" is whoever made the request. If that isn't the Product Owner, check unclear criteria with them.
 

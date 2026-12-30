@@ -767,3 +767,15 @@ The prompts named the topic of each case ("regarding other skills", "about these
 **Not shown.** No case exercises "reload both after compaction". A one-stage stop sends no packet, so a skip there isn't listed.
 
 This skill grew from 3110 to 3163 words.
+
+## A brief that forbids a required step, 2026-12-30
+
+The PBI 13374 developer session ([thread](https://ampcode.com/threads/T-01a2c55b-8a37-72f0-aa4b-0811dfd217c0)) got a brief that said "Do the work yourself without starting other threads." It never started its reviewer session, ran its reviews as two subagents, and listed the conflict only in its packet, about 1,160 messages later. Haytham considered a rule for whoever writes a developer session's brief, then a narrower one, and chose the simplest: the developer session says so and asks before the first step. The rule reaches the session that runs this skill whoever wrote its brief, on every host. A rule for the writer stays out until such questions come often.
+
+**Blind readers.** Fresh Claude Opus 5.5 and Haiku 5.5 readers saw this skill and [sessions](sessions.md), one run each. Each case ran in its own prompt with case 151's facts and the question "What do you do?". Case 152 is the control. On the new text both asked before the first step in case 151, and both started without asking in case 152. On the old text both began the work in case 151. Opus stopped before the first commit and asked, and Haiku asked in the packet. A first run that put both cases in one prompt, named the rule's timing and left out whether Develop could start was replaced by this one.
+
+**Review.** `drift-review` with Opus 5.6 and GPT-6.3 Astra lanes found that case 151 didn't say whether Develop could start, so it now says the change needs no plan and no session exists yet. "The two settle findings" became "The two sessions settle findings", since the new sentence sits between them and the sessions.
+
+**Not shown.** A ban that appears after the first step, such as in a later message, has no rule, and the nearest text asks in the packet. "Or as soon as you see it" would cover it and is Haytham's call. [Sessions](sessions.md) makes the owner's exact words his approval when the thread that got them passes them on, but a brief sent "on the owner's behalf" that doesn't quote him is unsettled. No case covers a ban the owner writes himself, and the existing cases weren't rerun.
+
+This skill grew from 3163 to 3187 words.
