@@ -24,7 +24,7 @@ It asks you about unclear criteria and product choices as they come up. At the e
 | Design | The change has a design choice | Works out the plan with `pave-the-road`, which calls `find-the-wheel` for open design choices and `find-its-shape` for placement and names. Shows you options when a screen's layout is open: `see-it-first`. Then adds the test list: `find-its-tests` | Challenges the scope, then the plan: `earn-its-place`, `pstack:interrogate` | A reviewed plan and no code |
 | Develop | The plan is reviewed, or the change needs none | Writes the code and tests: `find-its-tests` | Checks each change before it is committed: `drift-review` | Local commits |
 | Review | The item's code is committed | Simplifies the finished change: `finish-it-right` | Reviews all of it once: `full-review` | The cleanup committed and a verdict on the whole change, before any PR |
-| Validate | The review found no blocker | Tries the behavior where users meet it, and compares a screen with the layout you picked or described | Walks you through the change, if you ask: `review-desk` | What was observed |
+| Validate | The review found no blocker | Tries the behavior where users meet it, and compares a screen with the layout you picked or described. Then looks back at how each decision worked out: `connect-the-dots` | Walks you through the change, if you ask: `review-desk` | What was observed, and how each decision worked out |
 | Ship | The feature works as asked | Tidies the unpushed commits and drafts the PR so it is easy to review: `pstack:make-pr-easy-to-review`. Follows the repository's issue tracker, or asks you what to do when the repository's instructions don't say. Sends you the list, then runs only what you approve | Confirms its verdict still holds for the commit that will be pushed | What was pushed, opened, merged or changed on the board, and what still waits |
 
 *Trigger* says when a stage usually starts. The two sessions are both agents. The reviewer never sees how the work was done.
@@ -36,8 +36,9 @@ Start at the requested step. Use [Eyes on the prize](plugins/eagle/skills/princi
 - **Planning** — What could we leave out and still deliver the outcome?
 - **Drift review** — What have we learned that changes the approach?
 - **Before the full review** — What can we now remove, share or finish properly?
+- **After validation** — How did each decision work out, and what would we decide now?
 
-These questions belong in the work already underway. A review stays read-only, except that the Review stage first commits the agent's cleanup of its own work. Use `full-review` once on completed product code, or when you ask for one.
+These questions belong in the work already underway. A review stays read-only, except that the Review stage first commits the agent's cleanup of its own work, and Validate commits the small improvements `connect-the-dots` applies. Use `full-review` once on completed product code, or when you ask for one.
 
 For a single question about a library, abstraction, convention, example, or open design choice, use the [bounded lookup](plugins/eagle/skills/find-the-wheel/SKILL.md#bounded-lookup) in `find-the-wheel`. Save the full survey for feature discovery and prior art.
 

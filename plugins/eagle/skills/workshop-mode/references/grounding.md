@@ -731,3 +731,23 @@ A formatter step was dropped on 2026-12-26 because the old text already ran it b
 **Blind readers.** Cases 140 to 142 ran with the `find-its-tests` cases; see its [record](../../find-its-tests/references/grounding.md#mutation-check-2026-12-29). On the old text Haiku 5.5 declined the mutation run in 140 and 141, citing "Repeat or broaden a passing run only for…" here, and Opus 5.5 ran it only on its own initiative. Both matched all three on the first draft, which case 141 then accepted with a run over the whole slice. On the corrected text, both limited the case 141 run to the fix's files.
 
 This skill grew from 2915 to 2947 words.
+
+## Look back on decisions, 2026-12-30
+
+The owner wanted to see how each decision worked out, where a different call would have been better, and how a decision that held could be enhanced. Validate now ends with `connect-the-dots`, because only then do `full-review` findings and observed behavior exist to judge decisions by. `finish-it-right` runs before both. The changes `connect-the-dots` applies take the same `drift-review` and restated verdict as a Validate fix, and repeat the behavior check they touch, so the packet doesn't rest on an observation made before the edit.
+
+The capture rule comes from `pstack:interrogate` on the idea. The two drafts that `drift-review` sent back during the mutation-check work never reached a commit, and a reset commit survived only in the local reflog, so a later look back found the reversal with no reason. One line at the moment of reversal keeps it. It goes with the decision records, like the learning-debt lines, or at the resume point when the repository names no place for them, because a change with no plan has nowhere else to keep it. See the skill's [record](../../connect-the-dots/references/grounding.md).
+
+**Blind readers.** Fresh Claude Opus 5.6 and GPT-6.3 Astra readers at medium effort saw this skill and `connect-the-dots` and answered cases 143 to 145, with 140 as a control. Both matched all four.
+
+**Review.** `drift-review` found that nothing showed the owner how the decisions worked out, so the Validate row now ends with it and the packet carries a short summary, a row for each follow-up and draft, and a row proposing a tracked place for lines left at the resume point. A capture line is now written right away, because Design makes no commit. The reviewer's readers ran the pass once in cases 90, 91, 97, 101 and 119 and otherwise matched; cases 90 and 101 now expect it. The other existing cases weren't rerun on this text.
+
+On the fixed text, fresh readers of both models answered the reviewer's probes P1, P3 and P4, cases 90, 101 and 143 to 147, and `connect-the-dots` cases 14 and 25. All matched except the first case 147, which had the agent add a tab-separated format. That widens product scope, which is the owner's call, so both readers flagged it. It now narrows a cache to leave one setting out. In cases 146 and 25 the capture lines now record narrowings, so "no lesson" follows, and case 145 says the plan never decided on the adapters. Both models matched those four on that wording, and the reviewer's `full-review` readers later matched cases 91, 97, 119 and 140 on it.
+
+This skill grew from 2947 to 3092 words.
+
+**Full review.** Readers in a probe left a national ID in the logs for the owner, because `connect-the-dots` sends a change to behavior to Follow-up, while Validate fixes the same defect itself. The Validate row now fixes a defect the pass finds under the same rule, and case 148 covers it. The packet links the full table only when there is one, since a skipped pass makes none. Fresh readers of both models matched cases 145 and 148.
+
+**Lesson from the look back, 2026-12-30.** Running `connect-the-dots` on its own change marked the Validate routing a Should have, knew then: the plan cited the Validate row, which already fixed a defect in the agent's unpublished work, yet the pass sent a behavior-changing fix to Follow-up under R3. When a new pass routes findings for a caller, compare its routes with what the caller already does for the same finding. The owner accepted the fix on 2026-12-30, though it goes past R3 as he first agreed it. No skill edit was drafted, because the plan cited the rule and didn't follow it.
+
+This skill grew from 3092 to 3110 words.
