@@ -70,7 +70,7 @@ For irreversible deletion or overwrite, also get a reader from a different provi
 
 ## Output
 
-Keep one row per decision in the plan with its outcome, decisive facts, sources, and relevant costs. Batch an all-Build plan with no one-way doors into one row. Give each Check its next test and each Ask a recommendation.
+Keep one row per decision in the plan with its outcome, decisive facts, sources, and relevant costs. Give each Build its expected result: what it should deliver, stated so someone can check it later, such as a number, a behavior or a step removed. A Check or Ask gets one when it becomes Build. Batch an all-Build plan with no one-way doors into one row that still gives each decision its expected result. Give each Check its next test and each Ask a recommendation.
 
 For Decide and Defer, state what makes waiting safe. Its failure is the [reopen condition](../principle-reopen-condition/SKILL.md). Record GA gates against the Preview facts. A deferred [Precedent](../principle-precedent-risk/SKILL.md) needs a fence and a replacement milestone. Reopen if the fence fails or someone copies the example.
 
