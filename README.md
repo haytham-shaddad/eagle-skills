@@ -6,7 +6,7 @@ The skills require pstack. The principles capture Haytham’s preferences when r
 
 ## Start here
 
-First [install the plugin](#install-the-plugin) and add its two `workshop-mode` lines to your global instructions file, because no host applies the stages by default. Then three requests cover daily work:
+First [install the plugin](#install-the-plugin) and add its two setup lines to your global instructions file, because no host applies the stages by default. Then three requests cover daily work:
 
 | Type this | What happens |
 |---|---|
@@ -14,7 +14,7 @@ First [install the plugin](#install-the-plugin) and add its two `workshop-mode` 
 | `Review Lina's PR 71 and draft comments` | An independent review of the PR. Nothing is posted until you say yes to each comment |
 | `workshop-mode design 970` | One stage with its review, then it stops and gives you the request for the next stage. Use any stage name from the table below, such as `workshop-mode review 970`. In plain words, `Develop PBI 970` or `Review PBI 970` also runs only its stage |
 
-It asks you about unclear criteria and product choices as they come up. At the end you get one numbered list of what is left to approve, such as the push and the PR. Answer it with the numbers, for example "1a, 2-4". Nothing is pushed, posted, merged or changed on the board before that, and naming a stage approves none of it, not even `workshop-mode ship 970`.
+It asks you about unclear criteria and product choices as they come up. At the end you get one numbered list of what is left to approve, such as the push and the PR. Answer it with the numbers, for example "1a, 2-4". The same message says which required skills ran, were skipped or were replaced, with the reason for each that didn't run as named. Nothing is pushed, posted, merged or changed on the board before you answer, and naming a stage approves none of it, not even `workshop-mode ship 970`.
 
 "You" is whoever made the request. If that isn't the Product Owner, check unclear criteria with them.
 
@@ -119,11 +119,11 @@ codex plugin add eagle@eagle-skills
 
 Claude Code names each skill with the plugin's prefix, for example `eagle:earn-its-place`.
 
-To use the workflow by default, add this to your global instructions. On Amp, use `workshop-mode` without the plugin prefix.
+To use the workflow by default, add this to your global instructions. On Amp, drop the plugin prefixes.
 
 ```markdown
-For software delivery, apply `eagle:workshop-mode` before the first step
-and on every turn. Load it again after compaction.
+For software delivery, load `eagle:workshop-mode` and `pstack:poteto-mode`
+before the first step and apply them on every turn. Load both again after compaction.
 ```
 
 ## Change a rule

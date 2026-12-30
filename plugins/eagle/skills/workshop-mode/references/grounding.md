@@ -751,3 +751,19 @@ This skill grew from 2947 to 3092 words.
 **Lesson from the look back, 2026-12-30.** Running `connect-the-dots` on its own change marked the Validate routing a Should have, knew then: the plan cited the Validate row, which already fixed a defect in the agent's unpublished work, yet the pass sent a behavior-changing fix to Follow-up under R3. When a new pass routes findings for a caller, compare its routes with what the caller already does for the same finding. The owner accepted the fix on 2026-12-30, though it goes past R3 as he first agreed it. No skill edit was drafted, because the plan cited the rule and didn't follow it.
 
 This skill grew from 3092 to 3110 words.
+
+## Loading poteto-mode and a list of named skills, 2026-12-30
+
+A developer session on PBI 13374 ([thread](https://ampcode.com/threads/T-01a2c55b-8a37-72f0-aa4b-0811dfd217c0)) made seven commits and ran its reviews without `pstack:deslop` or `pstack:no-comments`, and ran both only after Haytham asked. It replaced `finish-it-right` with a grep of the added lines "to keep this efficient". The README said this skill loads `pstack:poteto-mode`, which schedules deslop and no-comments, but the skill said only "Apply" it, and nothing in the thread showed that poteto-mode was loaded. The cleanup before a push stays with poteto-mode, as decided on 2026-12-22.
+
+Haytham approved two changes. The skill now says to load poteto-mode with it and to reload both after compaction, and his Amp standing instructions load both. His Claude Code and Codex instructions still only apply workshop-mode. The packet lists each skill that the stage table or poteto-mode's triggers required in the stages that ran, with whether it ran, was skipped or was replaced, so a skip reaches him before the push instead of when he asks. The thread's reviewer session never started, because its brief said to work without other threads. Neither change covers that.
+
+**Blind readers.** Fresh Claude Opus 5.5 and Haiku 5.5 readers saw this skill and poteto-mode and answered cases 149 and 150. On the new text both matched both. On the old text Opus also loaded poteto-mode in case 149, so that case doesn't separate the texts for it. In case 150 it reported the skip and the replacement as gaps by inference and said no sentence required it. Haiku said it would "apply" poteto-mode and load nothing else yet, and in case 150 it listed both as gaps with no reasons, citing the Review row and poteto-mode rather than a packet rule.
+
+The prompts named the topic of each case ("regarding other skills", "about these skills"), and the inputs were kept locally, not the raw answers. One run each.
+
+**Review.** `drift-review` with Opus 5.6 and GPT-6.3 Astra lanes found that case 150 gave no reason for the skip it expected a reason for, so it now gives one and says every other required skill ran. "The table" became "the stage table", since the paragraph names two other tables. "Name" became "required in", so `review-desk` when requested and poteto-mode's conditional triggers don't bury the real skips. On the fixed text Opus matched case 150. Haiku listed only the replacement and the skip, so the rule now says "those that ran included", and a second Haiku run matched.
+
+**Not shown.** No case exercises "reload both after compaction". A one-stage stop sends no packet, so a skip there isn't listed.
+
+This skill grew from 3110 to 3163 words.
