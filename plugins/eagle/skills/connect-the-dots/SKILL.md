@@ -17,7 +17,7 @@ The scope is a named step and every step before it: need, survey, rules, plan, c
 
 ## 2. Rebuild the chain from raw sources
 
-Read the owner's words, the work item, each constraint's source, code, tests and git history with reverts, then capture lines, the repository's decision records, learning-debt lines, plan, survey and review reports. Read the local reflog last, and say it is local and may have expired. Count a commit reset or amended away only when its content is missing from the current code. Read no transcript or agent self-report. Name each missing source. A decision that depends on one is Unknown, never Held.
+Read the owner's words, the work item, each constraint's source, code, tests and git history with reverts, then capture lines, the repository's decision records, learning-debt lines, plan, survey and review reports. Read the local reflog last, and say it is local and may have expired. Count a commit reset or amended away only when its content is missing from the current code. Read no transcript or agent self-report. The work's own claims that it was tested, reviewed or checked, in commit messages, PR text or its records, are self-reports too: check each against the run, log or answers it cites, and count one you can't check as a missing source. Name each missing source. A decision that depends on one is Unknown, never Held.
 
 ## 3. Check the key assumptions
 
@@ -27,7 +27,7 @@ Give every decision an expected result and its source: a Build row's own, a quie
 
 ## 4. Test what stays in doubt
 
-For each premise in doubt, run the cheapest disproof: a read-only probe, a test or sandbox run, or a bug report, incident or tracker item since. This tests premises, not standards, so it is no `full-review`. A premise proven broken is a finding.
+For each premise in doubt, run the cheapest disproof: a read-only probe, a test or sandbox run, or a bug report, incident or tracker item since. This tests premises, not standards, so it is no `full-review`. A premise proven broken is a finding. When a probe needs an agent, such as a fresh reader or a lookup in a clean clone, write a facts-only brief and return it, keep the expected result, and grade what the caller brings back.
 
 When asked, or when a premise on a step stays in doubt after its probe and the answer would change the step, write a blind redo brief: the need and verified constraints, without the original's design, tests or cases, and with no access to later commits, other branches, installed copies or the original's artifacts. The brief asks the redo to return its checks as facts, with the expected results in a separate file. Also write facts-only briefs for readers to apply each version's checks to the other: tests, blind-reader cases, or a plan's examples and test list with a row-by-row decision diff. Keep the expected results for grading. The caller then:
 
@@ -61,6 +61,6 @@ Send a finding that still harms the current code to `earn-its-hold` first. Then 
 
 Lead with what would change a decision now. Then the current line, the must-be-true premises with verdicts, and one row per decision with its expected result, what happened, each with its source, its outcome and routes. List held decisions with `path:line`, missing sources, probes, the redo's result or why none ran, then follow-ups with costs, lessons and drafts.
 
-Save the report and lessons where repository instructions keep decision records. Otherwise save the report, lessons included, in the review artifacts folder, creating it when the repository or host names one, and say whether git tracks it. When none is named, return the full report to the caller and say it isn't saved. Without a decision-record place, add an owner row, even with no lesson, drafting a place and the instruction line naming it, since `find-the-wheel` reads past decisions only there. Create no decision-record folder. Leave commits, posting and tracker changes to the caller.
+Save each lesson where repository instructions keep lessons or decision records, with the record of the decision it concerns when there is one. Save the report there only when those instructions keep review reports there too. Otherwise save it in the review artifacts folder, creating that folder when the repository or host names one, and say whether git tracks it. When none is named, return the full report to the caller and say it isn't saved. Without a place for lessons or decision records, keep the lessons in the report and add an owner row, even with no lesson, drafting a place and the instruction line naming it, since `find-the-wheel` reads past decisions only there. Create no decision-record folder. Leave commits, posting and tracker changes to the caller.
 
 Read [grounding](references/grounding.md) before changing a rule.

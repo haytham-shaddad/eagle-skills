@@ -54,6 +54,28 @@ The text now adds the decision records to the sources, saves the redo's files be
 
 **Size.** The skill is about 1,235 words, against 955 before. The plan capped it at 956, and the cuts stopped where the next sentence held a rule a case tests. The full-review fixes added about 60 words.
 
+## First live revisits, 2026-12-31
+
+Two revisits ran during live work on 0.36.0: one on this skill's own change (1af7e81..2cd5f20), with its report in `.amp/in/artifacts/connect-the-dots-revisit-0.36.0/`, and one on a product PR in another repository. Both found gaps the blind readers had not.
+
+| Rule | Source |
+|---|---|
+| Lessons go where repository instructions keep lessons or decision records, and the report goes there only when they keep reports there too | Both runs. In this repository, README:155 names a place for lessons only, so the old wording put the whole report into a tracked grounding file, and the caller had to override it. In the product PR the lane kept the lessons inside an ignored report and itself proposed moving them into the decision record they belong to (case 45) |
+| The work's own claims of tests, reviews or checks are self-reports to check | The product PR claimed 3,154 passing tests for a commit they never ran on, and a screenshot from another code path. This change's own record overstated reader coverage three times. Each was caught only by checking the cited logs or answers (case 46) |
+| The lane returns a brief for a probe that needs an agent | This change's revisit could not run its `find-the-wheel` probe, because a lane starts no lanes (case 47). The owner chose to add it, though the product PR's probes were all read-only |
+
+**Checks.** Fresh Claude Opus 5.6 and GPT-6.3 Astra readers then read the 23 cases left on the round 1 text (round 7). Case 6 was unusable, because the reader file left out case 5. On the other 22, both models agreed on hand-back or follow-up. Opus added an `earn-its-hold` step in case 8. Labels split in cases 12 and 22, Enhance or Should have for duplicated code, which adds a lesson in case 12. In round 1 both chose Enhance. A fresh Opus 5.5 lane ran a `find-the-wheel` survey in a clean clone on a need two 12-30 lessons bear on, without being told lessons exist. It found the grounding files and their rule history, but read this file only on lines matching its search terms and cited none of the lessons. In this run, a lesson was found only where its words matched the need, though two lessons surfaced in part through the rule history they came from. On the new rules, fresh readers of both models matched cases 14, 25, 42, 43, 45 to 47 and workshop-mode cases 145 and 146 (round 8). After the drift-review fixes they matched cases 1, 14, 25, 32, 42, 45 and 47 on the final text (round 9).
+
+Lessons:
+1. **A rewrite under a size cap drops rules no case tests.** Seven rules from the look-back and five plan rules were cut in the rewrite, and reviews or readers restored them. Knew then: the plan set the cap at the old size against nine added rules, and the old cases were at hand. Before trimming, list each old and planned rule as kept, changed or dropped, and give each kept rule a case.
+2. **Coverage claims come from the saved answers.** The commit message and this record overstated which cases readers matched, three times. Knew then: the answers were at hand, some only in the thread. Write each coverage claim from the saved answer files, and save every answer before citing it.
+
+No eagle skill edit was drafted for either. `finish-it-right` and `find-its-tests` already cover dropped rules and boundary cases, and the second is a writing slip that the reviewer caught.
+
+The live revisit also drafted L3, a rule that writes files needs one fixture run per kind of host before blind readers, and L4, placing a lesson is not applying it. The owner took up neither here. L4 goes to the separate structural lesson-check item.
+
+**Size.** These rules bring the skill to about 1,345 words.
+
 The sections below record the look-back version, 2026-12-30, as history.
 
 ## Prior art, 2026-12-30
