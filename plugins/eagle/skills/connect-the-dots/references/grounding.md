@@ -1,5 +1,61 @@
 # Grounding
 
+## Fresh-eyes revisit, 2026-12-31
+
+**Problem (Stated).** The owner wanted to "caffeinate the agent to revisit work (or a step of it) and all its prior steps, assumptions, decisions, constraints, and look at it with fresh eyes. Maybe a rewrite-it session? Beyond PR review and refactoring." A trial of that idea on this skill's own change, 280b033..507fa15, found six problems the look-back below had missed. The owner then chose to merge the revisit into this skill, keep its name and drop the look-back at Validate.
+
+**Sources.** The survey record, trial report, plan and its reviews are kept outside git under `.amp/in/` (`find-the-wheel/buy-you-coffee/`, `trials/buy-you-coffee/`, `plans/connect-the-dots-fresh-eyes/`, `artifacts/review-connect-the-dots-fresh-eyes-plan/`).
+- CIA, [*A Tradecraft Primer*](https://www.cia.gov/resources/csi/static/Tradecraft-Primer-apr09.pdf) (2009), pp. 7–9, and Army [ATP 2-33.4](https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN43899-ATP_2-33.4-001-WEB-3.pdf) §5-28 to 5-31: the four steps of the Key Assumptions Check, and "an analyst cannot effectively self-check".
+- Huang et al., [Large Language Models Cannot Self-Correct Reasoning Yet](https://proceedings.iclr.cc/paper_files/paper/2024/file/8b4add8b0aa8749d80a34ca5d941c355-Paper-Conference.pdf) (ICLR 2024), and Kamoi et al., [TACL 2024](https://direct.mit.edu/tacl/article/doi/10.1162/tacl_a_00713/125177): self-correction in the same context without external feedback doesn't help and can hurt, and correction works with reliable external feedback.
+- Claude Code [best practices](https://code.claude.com/docs/en/best-practices): a fresh reviewer helps because it hasn't seen the reasoning.
+- Brooks, *The Mythical Man-Month*, ch. 11 and 19: a pilot redo to learn from, piece by piece. Spolsky, [Things You Should Never Do](https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i): old code holds fixes a rewrite throws away.
+- Klein's premortem (HBR 2007, summary only): one question, "which premise broke?"
+
+**What each rule takes.**
+
+| Rule | Source |
+|---|---|
+| A fresh lane, never the session that made the decisions or the reviewer session | ATP 5-29, Huang 2024. In the trial, the check lane found five of the six problems, and the cross-run found the sixth. The reviewer's findings are among the decisions revisited |
+| The caller starts every lane | `workshop-mode/references/sessions.md`: a lane never starts another lane. Plan review finding 1 |
+| Raw sources first, missing sources named, never Held | The trial redo's rule. In the trial, the reader of the look-back couldn't place a run on a fresh clone on another machine |
+| The repository's decision records among the sources | full-review finding 3. The look-back read them, and on a merged change with no plan a record may hold the only reason for a decision (case 43) |
+| Key Assumptions Check, constraints traced to who set them | Primer pp. 7–9 |
+| An expected result for each kind of decision | The trial redo. The look-back left types, names and Cut rows Unknown |
+| New evidence allowed | Kamoi 2024. The look-back's "run no new review" had no rule for a reopen condition that fired after merge, a sandbox run or a bug report |
+| Redo only when asked, or when a probe leaves doubt that would change the step | Plan review judgment call A: 8 of 10 must-be-true premises in the trial were below High. full-review finding 8 added the owner's request to the description and README (case 44) |
+| The caller saves every file the redo wrote, ignored ones included, before it removes the worktree | full-review finding 2. In a fixture, a plan written to an ignored folder was missing from the diff, and Git removed the worktree without a warning |
+| The redo gets neither the original's design nor its tests, and the cross-run runs both ways | Spolsky, and the trial: the original's case 26 caught the redo missing the shortfall rule full-review had added to the original |
+| The redo never replaces the original | Owner, 2026-12-31 |
+| Fixes go back to the caller, and the skill edits no code | The look-back said "record it" while a question run "edits nothing". Plan review finding 3 settled which fixes go back |
+| Lessons where repository instructions keep decisions, with an owner row otherwise | `find-the-wheel` reads past decisions only there. The resume point isn't tracked |
+| With no place for decision records and no review artifacts folder named, the full report returns to the caller | full-review finding 1. Neither Claude Code nor Codex names such a folder, and on Amp it is missing from a clean checkout (case 42) |
+| A Defer whose condition fired after the work is Held, with a reopen follow-up | The trial's one reader of the look-back split between Enhance and Should have |
+
+The outcomes, labels, dating rule, reflog rule and routes to `earn-its-hold`, Lesson and Repository decision carry over from the look-back below, with their validation.
+
+**Not taken.** A light look-back mode, which the owner dropped. Reopen it if real revisits cost too much for routine items. Giving the redo the original's tests, until two real redos spend more relearning rules than the cross-run finds. A confidence level per decision, still deferred.
+
+**Validation.** Fresh Claude Opus 5.6 and GPT-6.3 Astra readers answered [cases 1–40](../evals/cases.md) and workshop-mode cases 90, 101, 140 and 143 to 148 from the skill texts, without the expected outcomes. Both matched every workshop-mode case. In connect-the-dots they stalled in five places:
+- A reversal with no recorded reason drew a lesson, because the look-back's rule against one had been cut.
+- A cited-source reading of the dating rule gave know now in cases 21 and 27.
+- In the fallback, it was unclear whether the lessons ride in the report and whether the owner row needs a lesson.
+- A redo that beat the original was handed back to the caller to apply.
+- Case 4 expected no lesson for a fix handed back, while case 28 expected one. Case 4 was wrong.
+
+The text now restores the no-lesson rule and the old dating words, saves the lessons in the report with the owner row even with no lesson, and makes adopting any part of a redo a follow-up for the owner. On that text, fresh readers of both models matched cases 2, 4, 14, 21, 25, 27 and 28. Control case 7 matched on its route only: the label varied between Enhance and Should have, and with it the lesson. Round one also left gaps that this round didn't reopen: GPT didn't reach Should have in case 30, and both readers had doubts in 36, 38 and 40.
+
+`drift-review` then found that nothing kept the cross-run readers blind, that the redo's worktree was removed before grading, and that a defect fix needing a new dependency fitted both routes. The lane now writes facts-only reader briefs and keeps the expected results. The caller saves the redo's diff and returns it before removing the worktree. Back to the caller excludes anything that meets a Follow-up condition (case 41). A revisit fix after Validate repeats the behavior check it touches (workshop-mode case 148). "Beat" became "passed every check both ways and did better on a measure the need names". The review also asked to restore the learning-debt lines as a source and the rule to judge a call by what was known then, to grade later steps as evidence only, and to sharpen cases 7, 30, 36, 38, 39 and 145.
+
+On that text, fresh readers of both models matched cases 5, 7, 30, 35, 36, 40 and 41 and workshop-mode cases 145 and 148. Cases 37 to 39 left room until their facts said that the webhook swap changes behavior, that the work item requires the headerless health check, and how the one-day measure was taken. On those facts both models matched all three. Both read case 38 as knew then, because the requirement predates the plan, so the case now expects that, and case 39 now sends the missed requirement to `earn-its-hold` first. Doubts left that changed no outcome: whether a fix copied from a redo counts as adopting it, and what "harms the current code" covers for a maintainability requirement. No reader call set an effort, so each ran at its model's default, which Amp lists as medium. The answers are saved outside git in `.amp/in/blind/ctd-fresh-eyes/`. These runs test how readers interpret the text. No agent has run a revisit during live work yet.
+
+**Full review.** `full-review` held the change on three gaps: a report had no place to go when neither the repository nor the host names a review artifacts folder, a redone plan in an ignored folder was lost when the worktree was removed, and the decision records had dropped out of the sources. It also showed that the reader rounds covered less than the first commit message claimed. Case 35 changed after its last read. Cases 1, 3, 6, 8 to 13, 15 to 20, 22, 24, 26, 29 and 31 to 34 were read only on the round 1 text, and round 1 left doubts there that later rounds didn't reopen. In case 8, whether the failed write still harms the current code. In cases 12 and 22, Enhance or Should have, knew then, which changes the lesson but not the route. In case 17, whether one row per decision and held decisions with `path:line` are two formats.
+
+The text now adds the decision records to the sources, saves the redo's files before the worktree goes, returns an unsaved report to the caller, numbers the caller's steps, checks a missing reason as a premise before writing "expected result not recorded", compares a plan's examples with its test list, and covers a redo the owner asks for. Cases 42 to 44 are new, and case 28 again sends the copied helper to `earn-its-hold` first. On that text, fresh readers of both models matched cases 14, 23, 25, 28, 35 (with workshop-mode loaded), 42, 43 and 44. In case 39, GPT read the label as undated, because the case gave no date for the timed comparison. The case now dates it 2026-12-20, and fresh readers of both models then matched it. Doubts left that changed no outcome: whether the owner row and the capture-line row are one packet row or two, where an unsaved report waits while the owner picks a place, whether a decision stays Unknown after a redo that can't settle a factual premise, and whether a plan redo's brief includes the survey and the settled rules. One reader read "Either way, add an owner row" as applying even with a decision-record place, so it now says "Without a decision-record place". The reviewer's recheck readers of both models then matched cases 14, 25, 28, 42 and 43 on that wording, with no place row where decision records have a place. GPT still sent two rows for one place in cases 14 and 25, so workshop-mode now names the capture-line place as the same row as the place a revisit drafts. The answers and grading are saved outside git in `.amp/in/blind/ctd-fresh-eyes/`, GPT's round 5 and both round 6 answers condensed from the lanes' final messages, and the recheck in `.amp/in/artifacts/review-connect-the-dots-fresh-eyes-full/recheck-1.md`.
+
+**Size.** The skill is about 1,235 words, against 955 before. The plan capped it at 956, and the cuts stopped where the next sentence held a rule a case tests. The full-review fixes added about 60 words.
+
+The sections below record the look-back version, 2026-12-30, as history.
+
 ## Prior art, 2026-12-30
 
 **Problem (Stated).** The owner wanted to look back at a change once it, or a large part of it, is built: "the trigger for me was trying to find how things worked out and where we should have made a different decision", and "another side are if decisions can be enhanced." He named the skill `connect-the-dots`.

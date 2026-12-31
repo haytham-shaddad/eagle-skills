@@ -1,46 +1,66 @@
 ---
 name: connect-the-dots
-description: "Look back at the decisions behind a built change, or a large part of it: how each worked out, how it could be better, and where we should have decided differently. Turns each finding into a change now, a follow-up or a lesson for the next plan. Use once the behavior is checked, or when asked how the decisions worked out."
+description: "Revisit finished work, or one step and every step before it, with fresh eyes: check its assumptions, decisions and constraints from raw sources, test the doubtful ones, and redo a step blind when asked, or when doubt that could change the step remains. Use only when asked to revisit work or see how its decisions worked out."
 ---
 
 # Connect the dots
 
-**What did each decision deliver, and what would we decide now?**
+**What does this work rest on, does each part still hold, and what would we decide now?**
 
-Run once after the change's behavior is checked, or on request at any point. Apply changes and save the report only in that run after the behavior check, or when asked to apply changes. Any other run, including one before the work is done, a review or a question about how the decisions worked out, makes recommendations and edits nothing.
+Run only when asked. An early run sees fewer outcomes. This skill edits no code and writes only its report and drafted lessons.
 
-## 1. List the decisions
+## 1. Start a fresh lane
 
-Take them from the plan's decision rows, the survey's picks and rejected candidates, the repository's decision records, the change's learning-debt lines and capture lines (one line per decision reversed or narrowed during the work), and the slices, layers, types and names the change added. Read the local branch reflog last, and say that it is local and may have expired. Count a commit reset or amended away only when its content is missing from the current code. One that came back in another commit is routine history.
+The caller starts a fresh subagent with the scope, the sources below and no transcript of the work. Never use the session that made the decisions or workshop-mode's reviewer session. A lane starts no lanes, so the caller starts every lane named here.
 
-When the change had no design choice, no capture line and no reversal, say so in one line and stop.
+The scope is a named step and every step before it: need, survey, rules, plan, code and tests, reviews, Validate. By default, the whole item. Later steps count as evidence and aren't graded.
 
-Give each decision its expected result from the plan row, or else from its stated reason, and say which. With neither, write "expected result not recorded".
+## 2. Rebuild the chain from raw sources
 
-## 2. Gather what happened
+Read the owner's words, the work item, each constraint's source, code, tests and git history with reverts, then capture lines, the repository's decision records, learning-debt lines, plan, survey and review reports. Read the local reflog last, and say it is local and may have expired. Count a commit reset or amended away only when its content is missing from the current code. Read no transcript or agent self-report. Name each missing source. A decision that depends on one is Unknown, never Held.
 
-Use results that already exist: drift-review, full-review and Validate reports, fixup and rework commits, rewritten tests and reopen conditions that fired. Run no new review. For a reversal with no recorded reason, write "reason not recorded" and infer none.
+## 3. Check the key assumptions
 
-## 3. Give each decision one outcome
+Write the current line in two sentences. List every premise and constraint, stated or not, with who set each constraint, where, and whether it still holds. Ask why each must be true, and which would break if this failed six months on. Keep those that must be true, with confidence and what would break each.
 
-- **Held.** It is still the best option we know, and nothing better is visible. When it delivered less than expected, state the shortfall, such as expected ten times fewer reruns and measured three.
-- **Enhance.** It held, and evidence that appeared during the work shows how to improve the same choice, such as a pattern across slices or a reopen condition that fired. Name the evidence and the cost. Drop an idea with no such evidence. A decision the work already narrowed while it met its requirements is an Enhance already applied, and needs no route. One narrowed because it broke a requirement is a Should have already corrected.
-- **Should have.** We would pick a different option now, by [reopen condition](../principle-reopen-condition/SKILL.md), or the work already reversed it. Label it **knew then** or **know now**, and cite dated evidence: the source that was available before the decision, or when the new fact appeared. A failure first shown by a review, a test or Validate dates from that report, unless an earlier source already showed it, so check the sources the decision cited first. With no date, label it **undated**.
-- **Unknown.** A fact needed to judge it is missing, as [evidence](../principle-evidence/SKILL.md) says, such as an expected result never measured or never recorded. Say what would settle it. It needs no route.
+Give every decision an expected result and its source: a Build row's own, a quiet reopen condition for Decide or Defer, nothing needing what a Cut removed, the acceptance criteria without a plan, and the stated reason for a type, name or survey pick. With none, check it as an unstated premise. If that settles nothing, write "expected result not recorded".
 
-Judge each call by what was known when it was made. A bad outcome alone doesn't make it a bad decision, and a good one doesn't make it a good decision.
+## 4. Test what stays in doubt
 
-## 4. Route each finding
+For each premise in doubt, run the cheapest disproof: a read-only probe, a test or sandbox run, or a bug report, incident or tracker item since. This tests premises, not standards, so it is no `full-review`. A premise proven broken is a finding.
 
-Send a Should have that still harms the current code to `earn-its-hold` first. Then give every finding, that one included, each route that fits it:
+When asked, or when a premise on a step stays in doubt after its probe and the answer would change the step, write a blind redo brief: the need and verified constraints, without the original's design, tests or cases, and with no access to later commits, other branches, installed copies or the original's artifacts. The brief asks the redo to return its checks as facts, with the expected results in a separate file. Also write facts-only briefs for readers to apply each version's checks to the other: tests, blind-reader cases, or a plan's examples and test list with a row-by-row decision diff. Keep the expected results for grading. The caller then:
 
-- **Change now.** An Enhance or Should have that keeps behavior, adds no dependency and touches only your own unpublished work. Apply it, recheck it with the narrowest check that covers it, and send it through the caller's review of fixes.
-- **Follow-up.** Every Enhance and Should have that neither Change now nor the work has applied, with its cost, such as one that changes behavior, adds a dependency or touches pushed work, the owner's commits, a published name or contract, or code outside the change.
-- **Lesson.** A Should have corrected during the work or by Change now, and every knew then. Record it with the repository's decision records, worded for the kind of decision it applies to. When the repository names no place for them, record it where the work's progress is kept, such as workshop-mode's resume point. A reversal with no recorded reason is recorded as such, with no lesson drawn. When an eagle skill rule was, and still is, missing or misleading, and that led to a knew then, also draft an edit to that skill for the owner. Draft no skill edit for an undated call or for a rule that exists and wasn't followed.
-- **Repository decision.** When a decision worked better than the repository's older choice for the same job, draft a repository-wide decision record for the owner and leave the older code alone.
+1. Runs the redo in an isolated worktree at the step's base, or reports it not run.
+2. Starts fresh readers with those briefs and the redo's facts.
+3. Saves the redo's diff and every file it wrote, ignored ones included.
+4. Returns the answers, the diff, those files and the redo's expected results for grading.
+5. Removes the worktree.
+
+A redo check failing on the original exposes an assumption. An original check failing on the redo is knowledge the redo lacks. The redo never replaces the original, and adopting any part of it is a follow-up for the owner.
+
+## 5. Give each decision one outcome
+
+- **Held.** Still the best option we know. State any shortfall, such as ten times expected and three measured. A Defer whose reopen condition fired after the work is Held, with a follow-up to reopen it.
+- **Enhance.** It held, and evidence from the work or since shows how to improve the same choice. Name the evidence and cost, or drop the idea. One narrowed while meeting its requirements is an Enhance already applied.
+- **Should have.** We would pick another option now, by [reopen condition](../principle-reopen-condition/SKILL.md), or the work reversed it or narrowed it after it broke a requirement, or a redo passed every check both ways and did better on a measure the need names. Label it **knew then** or **know now**, citing the source available before the decision or when the new fact appeared. A failure first shown by a review, test, Validate or bug report dates from that report, unless an earlier source already showed it, so check the decision's cited sources first. With no date, label it **undated**. For a reversal with no recorded reason, write "reason not recorded" and infer none.
+- **Unknown.** A needed fact is missing, as [evidence](../principle-evidence/SKILL.md) says. Name what would settle it and when.
+
+Judge each call by what was known when it was made, not by its outcome alone.
+
+## 6. Route each finding
+
+Send a finding that still harms the current code to `earn-its-hold` first. Then give it each route that fits:
+
+- **Back to the caller.** A fix in the caller's own unpublished work that keeps behavior or removes a defect, and meets none of the Follow-up conditions below. The caller applies it under its own rules, in workshop-mode with `drift-review`.
+- **Follow-up.** Every other unapplied Enhance or Should have, with its cost, such as one adding a dependency, changing behavior beyond removing a defect, or touching pushed work, the owner's commits, a published name or code outside the change.
+- **Lesson.** A Should have corrected or handed back, and every knew then. A reversal with no recorded reason gets none. When an eagle skill rule was, and still is, missing or misleading and that led to a knew then, draft an edit to it for the owner. Draft none for an undated call or an existing rule that wasn't followed.
+- **Repository decision.** When a decision beat the repository's older choice for the same job, draft a repository-wide decision record and leave the older code alone.
 
 ## Output
 
-One row per decision: the decision, its expected result and source, what happened and its source, the outcome with its label, and the routes. List the held decisions with where each lives as `path:line`. A run before the work is done gives their count instead. Then list the changes made, follow-ups with costs, lessons and drafts. Save the report with the change's decision records, or where the work's progress is kept. When the report, capture lines or lessons sit where the work's progress is kept, propose a tracked place for them to the owner. Leave commits, posting and tracker changes to the caller.
+Lead with what would change a decision now. Then the current line, the must-be-true premises with verdicts, and one row per decision with its expected result, what happened, each with its source, its outcome and routes. List held decisions with `path:line`, missing sources, probes, the redo's result or why none ran, then follow-ups with costs, lessons and drafts.
+
+Save the report and lessons where repository instructions keep decision records. Otherwise save the report, lessons included, in the review artifacts folder, creating it when the repository or host names one, and say whether git tracks it. When none is named, return the full report to the caller and say it isn't saved. Without a decision-record place, add an owner row, even with no lesson, drafting a place and the instruction line naming it, since `find-the-wheel` reads past decisions only there. Create no decision-record folder. Leave commits, posting and tracker changes to the caller.
 
 Read [grounding](references/grounding.md) before changing a rule.
