@@ -2,7 +2,7 @@
 
 These are Haytham Shaddad's agent skills for planning, placing, and reviewing code changes. The repository is one plugin, `eagle`, for Claude Code and Codex. Each skill is a folder under `plugins/eagle/skills`.
 
-The skills require pstack. The principles capture Haytham’s preferences when reasonable engineers might choose differently.
+The skills require [Open Pstack](https://github.com/ericlitman/open-pstack), and full reviews use [code-review-tools](https://github.com/intercom/2x-skills/tree/main/plugins/code-review-tools). See [Requirements](#requirements). The principles capture Haytham’s preferences when reasonable engineers might choose differently.
 
 ## Start here
 
@@ -97,8 +97,16 @@ Eagle follows pstack's convention for principles. Workflows read the relevant ru
 
 ## Requirements
 
-- **pstack**, required. The skills run inside pstack's workflows and call its skills by name, such as `pstack:architect` and `pstack:deslop`. Install pstack before this plugin.
-- **Full review.** Configure Claude, Codex, or both in pstack's `interrogate reviewers` panel. The default structural checks also require `code-review-tools`. You can request Standards or Requirements alone without that plugin.
+Eagle calls skills from two other plugins. Install them before this one.
+
+| Plugin | Source | Needed for | Eagle uses |
+|---|---|---|---|
+| [Open Pstack](https://github.com/ericlitman/open-pstack) (`pstack`) | Eric Litman's port of [Lauren Tan's pstack](https://github.com/cursor/plugins/tree/main/pstack) to Claude Code and Codex | Every workflow. `workshop-mode` loads `pstack:poteto-mode`, and reviews launch their lanes through its provider dispatch | `poteto-mode`, `interrogate`, `architect`, `deslop`, `no-comments`, `tdd`, `make-pr-easy-to-review`, `create-verification-skill`, `show-me-your-work`, `thermo-nuclear-code-quality-review`, `unslop`, `technical-writing`, `reflect` and its principles |
+| [code-review-tools](https://github.com/intercom/2x-skills/tree/main/plugins/code-review-tools) | Intercom's [fin-2x](https://github.com/intercom/2x-skills) marketplace | The Structural review check in `drift-review` and `full-review`, which `full-review` runs by default | `thermo-nuclear-code-review` |
+
+- **Install one pstack.** Lauren's `pstack@cursor-plugins` and Open Pstack both use the `pstack:` prefix, so Claude Code should have only one. Open Pstack is the one that also runs in Codex.
+- **Install code-review-tools as a plugin.** Eagle calls it as `code-review-tools:thermo-nuclear-code-review`, and only the plugin gives the skill that prefix. A standalone copy from `npx skills` doesn't. Without the plugin, request Standards or Requirements alone.
+- **Full review.** Configure Claude, Codex, or both in pstack's `interrogate reviewers` panel with `/setup-pstack`.
 - **Claude's Design canvas.** `see-it-first` puts its options there.
 
 ## Install the plugin
@@ -106,6 +114,10 @@ Eagle follows pstack's convention for principles. Workflows read the relevant ru
 On Claude Code:
 
 ```bash
+claude plugin marketplace add ericlitman/open-pstack
+claude plugin install pstack@open-pstack
+claude plugin marketplace add intercom/2x-skills
+claude plugin install code-review-tools@fin-2x
 claude plugin marketplace add haytham-shaddad/eagle-skills
 claude plugin install eagle@eagle-skills
 ```
@@ -113,9 +125,15 @@ claude plugin install eagle@eagle-skills
 On Codex:
 
 ```bash
+codex plugin marketplace add ericlitman/open-pstack --ref main
+codex plugin add pstack@open-pstack
+codex plugin marketplace add intercom/2x-skills
+codex plugin add code-review-tools@fin-2x
 codex plugin marketplace add haytham-shaddad/eagle-skills
 codex plugin add eagle@eagle-skills
 ```
+
+Open Pstack's [README](https://github.com/ericlitman/open-pstack#readme) lists what it needs for its default three-model review, such as Bun and the other providers' command-line tools, and the Codex setting for subagents.
 
 Claude Code names each skill with the plugin's prefix, for example `eagle:earn-its-place`.
 
