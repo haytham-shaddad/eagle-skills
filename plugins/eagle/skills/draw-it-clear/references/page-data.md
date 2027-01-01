@@ -39,6 +39,16 @@ For UML use `kind: "structure"` with `uml: true`. Reuse the nodes and links belo
 
 For `decisions` use independent numbered choices. No `after` gates. Put the reasoning and source in `question`, option text and `follows`. Use `pick` for advice only. Give at least two options with distinct short keys. The page adds Other, Defer and Clear vote. Every view accepts comments, including on individual types, links, steps, paths and rows. Readers can review or export their own feedback, restore on an empty desk, or compare a file separately. A file from a different input is refused. See [the example](../../review-desk/evals/workshop.json).
 
+## Amp target
+
+```text
+node <skill dir>/assets/build.mjs DATA.json --out DIR --target amp [--visuals VISUALS.json]
+```
+
+For a review desk only. The command writes `DIR/amp.md`, the body of an Amp document artifact, plus `DIR/diagrams.md`, with one Mermaid block for each diagram view in view order, and `DIR/diagrams.json`, which lists those views' ids in the same order. `mmdc` numbers the SVGs it draws from `diagrams.md` by position, and `diagrams.json` ties each position back to its view. `VISUALS.json` maps a diagram view's id to the https URL of its published visual. Each mapped view embeds its visual, and the others keep a Mermaid block, which Amp shows as source.
+
+Each review choice then needs `source` (a `path:line` or document at the reviewed head), `searched` (what was looked for and where) and `settle` (the run or observation that would settle it). The document prints them under the choice, and links `source` through `fileLinks`, using the first line of a range, when the link is https without credentials. Whitespace in option text collapses to one space. Option text can't contain `|`, `*`, `{` or `}`, end in a colour such as `:red`, be Undecided, Other or Defer, or repeat another option. Each choice becomes a dropdown that starts on Undecided, and everyone who can open the document sees its value. The HTML target ignores these fields and rules.
+
 ## Fields of every view
 
 | Field | Required | Meaning |

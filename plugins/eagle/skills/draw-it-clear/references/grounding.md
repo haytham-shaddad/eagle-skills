@@ -140,3 +140,12 @@ The review traced the table format to `principle-decision-ownership`. A blind ru
 ## Design Desk, 2026-12-19
 
 The owner requested one shared theme for both renderers. See the [decision and verification record](../../design-desk/references/grounding.md).
+
+## Amp target for review desks, 2027-01-01
+
+- The owner asked for "the best native experience in Amp" and accepted that Amp shows a Mermaid block as source. `--target amp` writes the body of an Amp document, a Markdown file of diagrams for `mmdc` and a map from each diagram to its view. A published visual replaces each mapped diagram [own].
+- Votes are dropdown chips that start on Undecided. The owner set both dropdowns of the hand-built example, and the agent read the picks back from the document. The owner accepted that everyone who can open the document sees them [checked in Amp].
+- Review choices need `source`, `searched` and `settle` on the Amp target only, after the owner's first comment asked "Where can I get more details?" on the word Unverified. HTML inputs without them still build [own].
+- Option text with `|`, `*`, braces, a colour suffix, a reserved name or a repeat breaks a chip, and the target refuses it. Whitespace collapses to one space. A source links through `fileLinks`, using a range's first line, only for https without credentials [checked by the builder tests, not in Amp's parser].
+- `mmdc` given several `.mmd` inputs drew only the last diagram and exited 0. A Markdown input drew all four diagrams in one call [checked by the reviewer session].
+- For the example inputs, the HTML, `guide.md` and `--artifact` outputs are byte-identical to the builder before this change [checked].

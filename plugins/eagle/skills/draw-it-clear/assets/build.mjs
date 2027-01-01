@@ -10,15 +10,20 @@ const MAX_BOXES = 9;
 const DATA_MARK = '/*PAGE_DATA*/';
 
 function readArgs(argv) {
-  const args = { data: null, out: null, artifact: false };
+  const args = { data: null, out: null, artifact: false, target: 'html', visuals: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--artifact') args.artifact = true;
-    else if (a === '--out') args.out = argv[++i];
+    else if (['--out', '--target', '--visuals'].includes(a)) {
+      const value = argv[++i];
+      if (!value || value.startsWith('--')) return { error: `${a} needs a value.` };
+      args[a.slice(2)] = value;
+    }
     else if (!args.data && !a.startsWith('--')) args.data = a;
     else return { error: `Unknown argument "${a}".` };
   }
-  if (!args.data || !args.out) return { error: 'Usage: node build.mjs DATA.json --out DIR [--artifact]' };
+  const usage = 'Usage: node build.mjs DATA.json --out DIR [--artifact | --target amp [--visuals VISUALS.json]]';
+  if (!args.data || !args.out || !['html', 'amp'].includes(args.target) || (args.target === 'amp' && args.artifact) || (args.visuals && args.target !== 'amp')) return { error: usage };
   return args;
 }
 
@@ -26,7 +31,12 @@ const isStr = (v) => typeof v === 'string' && v.trim() !== '';
 const isInt = (v) => Number.isInteger(v);
 const asList = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 
-function check(data) {
+const chipText = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+const own = (map, key) => (map && Object.hasOwn(map, key) ? map[key] : undefined);
+const CHIP_RESERVED = ['undecided', 'other', 'defer'];
+const CHIP_COLOURS = /:(gray|blue|green|yellow|red|purple)\s*$/i;
+
+function check(data, target = 'html') {
   const errors = [];
   const warnings = [];
   const fail = (where, msg) => errors.push(`${where}: ${msg}`);
@@ -41,6 +51,8 @@ function check(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return { errors: ['The file must hold one JSON object.'], warnings };
   need(data, 'file', [['title', isStr, 'a string'], ['sections', (v) => Array.isArray(v) && v.length > 0, 'a non-empty list']]);
   const desk = data.layout === 'review-desk';
+  const amp = target === 'amp';
+  if (amp && !desk) fail('file', 'Use --target amp only for a review desk.');
   if (desk && !isStr(data.scope)) fail('file', 'Give the reviewed PR and revisions in scope.');
   if (desk && data.domainTerms != null && (!Array.isArray(data.domainTerms) || !data.domainTerms.every(isStr))) {
     fail('file', '"domainTerms" must be a list of nonempty strings.');
@@ -160,6 +172,17 @@ function check(data) {
         const opts = asList(c?.options);
         opts.forEach((o, oi) => need(o, `${w} option ${oi + 1}`, [['key', isStr, 'a string'], ['text', isStr, 'a string']]));
         if (desk && (c.after || opts.length < 2)) fail(w, 'Review choices need at least two alternatives and no gate.');
+        if (desk && amp) {
+          need(c, w, [['source', isStr, 'the path:line or document the choice rests on'], ['searched', isStr, 'what was looked for and where'], ['settle', isStr, 'the run or observation that would settle it']]);
+          const texts = new Set();
+          opts.forEach((o, oi) => {
+            const t = chipText(o?.text);
+            if (/[|*{}]/.test(t) || CHIP_COLOURS.test(t) || CHIP_RESERVED.includes(t.toLowerCase()) || texts.has(t.toLowerCase())) {
+              fail(`${w} option ${oi + 1}`, `"${t}" can't be a dropdown option. Leave out | * { }, a trailing :colour, the names Undecided, Other and Defer, and repeated text.`);
+            }
+            texts.add(t.toLowerCase());
+          });
+        }
         const keys = new Set();
         opts.forEach((o) => { if (keys.has(o?.key)) fail(w, `option key "${o.key}" is used twice.`); keys.add(o?.key); });
         if (c?.pick != null && !keys.has(c.pick)) fail(w, `"pick" is "${c.pick}", which is not an option key.`);
@@ -188,7 +211,7 @@ function structureMermaid(v) {
     for (const n of v.nodes) {
       lines.push(`  class ${mid[n.id]}["${esc(n.label)}"] {`, ...n.members.map((m) => '    ' + esc(m).replace(/^#35;/, '#')), '  }');
     }
-    for (const l of v.links || []) lines.push(`  ${mid[l.from]} ${l.relation} ${mid[l.to]} : ${esc(l.label)}`);
+    for (const l of v.links || []) lines.push(`  ${mid[l.from]} ${l.relation} ${mid[l.to]} : ${esc(l.label).replace(/:/g, '#58;')}`);
     return { mermaid: lines.join('\n'), mid };
   }
   const box = (n) => `${mid[n.id]}["(${n.n}) ${esc(n.label)}${n.state ? ` [${n.state}]` : ''}<br/>${esc(n.job)}"]`;
@@ -269,26 +292,47 @@ function prepare(data) {
 }
 
 const cell = (s) => String(s ?? '').replace(/\s+/g, ' ').replace(/\|/g, '\\|');
-const mdTable = (head, rows) => [`| ${head.map(cell).join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...rows.map((r) => `| ${r.map(cell).join(' | ')} |`)].join('\n');
+const mdTable = (head, rows, t = cell) => [`| ${head.map(t).join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...rows.map((r) => `| ${r.map(t).join(' | ')} |`)].join('\n');
+const ampText = (s) => String(s ?? '').replace(/\s+/g, ' ').replace(/[\\`*_~<[\]{}|&]/g, '\\$&').replace(/^(\d+)([.)])/, '$1\\$2').replace(/^[-+#>]/, '\\$&');
 
-function guideView(v, desk) {
-  const md = desk ? [`### ${cell(v.title)}`, '', cell(v.summary), ''] : [`### ${cell(v.question)}`, ''];
-  if (desk && v.context) md.splice(2, 0, cell(v.context), '');
-  if (desk && v.follow?.length) md.push(v.follow.map((link) => '[' + cell(link.label) + '](index.html#v-' + link.view + (link.row == null ? '' : '/row-' + link.row) + ')').join(' · '), '');
+const safeLink = (url) => {
+  try { const u = new URL(url); return u.protocol === 'https:' && !u.username && !u.password ? u.href.replace(/\(/g, '%28').replace(/\)/g, '%29') : undefined; } catch { return undefined; }
+};
+
+function ampChoice(v, c, amp) {
+  const href = safeLink(own(amp.fileLinks, c.source) ?? own(amp.fileLinks, c.source.replace(/(:\d+)-\d+$/, '$1')));
+  const source = href ? `[${ampText(c.source)}](${href})` : c.source.includes('`') ? ampText(c.source) : '`' + c.source + '`';
+  const options = c.options.map((o) => `- **${ampText(chipText(o.text))}**${c.pick === o.key ? ' (recommended)' : ''}${o.follows ? `. ${ampText(o.follows)}` : ''}`);
+  const chip = ['*Undecided', ...c.options.map((o) => chipText(o.text) + (c.pick === o.key ? ':blue' : '')), 'Other', 'Defer:gray'].join('|');
+  return [`**${v.id}/${c.n}.** ${ampText(c.question)}`, '', ...options, '', '**Evidence**', '', `- Source: ${source}`, `- Searched: ${ampText(c.searched)}`, `- To settle: ${ampText(c.settle)}`, '',
+    `My answer: {{dropdown:${chip}}}`, '', 'For Other, comment on this choice with your alternative.'];
+}
+
+function guideView(v, desk, amp = null) {
+  const t = amp ? ampText : cell;
+  const r = amp ? ampText : (s) => s;
+  const md = desk ? [`### ${t(v.title)}`, '', t(v.summary), ''] : [`### ${t(v.question)}`, ''];
+  if (desk && v.context) md.splice(2, 0, t(v.context), '');
+  if (amp && v.follow?.length) md.push('Related: ' + v.follow.map((link) => `${t(link.label)} (${t(amp.titles[link.view])})`).join(' · '), '');
+  else if (desk && v.follow?.length) md.push(v.follow.map((link) => '[' + cell(link.label) + '](index.html#v-' + link.view + (link.row == null ? '' : '/row-' + link.row) + ')').join(' · '), '');
   const facets = Object.entries(v.facets || {});
   if (!desk && facets.length) md.push(facets.map(([k, x]) => `${k}: ${x}`).join(' · '), '');
-  if (v.mermaid) md.push('```mermaid', v.mermaidSource || v.mermaid, '```', '', `Legend: ${v.legend}`, '');
+  if (v.mermaid && own(amp?.visuals, v.id)) md.push(`![${t(v.title)}](${amp.visuals[v.id]})`, '', `Legend: ${t(v.legend)}`, '');
+  else if (v.mermaid && amp) md.push('```mermaid', v.mermaid, '```', '', `Legend: ${t(v.legend)}`, '');
+  else if (v.mermaid) md.push('```mermaid', v.mermaidSource || v.mermaid, '```', '', `Legend: ${v.legend}`, '');
   const byId = (items, id) => items.find((x) => x.id === id);
   if (v.kind === 'structure') {
-    md.push(mdTable(['#', 'Part', 'Job', 'State', 'Group', 'Source', 'Detail'], v.nodes.map((n) => [n.n, n.label, n.job, n.state, byId(v.groups || [], n.group)?.label, n.source, n.detail])));
-    if (v.links?.length) md.push('', mdTable(['From', 'To', 'What passes', 'Source'], v.links.map((l) => [`(${byId(v.nodes, l.from).n})`, `(${byId(v.nodes, l.to).n})`, l.label + (l.stated === false ? ' (not stated)' : ''), l.source])));
+    md.push(mdTable(['#', 'Part', 'Job', 'State', 'Group', 'Source', 'Detail'], v.nodes.map((n) => [n.n, n.label, n.job, n.state, byId(v.groups || [], n.group)?.label, n.source, n.detail]), t));
+    if (v.links?.length) md.push('', mdTable(['From', 'To', 'What passes', 'Source'], v.links.map((l) => [`(${byId(v.nodes, l.from).n})`, `(${byId(v.nodes, l.to).n})`, l.label + (l.stated === false ? ' (not stated)' : ''), l.source]), t));
   } else if (v.kind === 'sequence') {
-    v.steps.forEach((s) => md.push(`${s.n}. ${byId(v.actors, s.from).label} to ${byId(v.actors, s.to).label}: ${s.label}${s.stated === false ? ' (not stated)' : ''}${s.source ? ` (${s.source})` : ''}`));
+    v.steps.forEach((s) => md.push(`${s.n}. ${r(byId(v.actors, s.from).label)} to ${r(byId(v.actors, s.to).label)}: ${r(s.label)}${s.stated === false ? ' (not stated)' : ''}${s.source ? ` (${r(s.source)})` : ''}`));
   } else if (v.kind === 'states') {
-    md.push(mdTable(['#', 'State', 'What', 'Source'], v.states.map((s) => [s.n, s.label + (s.id === v.start ? ' (start)' : '') + (s.end ? ' (end)' : ''), s.what, s.source])));
-    if (v.transitions?.length) md.push('', mdTable(['From', 'Event', 'Guard', 'To', 'Source'], v.transitions.map((t) => [`(${byId(v.states, t.from).n})`, t.event + (t.stated === false ? ' (not stated)' : ''), t.guard, `(${byId(v.states, t.to).n})`, t.source])));
+    md.push(mdTable(['#', 'State', 'What', 'Source'], v.states.map((s) => [s.n, s.label + (s.id === v.start ? ' (start)' : '') + (s.end ? ' (end)' : ''), s.what, s.source]), t));
+    if (v.transitions?.length) md.push('', mdTable(['From', 'Event', 'Guard', 'To', 'Source'], v.transitions.map((x) => [`(${byId(v.states, x.from).n})`, x.event + (x.stated === false ? ' (not stated)' : ''), x.guard, `(${byId(v.states, x.to).n})`, x.source]), t));
   } else if (v.kind === 'table') {
-    md.push(mdTable(v.columns, v.rows));
+    md.push(mdTable(v.columns, v.rows, t));
+  } else if (v.kind === 'decisions' && amp) {
+    md.push(...v.choices.flatMap((c, i) => [...(i ? [''] : []), ...ampChoice(v, c, amp)]));
   } else if (v.kind === 'decisions') {
     const rows = [];
     v.choices.forEach((c) => c.options.forEach((o, i) => rows.push([
@@ -297,24 +341,52 @@ function guideView(v, desk) {
     ])));
     md.push(mdTable(['#', 'Choice', 'Option', 'What follows', 'Pick'], rows));
   } else if (v.kind === 'list') {
-    v.items.forEach((it, i) => md.push(`${v.ordered ? `${i + 1}.` : '-'} ${it}`));
+    v.items.forEach((it, i) => md.push(`${v.ordered ? `${i + 1}.` : '-'} ${r(it)}`));
   }
-  const bullets = (items, none) => (items.length ? items.map((x) => `- ${x}`) : [none]);
+  const bullets = (items, none) => (items.length ? items.map((x) => `- ${r(x)}`) : [none]);
   if (!desk || v.leavesOut.length) md.push('', '**Leaves out**', '', ...bullets(v.leavesOut, 'Not stated.'));
   if (!desk || v.notVerified.length) md.push('', '**Not verified**', '', ...bullets(v.notVerified, 'None.'));
   md.push('');
   return md.join('\n');
 }
 
-function guide(data) {
-  const md = [`# ${data.title}`, ''];
-  if (data.scope) md.push(`Scope: ${data.scope}`, '');
+function guide(data, amp = null) {
+  const md = amp ? [] : [`# ${data.title}`, ''];
+  const r = amp ? ampText : (s) => s;
+  if (data.scope) md.push(`Scope: ${r(data.scope)}`, '');
+  if (amp) md.push('Everyone who can open this document sees its votes and comments.', '');
   for (const s of data.sections) {
-    md.push(`## ${s.title}`, '');
-    if (s.text) md.push(s.text, '');
-    for (const v of s.views) md.push(guideView(v, data.layout === 'review-desk'));
+    md.push(`## ${r(s.title)}`, '');
+    if (s.text) md.push(r(s.text), '');
+    for (const v of s.views) md.push(guideView(v, data.layout === 'review-desk', amp));
   }
   return md.join('\n');
+}
+
+const diagramViews = (data) => data.sections.flatMap((s) => s.views).filter((v) => v.mermaid);
+
+// mmdc draws each Mermaid block of one Markdown file and numbers the SVGs by position; diagrams.json maps each position to its view.
+function ampFiles(data, visuals) {
+  const views = data.sections.flatMap((s) => s.views);
+  const amp = { titles: Object.fromEntries(views.map((v) => [v.id, v.title])), visuals, fileLinks: data.fileLinks };
+  const diagrams = diagramViews(data);
+  return {
+    'amp.md': guide(data, amp),
+    'diagrams.md': diagrams.map((v) => ['```mermaid', v.mermaid, '```', ''].join('\n')).join('\n'),
+    'diagrams.json': JSON.stringify(diagrams.map((v) => v.id), null, 2) + '\n',
+  };
+}
+
+function readVisuals(path, data) {
+  if (!path) return {};
+  const visuals = JSON.parse(readFileSync(path, 'utf8'));
+  const ids = new Set(diagramViews(data).map((v) => v.id));
+  if (!visuals || typeof visuals !== 'object' || Array.isArray(visuals)) throw Error('must map each diagram view id to its visual URL.');
+  for (const [id, url] of Object.entries(visuals)) {
+    if (!ids.has(id)) throw Error(`"${id}" is not a diagram view.`);
+    if (typeof url !== 'string' || !/^\S+$/.test(url) || !safeLink(url)) throw Error(`"${id}" needs an https URL without credentials.`);
+  }
+  return Object.fromEntries(Object.entries(visuals).map(([id, url]) => [id, safeLink(url)]));
 }
 
 function page(data, template, artifact) {
@@ -334,12 +406,22 @@ function main() {
   if (args.error) { console.error(args.error); return 2; }
   let data;
   try { data = JSON.parse(readFileSync(args.data, 'utf8')); } catch (e) { console.error(`${args.data}: cannot read the file as JSON: ${e.message}`); return 1; }
-  const { errors, warnings } = check(data);
+  const { errors, warnings } = check(data, args.target);
   warnings.forEach((w) => console.error(`warning: ${w}`));
   if (errors.length) {
     errors.forEach((e) => console.error(`error: ${e}`));
     console.error(`${errors.length} problem(s) in ${args.data}. Nothing was written.`);
     return 1;
+  }
+  if (args.target === 'amp') {
+    const prepared = prepare(data);
+    let visuals;
+    try { visuals = readVisuals(args.visuals, prepared); } catch (e) { console.error(`${args.visuals}: ${e.message}`); return 1; }
+    const out = resolve(args.out);
+    mkdirSync(out, { recursive: true });
+    for (const [name, text] of Object.entries(ampFiles(prepared, visuals))) writeFileSync(join(out, name), text);
+    console.log(`Wrote amp.md, diagrams.md and diagrams.json in ${out}.`);
+    return 0;
   }
   const here = dirname(fileURLToPath(import.meta.url));
   const template = readFileSync(join(here, 'page.html'), 'utf8')

@@ -227,7 +227,10 @@
                   "follows": "Makes the action clear outside this namespace."
                 }
               ],
-              "pick": "b"
+              "pick": "b",
+              "source": "src/Job.cs:2",
+              "searched": "Callers of Job in src/ and the queue message contract. Checkout.Submit and Dispatch.Run call it a dispatch order. No contract names the message type.",
+              "settle": "Check whether any consumer outside this repository binds to the type name Job. None means the rename is free."
             }
           ]
         },
@@ -262,7 +265,10 @@
                   "text": "Request justification",
                   "follows": "Ask for the carrier guarantee or the result of replaying order 7."
                 }
-              ]
+              ],
+              "source": "src/Dispatch.cs:39",
+              "searched": "The PR description, linked work item and docs/ for a carrier contract or duplicate handling. None found.",
+              "settle": "Replay a carrier timeout after the carrier accepted order 7 and count shipments. One means Verified, two means a defect."
             }
           ]
         }
