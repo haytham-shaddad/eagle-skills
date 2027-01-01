@@ -8,7 +8,7 @@ node <skill dir>/assets/build.mjs DATA.json --out DIR [--artifact]
 
 The command writes `DIR/index.html` and `DIR/guide.md`. With `--artifact`, `index.html` has no document skeleton, as the Claude Artifact tool expects. The command needs Node 18 or later and no packages. It exits with an error, and writes nothing, when a check below fails.
 
-`assets/example.json` is a complete file that uses every kind of view.
+`assets/example.json` is a complete file that covers the ordinary views.
 
 ## The file
 
@@ -25,26 +25,19 @@ The command writes `DIR/index.html` and `DIR/guide.md`. With `--artifact`, `inde
 - `title` is the page's name, in two to four words.
 - Each section is a group in the page's sidebar, with one entry for each of its views. The page shows one view at a time. Previous and Next follow the sidebar order.
 - The page's address for a section is `#s-` followed by the section's number, counted from 1. That address opens the section's first view.
-- Without an address, the page opens the last view shown on that page, or else the first view. It keeps only that view in one browser storage key.
+- Without an address, the page opens the last view shown on that page, or else the first view. Ordinary guides save only that view.
 - `scope` is optional. A branch guide gives the target branch and the head commit.
 - A single view is one section with one view.
 
 ## Review desk layout
 
-Set `"layout": "review-desk"` on the page. Add `domainTerms` as a list of literal phrases from the project vocabulary, including the forms that appear in the discussion. The page emphasizes terms in context. The desktop sidebar and pager use the short view titles. The page omits search and row filters. Other layouts retain their existing controls.
+Set `layout` to `review-desk`. Include a `scope` string identifying repo, PR, iteration, target, merge base and reviewed head. The builder binds personal feedback to the complete input including revision. Use `sections` titled Understand and Challenge, in that order. Use short `title` and declarative `summary` on every view instead of `question`. Optional `context` gives the linked item or source. Optional `domainTerms` highlights literal project vocabulary.
 
-Supply `title` and `summary` for every review view. The summary states the requirement or purpose in prose above the table. Use a domain title such as “Export membership”. A focused discussion has `keepTogether: true` and rows beginning with `["Question", "Which orders belong in the file when one disappears between pages?"]`, followed by Hint 1, any further numbered hints and My assessment. Omit the top-level view field `question` for this layout. See the [worked example](../../review-desk/evals/workshop.json).
+Use a list or table for the core, structures for C4, sequence for the request, UML for types, states for branches and decisions for feedback on findings. Use a list to explain a gap. Split large views. Use `follow` links, for example `"follow":[{"view":"names","label":"Review these names"}]`. The optional `row` is a zero-based index in a target table.
 
-For a work item, use `context` for the parent and the linked item, for example “Feature #30 / PBI #31 · r4”. An item discussion begins with Item question, Hint 1, any further numbered hints and My assessment. Repeat that sequence with Review question, restarting the hints at 1. Put further evidence or an alternative reading after both assessments.
+For UML use `kind: "structure"` with `uml: true`. Reuse the nodes and links below. Give each node a simple type name as `label`, put the type's kind and role in `job`, and include `members` as an array of single-line Mermaid class signatures such as `["+Save(Order) Task", "-int count"]`. Use tildes for generic arguments. Leave out groups. Each link has a `relation` from `..>` (depends on), `-->` (association), `*--` (composition), `o--` (aggregation), `--|>` (inherits) or `..|>` (implements). Point inheritance and realization at the base or interface.
 
-Use `follow` to connect a review view to the code walk, a diagram or a particular example. Each link names another view by ID and has a readable label. The optional `row` is the zero-based position in the target table. Verify the example identity after sorting. Give links a purpose the reader can recognize.
-
-```json
-"follow": [
-  { "view": "walk-31-flow", "label": "Follow order 7" },
-  { "view": "record", "row": 1, "label": "Check the in-flight example" }
-]
-```
+For `decisions` use independent numbered choices. No `after` gates. Put the reasoning and source in `question`, option text and `follows`. Use `pick` for advice only. Give at least two options with distinct short keys. The page adds Other, Defer and Clear vote. Every view accepts comments, including on individual types, links, steps, paths and rows. Readers can review or export their own feedback, restore on an empty desk, or compare a file separately. A file from a different input is refused. See [the example](../../review-desk/evals/workshop.json).
 
 ## Fields of every view
 

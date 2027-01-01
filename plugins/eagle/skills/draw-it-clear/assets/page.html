@@ -205,23 +205,9 @@ legend { font-weight: 600; padding: 0 4px; }
 .review-desk article.view { padding: clamp(24px, 3vw, 46px); border-radius: 6px; gap: 20px; scroll-margin-top: 14px; }
 .review-desk .view > header { gap: 14px; }
 .review-desk .summary { max-width: 77ch; font: 1.12rem/1.6 var(--font-body); white-space: pre-line; }
-.review-desk .discussion tr:is([data-find^="question "], [data-find^="item question "], [data-find^="review question "]) td { background: var(--accent-soft); padding-block: 15px; border-top: 2px solid var(--accent); }
-.review-desk .discussion tr:is([data-find^="question "], [data-find^="item question "], [data-find^="review question "]) td:first-child { color: var(--accent); }
-.review-desk .discussion tr:is([data-find^="question "], [data-find^="item question "], [data-find^="review question "]) td:last-child { font: 600 1.32rem/1.4 var(--font-display); }
-.review-desk .discussion tr:is([data-find^="question "], [data-find^="item question "], [data-find^="review question "]) + tr td { padding-top: 18px; }
 .review-desk .view > header h3 { font: 600 clamp(26px, 2.55vw, 38px)/1.18 Georgia, serif; letter-spacing: -.02em; text-wrap: pretty; max-width: 42ch; }
 .review-desk .term { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 4px; }
 .review-desk .summary .term { color: var(--accent); font-weight: 600; text-decoration: none; }
-.review-desk .discussion thead { display: none; }
-.review-desk .discussion table { font: 15px/1.56 var(--font-body); table-layout: fixed; max-width: 60rem; }
-.review-desk .discussion td { padding: 11px 12px; overflow-wrap: anywhere; }
-.review-desk .discussion td:first-child { color: var(--muted); font-size: 13px; font-weight: 600; width: 9rem; }
-.review-desk .discussion tr[data-find^="hint "] td { border: none; padding-block: 6px 13px; }
-.review-desk .discussion tr[data-find^="my assessment "] td { background: var(--paper); border: none; padding-block: 18px; }
-.review-desk .discussion tr[data-find^="my assessment "] td:first-child { border-left: 3px solid var(--accent); }
-.review-desk .discussion tr:is([data-find^="hint "], [data-find^="my assessment "]) td:first-child { color: var(--accent); }
-.review-desk .discussion tr:is([data-find^="hint "], [data-find^="my assessment "]) td:last-child { font-size: 1.06rem; }
-.review-desk .discussion tr[data-find^="my assessment "] + tr td { padding-top: 28px; }
 .review-desk .notes { font-size: .86rem; color: var(--muted); }
 .review-desk .notes:empty { display: none; }
 .review-desk .stage.with-panel:not(.stacked) { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
@@ -233,8 +219,23 @@ legend { font-weight: 600; padding: 0 4px; }
 .review-desk .reading-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .93rem; }
 .review-desk .reading-links a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .review-desk .reading-links a::after { content: ' →'; }
-.review-desk .discussion tr[data-find^="review question "] td { border-top: 2px solid var(--accent); padding-top: 16px; }
-.review-desk .discussion tr[data-find^="another reading "] td { font-style: italic; }
+.review-desk .tablebox td:has(.source-ref) { min-width: 12rem; }
+.review-desk .tablebox .link { overflow-wrap: anywhere; }
+.review-desk .review-comments { border-top: 1px solid var(--rule); padding-top: 14px; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.review-desk .review-comments select { width: min(100%, 35rem); min-width: 0; background: var(--surface); color: var(--ink); padding: 8px; border: 1px solid var(--control); border-radius: 4px; font: inherit; }
+.review-desk .review-open { margin-top: 24px; width: 100%; font-weight: 600; }
+.review-desk .review-note summary, .review-summary summary { color: var(--accent); cursor: pointer; }
+.review-desk :is(textarea, input[type=text]), .review-summary textarea { display: block; box-sizing: border-box; width: 100%; padding: 10px; margin-top: 8px; border-radius: 5px; border: 1px solid var(--control); background: var(--paper); color: var(--ink); font: inherit; resize: vertical; }
+.review-desk [hidden] { display: none !important; }
+.review-desk fieldset { border-radius: 8px; padding: 18px; }
+.review-desk legend { max-width: 100%; white-space: pre-line; overflow-wrap: anywhere; }
+.review-summary { width: min(44rem, 90vw); max-height: 85vh; border: 1px solid var(--rule); border-radius: 10px; padding: 28px; color: var(--ink); background: var(--surface); overflow-wrap: anywhere; }
+.review-summary::backdrop { background: rgb(9 20 45 / 45%); }
+.review-summary .row { justify-content: space-between; margin-bottom: 12px; }
+.review-summary .hint { margin-bottom: 16px; }
+.review-summary [role=alert] { color: var(--st-removed); }
+.review-list section { padding: 14px 0; margin-top: 12px; border-top: 1px solid var(--rule); }
+.review-list p { white-space: pre-wrap; margin-block: 6px; }
 .review-desk .tablebox tr.is-current { outline: 2px solid var(--accent); outline-offset: -2px; }
 </style>
 
@@ -584,7 +585,7 @@ legend { font-weight: 600; padding: 0 4px; }
   function nodesOf(svg, mid) {
     const byMid = new Map(Object.entries(mid).map(([id, m]) => [m, id]));
     return [...svg.querySelectorAll('g.node')].map((g) => {
-      const m = /^flowchart-(.+)-\d+$/.exec(g.id);
+      const m = /^(?:classId|flowchart)-(.+)-\d+$/.exec(g.id);
       return m && byMid.has(m[1]) ? { g, id: byMid.get(m[1]) } : null;
     }).filter(Boolean);
   }
@@ -604,7 +605,7 @@ legend { font-weight: 600; padding: 0 4px; }
     const groupLabel = (id) => (v.groups || []).find((g) => g.id === id)?.label;
     const panel = h('div', { class: 'panel', 'aria-live': 'polite' });
     const rowFor = new Map();
-    const select = (id) => { selected = id; apply(); };
+    const select = (id) => { selected = id; apply(); feedback?.focusTarget(v, id); };
 
     const partRows = v.nodes.map((n) => {
       const tr = h('tr', null,
@@ -708,8 +709,8 @@ legend { font-weight: 600; padding: 0 4px; }
     const panel = h('div', { class: 'panel', 'aria-live': 'polite' });
     const rowFor = new Map();
     const marksOf = (s) => [s.id === v.start ? 'start' : null, s.end ? 'end' : null].filter(Boolean);
-    const moveTo = (id) => { current = id; path.push(id); apply(); };
-    const reset = () => { current = v.start; path = [v.start]; apply(); };
+    const moveTo = (id) => { current = id; path.push(id); apply(); feedback?.focusTarget(v, id); };
+    const reset = () => { current = v.start; path = [v.start]; apply(); feedback?.focusTarget(v, current); };
 
     const stateRows = v.states.map((s) => {
       const tr = h('tr', null, td(String(s.n), 'num'),
@@ -790,7 +791,10 @@ legend { font-weight: 600; padding: 0 4px; }
     return { facts: parts, showRow };
   }
 
+  /*REVIEW_UI*/
+
   function decisionsView(v) {
+    if (desk) return feedback.decisions(v);
     const answers = new Map(v.choices.filter((c) => c.pick).map((c) => [c.n, c.pick]));
     const sets = new Map();
     const line = h('output', { 'aria-live': 'polite' });
@@ -834,7 +838,7 @@ legend { font-weight: 600; padding: 0 4px; }
 
   function emphasizeTerms(article) {
     const seen = new Set();
-    for (const el of article.querySelectorAll('.summary, tr:is([data-find^="question "], [data-find^="item question "], [data-find^="review question "], [data-find^="hint "], [data-find^="my assessment "], [data-find^="scenario "]) td:last-child')) {
+    for (const el of article.querySelectorAll('.summary, legend')) {
       for (const node of [...el.childNodes]) {
         if (node.nodeType !== Node.TEXT_NODE) continue;
         const text = node.nodeValue;
@@ -863,7 +867,7 @@ legend { font-weight: 600; padding: 0 4px; }
       ctrl.panel) : null;
     const src = v.mermaidSource || v.mermaid;
     const pre = src ? h('pre', null, h('code', { text: src })) : null;
-    const article = h('article', { class: desk && v.keepTogether ? 'view discussion' : 'view', id: `v-${v.id}` },
+    const article = h('article', { class: 'view', id: `v-${v.id}` },
       h('header', null,
         desk ? null : h('div', { class: 'eyebrow', text: `View ${index} of ${total} · ${KIND_NAMES[v.kind]} · ${v.id}` }),
         h('h3', { tabindex: '-1', text: viewTitle(v) }),
@@ -875,6 +879,7 @@ legend { font-weight: 600; padding: 0 4px; }
       stage,
       v.legend ? h('p', { class: 'legend', text: `Legend: ${v.legend}` }) : null,
       ctrl.facts,
+      feedback?.comments(v),
       h('div', { class: 'notes' }, notes('Leaves out', v.leavesOut || [], 'Not stated.'), notes('Not verified', v.notVerified || [], 'None.')),
       src ? h('details', { class: 'source' }, h('summary', { text: 'Mermaid source' }), h('div', { class: 'row' }, copyButton(() => src, pre, 'Copy source')), pre) : null);
     if (ctrl.apply) ctrl.apply();
@@ -916,11 +921,11 @@ legend { font-weight: 600; padding: 0 4px; }
     if (stage.classList.contains('is-max')) {
       const tall = svg.viewBox.baseVal.height;
       const scale = Math.min(inner() / natural, tall ? (box.clientHeight - 26) / tall : Infinity, 3);
-      svg.style.width = `${Math.round(natural * (desk ? scale : Math.max(scale, 0.8)))}px`;
+      svg.style.width = `${Math.round(natural * Math.max(scale, 0.8))}px`;
       return;
     }
     if (natural * 0.8 > inner()) stage.classList.add('stacked');
-    svg.style.width = `${Math.round(Math.min(natural, desk ? inner() : Math.max(inner(), natural * 0.8)))}px`;
+    svg.style.width = `${Math.round(Math.min(natural, Math.max(inner(), natural * 0.8)))}px`;
   }
 
   const tok = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -951,7 +956,8 @@ legend { font-weight: 600; padding: 0 4px; }
         signalColor: tok('--ink'), signalTextColor: tok('--ink'), labelBoxBkgColor: tok('--node'), labelBoxBorderColor: tok('--node-line'),
         labelTextColor: tok('--ink'), loopTextColor: tok('--ink'), noteBkgColor: tok('--accent-soft'), noteTextColor: tok('--ink'), noteBorderColor: tok('--rule'),
       },
-      flowchart: { htmlLabels: true, curve: 'basis' },
+      htmlLabels: !drawn[0].v.uml,
+      flowchart: { htmlLabels: !drawn[0].v.uml, curve: 'basis' },
       sequence: { mirrorActors: false },
     });
     for (const it of drawn) {
@@ -1018,6 +1024,7 @@ legend { font-weight: 600; padding: 0 4px; }
       sections.push(section);
     });
     if (desk) {
+      feedback.mount(rail);
       pageRoot.closest('.shell').classList.add('review-desk');
       document.getElementById('rail-toggle').remove();
       pageRoot.querySelector('.findbar').remove();

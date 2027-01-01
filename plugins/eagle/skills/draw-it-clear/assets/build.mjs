@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -40,6 +41,7 @@ function check(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return { errors: ['The file must hold one JSON object.'], warnings };
   need(data, 'file', [['title', isStr, 'a string'], ['sections', (v) => Array.isArray(v) && v.length > 0, 'a non-empty list']]);
   const desk = data.layout === 'review-desk';
+  if (desk && !isStr(data.scope)) fail('file', 'Give the reviewed PR and revisions in scope.');
   if (desk && data.domainTerms != null && (!Array.isArray(data.domainTerms) || !data.domainTerms.every(isStr))) {
     fail('file', '"domainTerms" must be a list of nonempty strings.');
   }
@@ -75,25 +77,6 @@ function check(data) {
         if (!target || target === v || !isStr(link.label)) fail(at, 'Each reading link needs a label and a different view in this guide.');
         if (link?.row != null && (!isInt(link.row) || target?.kind !== 'table' || !target.rows?.[link.row])) fail(at, 'Reading link points to a missing table row.');
       }
-      if (v.keepTogether && Array.isArray(v.rows)) {
-        const steps = v.rows.map((r) => r?.[0]);
-        let i = 0;
-        const discussion = (label) => {
-          if (steps[i] !== label || !isStr(v.rows[i]?.[1])) return false;
-          i++;
-          let n = 1;
-          while (steps[i] === 'Hint ' + n && isStr(v.rows[i]?.[1])) { i++; n++; }
-          if (n === 1 || steps[i] !== 'My assessment' || !isStr(v.rows[i]?.[1])) return false;
-          i++;
-          return true;
-        };
-        const valid = steps[0] === 'Item question'
-          ? discussion('Item question') && discussion('Review question')
-          : discussion('Question');
-        if (!valid || steps.slice(i).some((step) => /^(Question|Item question|Review question|My assessment|Counterexample|Hint \d+)$/.test(step))) {
-          fail(at, 'Each question needs numbered hints from Hint 1 and its own My assessment. Pair Item question with Review question.');
-        }
-      }
     }
     textList(v.leavesOut, at, 'leavesOut');
     textList(v.notVerified, at, 'notVerified');
@@ -114,6 +97,15 @@ function check(data) {
     if (v.kind === 'structure') {
       const nodes = asList(v.nodes);
       const groups = asList(v.groups);
+      if (v.uml) {
+        if (groups.length) fail(at, 'Use a separate boundary view for groups.');
+        nodes.forEach((n, i) => {
+          if (!Array.isArray(n?.members) || !n.members.every((m) => isStr(m) && !/[{}\r\n;]/.test(m))) fail(at, 'Give node ' + (i + 1) + ' an array of single-line members.');
+        });
+        for (const link of asList(v.links)) {
+          if (!['..>', '-->', '*--', 'o--', '--|>', '..|>'].includes(link?.relation)) fail(at, 'Give each UML link a valid relation.');
+        }
+      }
       if (!nodes.length) fail(at, '"nodes" must be a non-empty list.');
       if (nodes.length > MAX_BOXES) fail(at, `${nodes.length} nodes; a structure view holds at most ${MAX_BOXES}. Split it into an overview and one detail view for each part, and show the calls between parts in the overview.`);
       groups.forEach((g, i) => need(g, `${at} group ${i + 1}`, [['id', isStr, 'a string'], ['label', isStr, 'a string']]));
@@ -167,6 +159,7 @@ function check(data) {
         need(c, w, [['n', isInt, 'a whole number'], ['question', isStr, 'a string'], ['options', (o) => Array.isArray(o) && o.length > 0, 'a non-empty list']]);
         const opts = asList(c?.options);
         opts.forEach((o, oi) => need(o, `${w} option ${oi + 1}`, [['key', isStr, 'a string'], ['text', isStr, 'a string']]));
+        if (desk && (c.after || opts.length < 2)) fail(w, 'Review choices need at least two alternatives and no gate.');
         const keys = new Set();
         opts.forEach((o) => { if (keys.has(o?.key)) fail(w, `option key "${o.key}" is used twice.`); keys.add(o?.key); });
         if (c?.pick != null && !keys.has(c.pick)) fail(w, `"pick" is "${c.pick}", which is not an option key.`);
@@ -190,6 +183,14 @@ const idMap = (items, prefix) => Object.fromEntries(items.map((it, i) => [it.id,
 
 function structureMermaid(v) {
   const mid = idMap(v.nodes, 'n');
+  if (v.uml) {
+    const lines = ['classDiagram'];
+    for (const n of v.nodes) {
+      lines.push(`  class ${mid[n.id]}["${esc(n.label)}"] {`, ...n.members.map((m) => '    ' + esc(m).replace(/^#35;/, '#')), '  }');
+    }
+    for (const l of v.links || []) lines.push(`  ${mid[l.from]} ${l.relation} ${mid[l.to]} : ${esc(l.label)}`);
+    return { mermaid: lines.join('\n'), mid };
+  }
   const box = (n) => `${mid[n.id]}["(${n.n}) ${esc(n.label)}${n.state ? ` [${n.state}]` : ''}<br/>${esc(n.job)}"]`;
   const lines = ['flowchart TB'];
   (v.groups || []).forEach((g, gi) => {
@@ -238,6 +239,7 @@ function unstated(v) {
 }
 
 function legend(v) {
+  if (v.uml) return 'UML class diagram. See the table for roles, changes and sources.';
   const dashed = (items) => (items || []).some((x) => x.stated === false);
   if (v.kind === 'structure') return `(n) is the part's number in the table; [state] after a name marks its state.${dashed(v.links) ? ' A dashed arrow is a link no source states.' : ''}`;
   if (v.kind === 'sequence') return `(n) is the step number in the list.${dashed(v.steps) ? ' A step ending in "(not stated)" is one no source states.' : ''}`;
@@ -247,8 +249,15 @@ function legend(v) {
 
 function prepare(data) {
   const out = structuredClone(data);
+  if (data.layout === 'review-desk') out.reviewId = createHash('sha256').update(JSON.stringify(data)).digest('hex');
   for (const s of out.sections) for (const v of s.views) {
-    if (v.kind === 'structure') Object.assign(v, structureMermaid(v));
+    if (v.kind === 'structure') {
+      Object.assign(v, structureMermaid(v));
+      if (v.uml) {
+        for (const n of v.nodes) n.job = [n.job, ...n.members].join(' · ');
+        for (const l of v.links || []) l.label = l.relation + ' ' + l.label;
+      }
+    }
     if (v.kind === 'sequence') Object.assign(v, sequenceMermaid(v));
     if (v.kind === 'states') Object.assign(v, statesMermaid(v));
     v.leavesOut = asList(v.leavesOut);
@@ -283,7 +292,7 @@ function guideView(v, desk) {
   } else if (v.kind === 'decisions') {
     const rows = [];
     v.choices.forEach((c) => c.options.forEach((o, i) => rows.push([
-      i === 0 ? c.n : '', i === 0 ? c.question + (c.after ? ` (only if ${c.after.choice} = ${c.after.option})` : '') : '',
+      i === 0 ? (desk ? v.id + '/' + c.n : c.n) : '', i === 0 ? c.question + (c.after ? ` (only if ${c.after.choice} = ${c.after.option})` : '') : '',
       `${o.key}. ${o.text}`, o.follows, c.pick === o.key ? 'Recommended' : '',
     ])));
     md.push(mdTable(['#', 'Choice', 'Option', 'What follows', 'Pick'], rows));
@@ -334,6 +343,7 @@ function main() {
   }
   const here = dirname(fileURLToPath(import.meta.url));
   const template = readFileSync(join(here, 'page.html'), 'utf8')
+    .replace('/*REVIEW_UI*/', () => data.layout === 'review-desk' ? readFileSync(join(here, 'feedback.js'), 'utf8') : 'const feedback = null;')
     .replace('<!--THEME-->', () => readFileSync(join(here, '../../../shared/theme.html'), 'utf8'));
   if (!template.includes(DATA_MARK)) { console.error(`page.html has no ${DATA_MARK} placeholder.`); return 1; }
   const prepared = prepare(data);

@@ -61,20 +61,10 @@ State the target branch and head commit. In a stack, cover only the named PR. Wo
 
 Account for every changed file exactly once across slices and skips. In the reply, render the architecture diagrams next to the guide links, scope, and verification gaps.
 
-The Review guide section gives the reading order. It does not set up checks. For a challenge-led review, use `review-desk`.
+The Review guide section gives the reading order. It does not set up checks. For a guided PR review, use `review-desk`.
 
 ## Review desk
 
-Set `layout` to `review-desk` and provide `domainTerms` in the [page data](references/page-data.md). Give each view a short `title` and a declarative `summary`. The desktop sidebar and pager use the title. The article opens with that heading and the summary. Keep IDs in the evidence. The desk omits search, row filters and the phone layout.
-
-- **Big picture.** Identify the owning Epic or Features and the related work items. Connect the user’s situation to the vertical slices and components that deliver them. Map requirements to code and tests visually. Keep each requirement beside its use case, example and acceptance check in the following walks.
-- **Checks.** State the requirement in the summary above a two-column discussion table. Use Step and Content. For work items use Item question and Review question, each with its own hints and assessment. A focused check starts with Question. Follow the [check format](../review-desk/SKILL.md#discuss-each-check) for hints, assessment and evidence.
-- **Walk diagrams.** A `sequence` or `structure` view for the execution flow, beside the checks it explains.
-- **Tests.** A `table` view of tests with a judgment column as the `stateColumn`.
-- **Release.** One `table` view with the columns Stage, Owner, Deployment, Failure, Monitoring, Recovery and Rollback, and one row each for merge, Preview and general availability.
-- **Recommendation.** A `table` view with the columns Category, Item, Evidence and What changes it, and Category as the `stateColumn`. Then a `list` view with the next check and its source.
-- **Record.** A `table` view with the columns Claim, Group, Depth, Implementation, Evidence, Expected, Observed and Status, and Status as the `stateColumn`. Then a `table` view of changed paths with the columns Path, Change, Role and Covered in, and Change as the `stateColumn`.
-
-Set `keepTogether` on each discussion table. Place the work item lineage in `context` and connect the views and evidence rows with `follow` links. Keep status and category readable without color. Use the tracker for decisions and link the reference views in the handoff.
+For a guided PR review follow [review-desk](../review-desk/SKILL.md) and use the [review layout](references/page-data.md#review-desk-layout). The desktop page keeps a permanent sidebar and provides optional personal feedback and file comparison. Ordinary guides keep their existing controls.
 
 [Read before changing a rule](references/grounding.md).
