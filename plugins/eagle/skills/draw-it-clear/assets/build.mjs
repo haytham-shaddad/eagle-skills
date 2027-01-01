@@ -71,6 +71,7 @@ function check(data, target = 'html') {
       const where = `sections[${si}].views[${vi}]`;
       if (!isStr(v?.id) || !/^[A-Za-z0-9-]+$/.test(v.id)) fail(where, '"id" is required and may hold only letters, digits, and hyphens.');
       else if (views.has(v.id)) fail(where, `view id "${v.id}" is used twice.`);
+      else if (amp && [...views.keys()].some((id) => id.toLowerCase() === v.id.toLowerCase())) fail(where, `view id "${v.id}" differs from another only by case, and their visual files would collide.`);
       else views.set(v.id, v);
     });
   });
@@ -373,7 +374,7 @@ function ampFiles(data, visuals) {
   return {
     'amp.md': guide(data, amp),
     'diagrams.md': diagrams.map((v) => ['```mermaid', v.mermaid, '```', ''].join('\n')).join('\n'),
-    'diagrams.json': JSON.stringify(diagrams.map((v) => v.id), null, 2) + '\n',
+    'diagrams.json': JSON.stringify(diagrams.map((v) => ({ id: v.id, title: v.title, summary: v.summary })), null, 2) + '\n',
   };
 }
 

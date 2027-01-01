@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
+import { toTokens } from '../../draw-it-clear/assets/draw.mjs';
+
 const builder = fileURLToPath(new URL('../../draw-it-clear/assets/build.mjs', import.meta.url));
 const sample = () => JSON.parse(readFileSync(new URL('workshop.json', import.meta.url)));
 
@@ -60,11 +62,18 @@ function renderAmp(t, data, visuals) {
   return { doc: read('amp.md'), diagrams: read('diagrams.md'), order: JSON.parse(read('diagrams.json')) };
 }
 
+test('drawn diagrams take their colours from Amp theme tokens', () => {
+  const svg = '<svg><style>#s .node{fill:#a00010;stroke:#A00020;color:#a00030}.e{stroke:hsl(342, 100%, 31.3725%)}.l{background:rgba(160, 0, 16, 0.5)}.m{fill:rgb(160 0 64 / 50%)}.k{fill:#123456}</style><rect fill="#a00040" style="stroke:#a00020"/><text>reply #a00010 now</text></svg>';
+  assert.equal(toTokens(svg), '<svg><style>#s .node{fill:var(--background);stroke:var(--border);color:var(--foreground)}.e{stroke:var(--foreground)}.l{background:color-mix(in srgb, var(--background) 50%, transparent)}.m{fill:color-mix(in srgb, var(--muted-foreground) 50%, transparent)}.k{fill:#123456}</style><rect fill="var(--muted-foreground)" style="stroke:var(--border)"/><text>reply #a00010 now</text></svg>');
+});
+
 test('the Amp document matches the reviewed example and lists diagrams in view order', t => {
   const expected = readFileSync(new URL('workshop.amp.md', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   const { doc, diagrams, order } = renderAmp(t, sample());
   assert.equal(doc, expected);
-  assert.deepEqual(order, ['boundary', 'turn', 'types', 'paths']);
+  assert.deepEqual(order.map(v => v.id), ['boundary', 'turn', 'types', 'paths']);
+  const boundary = sample().sections[0].views.find(v => v.id === 'boundary');
+  assert.deepEqual(order[0], { id: 'boundary', title: boundary.title, summary: boundary.summary });
   assert.deepEqual([...diagrams.matchAll(/```mermaid\n(\w+)/g)].map(m => m[1]), ['flowchart', 'sequenceDiagram', 'classDiagram', 'flowchart']);
 });
 
@@ -129,6 +138,9 @@ test('the Amp target refuses visuals it cannot place safely', t => {
   const result = spawnSync(process.execPath, [builder, 'x.json', '--target', 'amp', '--out', tmpdir(), '--visuals'], { encoding: 'utf8' });
   assert.equal(result.status, 2);
   assert.match(result.stderr, /--visuals needs a value/);
+  const clash = sample();
+  clash.sections.flatMap(s => s.views).find(v => v.id === 'paths').id = 'Turn';
+  assert.throws(() => renderAmp(t, clash), /"Turn" differs from another only by case/);
 });
 
 test('reject broken evidence and gated preferences before publishing a page', t => {

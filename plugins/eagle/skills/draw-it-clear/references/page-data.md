@@ -45,9 +45,15 @@ For `decisions` use independent numbered choices. No `after` gates. Put the reas
 node <skill dir>/assets/build.mjs DATA.json --out DIR --target amp [--visuals VISUALS.json]
 ```
 
-For a review desk only. The command writes `DIR/amp.md`, the body of an Amp document artifact, plus `DIR/diagrams.md`, with one Mermaid block for each diagram view in view order, and `DIR/diagrams.json`, which lists those views' ids in the same order. `mmdc` numbers the SVGs it draws from `diagrams.md` by position, and `diagrams.json` ties each position back to its view. `VISUALS.json` maps a diagram view's id to the https URL of its published visual. Each mapped view embeds its visual, and the others keep a Mermaid block, which Amp shows as source.
+For a review desk only. The command writes `DIR/amp.md`, the body of an Amp document artifact, plus `DIR/diagrams.md`, with one Mermaid block for each diagram view in view order, and `DIR/diagrams.json`, which lists those views' `id`, `title` and `summary` in the same order. View ids that differ only by case are refused. `VISUALS.json` maps a diagram view's id to the https URL of its published visual. Each mapped view embeds its visual, and the others keep a Mermaid block, which Amp shows as source. Data text is escaped, so it shows as written and can't add a dropdown, a tag or emphasis. Links are percent-encoded.
 
 Each review choice then needs `source` (a `path:line` or document at the reviewed head), `searched` (what was looked for and where) and `settle` (the run or observation that would settle it). The document prints them under the choice, and links `source` through `fileLinks`, using the first line of a range, when the link is https without credentials. Whitespace in option text collapses to one space. Option text can't contain `|`, `*`, `{` or `}`, end in a colour such as `:red`, be Undecided, Other or Defer, or repeat another option. Each choice becomes a dropdown that starts on Undecided, and everyone who can open the document sees its value. The HTML target ignores these fields and rules.
+
+```text
+node <skill dir>/assets/draw.mjs DIR
+```
+
+Draws every diagram in `DIR/diagrams.md` with one call to the Mermaid CLI, `mmdc`, pinned to 11.17.1 and fetched with `npx`, and writes `DIR/visuals/<id>.html` for each view in `diagrams.json`, the content of an Amp visual artifact. Its heading is the view's summary, and the artifact takes the view's title. It replaces any earlier files in `DIR/visuals`. The diagram's colours are Amp theme tokens, such as `var(--foreground)`, so it follows the reader's light or dark theme. The same input draws the same file. It needs the network the first time and Chrome, Edge or Chromium, found in the usual install places or named by `PUPPETEER_EXECUTABLE_PATH`. Without them it exits 1. If `mmdc` fails on a diagram or stops writing for 10 seconds, the script stops it, writes the visuals it drew, names the views it couldn't draw and exits 1. The document keeps those as Mermaid blocks.
 
 ## Fields of every view
 
