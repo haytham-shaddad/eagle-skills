@@ -22,17 +22,17 @@ Route on the request, not on its keywords. If a request combines purposes, serve
   - A review desk uses Understand, then Challenge. Link the code paths and types to the corresponding choices.
   - Design Desk uses its review order.
   Do not mix sections from different entry points on one page.
-- For multi-view guides, link the reading order in the handoff using `index.html#v-<id>`. For Design Desk, name the entry and link the page.
+- For multi-view HTML guides, link the reading order in the handoff using `index.html#v-<id>`. For Design Desk, name the entry and link the page.
 
 ## Shared navigation
 
-The `draw-it-clear` template owns navigation, tracker links, copy icons and the last view in one browser storage key. Review desks use a permanent desktop sidebar and short titles for Previous and Next. Other guides keep search, filters and the phone layout. Skills supply data through the shared builder. Review desks collect optional personal notes and preferences in My review. Only the tracker owns posted PR comments and approvals.
+The `draw-it-clear` template owns navigation, tracker links, copy icons and the last view in one browser storage key. Review desks use a permanent desktop sidebar and short titles for Previous and Next. Other guides keep search, filters and the phone layout. Skills supply data through the shared builder. On the HTML page, review desks collect optional personal notes and preferences in My review. In Amp, the review document holds shared dropdowns and comments. Only the tracker owns posted PR comments and approvals.
 
 ## PR references
 
 For every PR page, populate the [reference maps](../skills/draw-it-clear/references/page-data.md#reference-links) from the tracker and repository. Map every cited work item ID to its verified HTTPS page. Keep PR numbers distinct. Give each source as a repository-relative path and line. Link to the reviewed commit, or the base for removed lines. Leave unknown destinations plain and report missing tracker links.
 
-Use the shared page template for links and icon-only copy buttons. Verify a repeated work item link and copy a location from the built page. The clipboard must contain the full relative path and first line, even if only the filename is displayed or the source URL is unavailable.
+On the HTML page, use the shared page template for links and icon-only copy buttons. Verify a repeated work item link and copy a location from the built page. The clipboard must contain the full relative path and first line, even if only the filename is displayed or the source URL is unavailable.
 
 ## Show evidence
 
