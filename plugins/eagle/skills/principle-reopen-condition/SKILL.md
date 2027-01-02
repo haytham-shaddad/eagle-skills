@@ -10,6 +10,10 @@ When you leave out a candidate that a lookup or plan considered, or defer or acc
 
 Reopen a settled choice only for a broken assumption, stronger evidence or materially greater harm. Repetition and age alone change nothing. When a condition fires, reopen only the choices whose premise it broke, and keep the others with their evidence.
 
-A chain of fixes is stronger evidence, because each fix answers a new failure. Look deeper before the next fix when a second fix traces back to one design choice, when a fix left the root cause in place, shown by its failure coming back in any form or by other evidence, or when a failure that nobody accepted comes from the choice itself. Ask why until you reach the cause. When code applied the choice wrongly, fix that code everywhere it occurs. When the cause is the choice, including one made in this change, reopen it and test the assumption it rests on. Then keep, change or replace it, and let [decision ownership](../principle-decision-ownership/SKILL.md) say who decides. The same finding raised again with no new failure is still only repetition.
+A chain of fixes is stronger evidence because each fix answers a new failure. The same finding raised again with no new failure is still only repetition.
+
+Before the next fix, apply `pstack:principle-fix-root-causes` when a second fix traces back to one design choice, when a returning failure or other evidence shows a fix left the cause in place, or when the choice itself causes even one failure nobody accepted. If code applied a sound choice wrongly, correct every occurrence and leave the choice closed.
+
+If the choice itself caused the failure, reopen it, even if you made it in this change. Use the method in `pstack:principle-attack-the-premise` to state and test its assumption without waiting for two fixes to fail the same gate. Follow [decision ownership](../principle-decision-ownership/SKILL.md) for who decides to keep, change or replace the choice.
 
 [Sources](../earn-its-hold/references/grounding.md)

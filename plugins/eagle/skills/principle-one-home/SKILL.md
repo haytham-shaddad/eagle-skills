@@ -6,7 +6,7 @@ user-invocable: false
 
 # One place for each thing, one thing in each place
 
-Use DRY and SRP. Share a rule when its uses must change together. Similar code can have different owners.
+Use DRY and SRP. Apply the decision consolidation rule in `pstack:principle-laziness-protocol` when uses of a rule must change together. Similar code can have different owners.
 
 Judge each member, type, file or folder on its own merits, even when peers agree. Cite the location or planned decision and its source.
 
