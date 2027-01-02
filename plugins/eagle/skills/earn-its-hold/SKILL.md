@@ -88,7 +88,9 @@ Keep earlier decisions when updating reopened records. Attach unsettled facts wi
 
 ## 5. Choose the prevention
 
-Consider prevention once for each recurrence or demonstrated Production failure that warranted a Hold, even after the Hold lifts. Wait for open Checks and Asks. Reuse a guard that works, propose a proportionate check or standard, or explain why the lesson alone is enough.
+Consider prevention once for each recurrence or demonstrated Production failure that warranted a Hold, even after the Hold lifts. Wait for open Checks and Asks. Reuse a guard that works.
+
+Otherwise, use `pstack:principle-encode-lessons-in-structure` and only the prevention order from `pstack:correct`: architecture, types, lint or CI, behavior tests, then written guidance for judgment calls. Recommend a proportionate option or explain why the lesson alone is enough. Do not run `pstack:correct`.
 
 Draft one comment per Hold or Fix mechanism. Say whether it blocks, where it happens, and why, with evidence. A Fix never blocks. If declined, keep it only if Follow up or Accept is justified. Link follow-ups or label pending drafts. Skip comments for Accept and Drop.
 

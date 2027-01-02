@@ -15,7 +15,7 @@ Establish the behavior to preserve, including failures and side effects. Run rel
 
 ## 2. Reconsider the whole solution
 
-What could disappear entirely? Look at mechanisms, dependencies, configuration, tests and documentation together, preferring what a maintainer can most easily understand, change and verify, even when it takes more code, and using [one home](../principle-one-home/SKILL.md). Keep separate reads when freshness, ordering or side effects matter.
+What could disappear entirely? Look at mechanisms, dependencies, configuration, tests and documentation together. Use [one home](../principle-one-home/SKILL.md) for ownership and `pstack:principle-minimize-reader-load` to compare the layers a maintainer must trace and the state they must remember. Prefer what they can most easily understand, change and verify, even when it takes more code. Keep separate reads when freshness, ordering or side effects matter.
 
 ## 3. Clean up the details
 
