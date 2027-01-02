@@ -9,7 +9,9 @@ Advise on an open choice about a type, a function or a name. Work read-only: edi
 
 ## When to consult
 
-Answer a direct request at once. A calling skill consults once per pattern, after the pattern is settled and before the choice becomes costly to undo, such as before the first dependent edit or before a public name ships. One consultation covers every open choice on that pattern, and a later review reuses it. Skip it while designs are still being compared and the next step is reversible.
+Answer a direct request at once. For a calling skill, consult on consequential type, function or naming choices that conventions and precedents leave open. In `review-desk`, advise on every consequential pattern, even when precedent decides.
+
+During design, skip consultation while comparing designs if the next step is reversible. Once the pattern is settled, consult before settling the choice or making the first dependent edit, whichever comes first. Group all questions on a pattern into one consultation. Reuse the answer across stages and reviews while it covers the question and its premises still hold.
 
 ## Order of authority
 

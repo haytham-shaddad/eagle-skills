@@ -13,13 +13,13 @@ Use pragmatic DDD. Trace who owns each rule and how long it holds. When similar 
 
 ## 2. Find the shortest credible route
 
-Start from existing decisions. For a single question, use the bounded lookup in [find-the-wheel](../find-the-wheel/SKILL.md). For a feature plan, decision record, work item or carry-over, run its full survey before pstack's `how` or design work. Then settle a missing rule or expected result through [find-its-rules](../find-its-rules/SKILL.md) before designing around it, after any lookup on that choice, so the question carries its evidence. Use `find-its-shape` for placement and language.
+Start from existing decisions. Before pstack's `how` or design work, follow [find-the-wheel](../find-the-wheel/SKILL.md) to decide what research is needed and complete it. Then settle a missing rule or expected result through [find-its-rules](../find-its-rules/SKILL.md) before designing around it, after any lookup on that choice, so the question carries its evidence. Use `find-its-shape` for placement and language.
 
-Compare the direct approach with one that removes work. Walk the same example through both, ongoing cost included. Before a costly commitment, including a deletion, run the cheapest check that could prove you wrong, such as a caller trace or a focused probe, under `principle-cheapest-disproof` and within `pace-it-safe`. Parallelize independent investigations only when authorized and consequential, and give each a source and a decisive check.
+Compare the direct approach with one that removes work. Walk the same example through both, ongoing cost included. Apply [cheapest disproof](../principle-cheapest-disproof/SKILL.md) to the choice and any proposed deletion within `pace-it-safe`. Parallelize independent investigations only when authorized and consequential, and give each a source and a decisive check.
 
 Trace an uncertain API through a call. Use an approved skeleton to check wiring. Sketches and new skeletons need a request.
 
-Once the pattern is clear, group consequential questions about types, functions and names that conventions and precedents leave open. Address them before the choice becomes costly to undo. When `earn-its-place` runs, settle them at its step 7.
+For type, function and naming choices, follow [when to consult the Falcon](../ask-the-falcon/SKILL.md#when-to-consult). When `earn-its-place` runs, settle those choices at its step 7.
 
 For design choices, finish any `pstack:architect` work, run `earn-its-place`, then run `pstack:interrogate` on the plan. Both are authorized without a separate request. Resolve verified findings before code or stubs. Skip both for a change with no design choice.
 

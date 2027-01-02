@@ -13,7 +13,7 @@ Use this desk only for decisions. Send reference diagrams to `draw-it-clear` and
 
 Use the canvas on request or for linked choices whose consequences are hard to see in chat. For one straightforward choice, show the call and the alternative inline. Group mechanical matches. Skip routine private renames and changes with no design choice. Respect existing authority to proceed. Only unresolved owner decisions block dependent work.
 
-Reuse the plan, prior research and local conventions. Check nearby siblings, the same role in another slice and the same concept across layers. Show patterns, classes, types, functions or names together where one choice affects the others. Include the simplest option, the caller, counterexample, cost, evidence, test and what would change the recommendation. Distinguish inferred behavior. A note never creates a standing rule.
+Reuse the plan, prior research and local conventions. Use the [full precedent search](../principle-follow-precedent/SKILL.md) for the choices on the desk. Show patterns, classes, types, functions or names together where one choice affects the others. Include the simplest option, the caller, counterexample, cost, evidence, test and what would change the recommendation. Distinguish inferred behavior. A note never creates a standing rule.
 
 ## Build
 

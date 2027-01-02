@@ -17,7 +17,7 @@ The scope is a named step and every step before it: need, survey, rules, plan, c
 
 ## 2. Rebuild the chain from raw sources
 
-Read the owner's words, the work item, each constraint's source, code, tests and git history with reverts, then capture lines, the repository's decision records, learning-debt lines, plan, survey and review reports. Read the local reflog last, and say it is local and may have expired. Count a commit reset or amended away only when its content is missing from the current code. Read no transcript or agent self-report. The work's own claims that it was tested, reviewed or checked, in commit messages, PR text or its records, are self-reports too: check each against the run, log or answers it cites, and count one you can't check as a missing source. Name each missing source. A decision that depends on one is Unknown, never Held.
+Read the owner's words, the work item, each constraint's source, code, tests and git history with reverts, then capture lines, the repository's decision records, [learning-debt lines](../../shared/learning-debt.md), plan, survey and review reports. Read the local reflog last, and say it is local and may have expired. Count a commit reset or amended away only when its content is missing from the current code. Read no transcript or agent self-report. The work's own claims that it was tested, reviewed or checked, in commit messages, PR text or its records, are self-reports too: check each against the run, log or answers it cites, and count one you can't check as a missing source. Name each missing source. A decision that depends on one is Unknown, never Held.
 
 ## 3. Check assumptions from first principles
 
