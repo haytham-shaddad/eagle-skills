@@ -19,9 +19,11 @@ The scope is a named step and every step before it: need, survey, rules, plan, c
 
 Read the owner's words, the work item, each constraint's source, code, tests and git history with reverts, then capture lines, the repository's decision records, learning-debt lines, plan, survey and review reports. Read the local reflog last, and say it is local and may have expired. Count a commit reset or amended away only when its content is missing from the current code. Read no transcript or agent self-report. The work's own claims that it was tested, reviewed or checked, in commit messages, PR text or its records, are self-reports too: check each against the run, log or answers it cites, and count one you can't check as a missing source. Name each missing source. A decision that depends on one is Unknown, never Held.
 
-## 3. Check the key assumptions
+## 3. Check assumptions from first principles
 
-Write the current line in two sentences. List every premise and constraint, stated or not, with who set each constraint, where, and whether it still holds. Ask why each must be true, and which would break if this failed six months on. Keep those that must be true, with confidence and what would break each.
+Write the current line in two sentences. List every premise and constraint, stated or not, with who set each constraint, where, and whether it still holds.
+
+Read `pstack:principle-redesign-from-first-principles`. Use only its from-scratch question for the revisit: given the owner's need and verified constraints, what would we choose today? Separate requirements from assumptions the chosen solution introduced. Ask why each premise must be true, and which would break if the work failed six months on. Keep those the work depends on, with confidence and what would break each.
 
 Give every decision an expected result and its source: a Build row's own, a quiet reopen condition for Decide or Defer, nothing needing what a Cut removed, the acceptance criteria without a plan, and the stated reason for a type, name or survey pick. With none, check it as an unstated premise. If that settles nothing, write "expected result not recorded".
 
